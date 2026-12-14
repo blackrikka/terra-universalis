@@ -1,0 +1,877 @@
+	focus = {
+		id = TU_VIC_duk_iron_blood_oath
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = TU_VIC_duk_oligarchic_order }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_duk
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { TU_VIC_influence_caster = 15 }
+			add_to_variable = { TU_VIC_loyalty_caster = 4 }
+			add_to_variable = { TU_VIC_loyalty_wellington = 4 }
+			add_to_variable = { TU_VIC_loyalty_windermere = 4 }
+			add_to_variable = { TU_VIC_loyalty_godolphin = 4 }
+			add_to_variable = { TU_VIC_loyalty_normandy = 4 }
+			add_to_variable = { TU_VIC_loyalty_abercorn = 4 }
+			add_to_variable = { TU_VIC_loyalty_stafford = 4 }
+			add_to_variable = { TU_VIC_loyalty_fife = 4 }
+			add_ideas = TU_VIC_iron_blood_oath
+		}
+	}
+	focus = {
+		id = TU_VIC_duk_shard_levy
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = TU_VIC_duk_fortified_estates }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_duk
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			TU_VIC_shard_slow = yes
+			add_manpower = 25000
+			add_to_variable = { TU_VIC_loyalty_abercorn = -3 }
+			add_to_variable = { TU_VIC_influence_abercorn = 8 }
+		}
+	}
+	focus = {
+		id = TU_VIC_duk_wellington_deal
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = { focus = TU_VIC_duk_iron_blood_oath }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_duk
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { TU_VIC_loyalty_wellington = 14 }
+			add_to_variable = { TU_VIC_influence_wellington = 8 }
+			add_to_variable = { TU_VIC_loyalty_caster = -4 }
+			army_experience = 30
+		}
+	}
+	focus = {
+		id = TU_VIC_duk_windermere_front
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = TU_VIC_duk_iron_blood_oath }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_duk
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { TU_VIC_loyalty_windermere = 12 }
+			add_to_variable = { TU_VIC_influence_windermere = 8 }
+			add_tech_bonus = { name = TU_VIC_duk_windermere bonus = 0.75 uses = 1 category = armor }
+			army_experience = 25
+		}
+	}
+	focus = {
+		id = TU_VIC_duk_ducal_levies
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = { focus = TU_VIC_duk_shard_levy }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_duk
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_manpower = 30000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = VIC }
+			add_to_variable = { TU_VIC_influence_caster = 8 }
+		}
+	}
+	focus = {
+		id = TU_VIC_duk_estate_courts
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = TU_VIC_duk_treasury_loans }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_duk
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_stability = 0.05
+			add_to_variable = { TU_VIC_loyalty_caster = 3 }
+			add_to_variable = { TU_VIC_loyalty_wellington = 3 }
+			add_to_variable = { TU_VIC_loyalty_windermere = 3 }
+			add_to_variable = { TU_VIC_loyalty_godolphin = 3 }
+			add_to_variable = { TU_VIC_loyalty_normandy = 3 }
+			add_to_variable = { TU_VIC_loyalty_abercorn = 3 }
+			add_to_variable = { TU_VIC_loyalty_stafford = 3 }
+			add_to_variable = { TU_VIC_loyalty_fife = 3 }
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = TU_VIC_duk_grand_council
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = TU_VIC_duk_estate_courts }
+		prerequisite = { focus = TU_VIC_duk_wellington_deal }
+		x = 0
+		y = 0
+		cost = 15
+		allow_branch = {
+			has_country_flag = TU_VIC_route_duk
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { TU_VIC_influence_caster = 10 }
+			add_to_variable = { TU_VIC_influence_abercorn = 10 }
+			add_political_power = 100
+			add_stability = 0.03
+		}
+	}
+	focus = {
+		id = TU_VIC_duk_iron_charter
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = TU_VIC_duk_grand_council }
+		prerequisite = { focus = TU_VIC_duk_windermere_front }
+		prerequisite = { focus = TU_VIC_duk_ducal_levies }
+		x = 0
+		y = 0
+		cost = 15
+		allow_branch = {
+			has_country_flag = TU_VIC_route_duk
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			TU_build_mil_factory = yes
+			TU_build_mil_factory = yes
+			set_country_flag = TU_VIC_dread_ready
+			army_experience = 40
+			country_event = { id = tu_vic_enr.1 }
+		}
+	}
+	focus = {
+		id = TU_VIC_asl_vina_proclamation
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = TU_VIC_aslan_legitimacy }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_asl
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { TU_VIC_influence_normandy = 15 }
+			add_to_variable = { TU_VIC_influence_fife = 12 }
+			add_ideas = TU_VIC_aslan_dawn
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = TU_VIC_asl_royal_oath
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = { focus = TU_VIC_asl_vina_proclamation }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_asl
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { TU_VIC_loyalty_normandy = 12 }
+			add_manpower = 20000
+			army_experience = 25
+		}
+	}
+	focus = {
+		id = TU_VIC_asl_exemplar_academy
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = TU_VIC_asl_royal_army }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_asl
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			army_experience = 50
+			add_tech_bonus = { name = TU_VIC_asl_academy bonus = 0.75 uses = 1 category = infantry_weapons }
+			add_to_variable = { TU_VIC_influence_fife = 8 }
+		}
+	}
+	focus = {
+		id = TU_VIC_asl_steam_restoration
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = TU_VIC_asl_exemplar_academy }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_asl
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			set_country_flag = TU_VIC_steam_ready
+			TU_build_mil_factory = yes
+			add_political_power = 40
+		}
+	}
+	focus = {
+		id = TU_VIC_asl_royal_shard_edict
+		icon = GFX_goal_generic_secret_weapon
+		prerequisite = { focus = TU_VIC_asl_royal_oath }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_asl
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			TU_VIC_shard_slow = yes
+			TU_VIC_shard_slow = yes
+			add_stability = 0.03
+			add_to_variable = { TU_VIC_influence_normandy = 6 }
+		}
+	}
+	focus = {
+		id = TU_VIC_asl_street_ministry
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = TU_VIC_asl_gang_pact }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_asl
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.04
+			add_to_variable = { TU_VIC_influence_caster = -5 }
+			add_to_variable = { TU_VIC_loyalty_caster = -3 }
+		}
+	}
+	focus = {
+		id = TU_VIC_asl_aslan_banner
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = TU_VIC_asl_royal_shard_edict }
+		prerequisite = { focus = TU_VIC_asl_steam_restoration }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_asl
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_war_support = 0.08
+			add_manpower = 25000
+			add_to_variable = { TU_VIC_influence_normandy = 8 }
+			add_to_variable = { TU_VIC_influence_fife = 8 }
+		}
+	}
+	focus = {
+		id = TU_VIC_asl_dawn_enthroned
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = TU_VIC_asl_aslan_banner }
+		prerequisite = { focus = TU_VIC_asl_coronation }
+		x = 0
+		y = 0
+		cost = 15
+		allow_branch = {
+			has_country_flag = TU_VIC_route_asl
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.05
+			set_country_flag = TU_VIC_exemplars_unlocked
+			country_event = { id = tu_vic_enr.2 }
+		}
+	}
+	focus = {
+		id = TU_VIC_drc_tara_envoys
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = TU_VIC_drc_flame_arts }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_drc
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { TU_VIC_influence_wellington = 12 }
+			add_to_variable = { TU_VIC_influence_windermere = 10 }
+			add_ideas = TU_VIC_purple_flame
+			add_political_power = 40
+		}
+	}
+	focus = {
+		id = TU_VIC_drc_land_battleship_refit
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = TU_VIC_drc_tara_arsenal }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_drc
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { TU_VIC_loyalty_wellington = 12 }
+			add_tech_bonus = { name = TU_VIC_drc_refit bonus = 0.75 uses = 1 category = artillery }
+			army_experience = 30
+		}
+	}
+	focus = {
+		id = TU_VIC_drc_purple_banners
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = TU_VIC_drc_tara_envoys }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_drc
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_war_support = 0.08
+			add_manpower = 25000
+			add_to_variable = { TU_VIC_influence_windermere = 6 }
+		}
+	}
+	focus = {
+		id = TU_VIC_drc_flame_forges
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = TU_VIC_drc_flame_academies }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_drc
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			TU_build_mil_factory = yes
+			add_tech_bonus = { name = TU_VIC_drc_forges bonus = 0.75 uses = 1 category = industry }
+		}
+	}
+	focus = {
+		id = TU_VIC_drc_shard_burning
+		icon = GFX_goal_generic_secret_weapon
+		prerequisite = { focus = TU_VIC_drc_purple_banners }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_drc
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			TU_VIC_shard_slow = yes
+			TU_VIC_shard_slow = yes
+			add_stability = -0.02
+			add_to_variable = { TU_VIC_loyalty_windermere = 6 }
+		}
+	}
+	focus = {
+		id = TU_VIC_drc_tara_pact
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = { focus = TU_VIC_drc_land_battleship_refit }
+		prerequisite = { focus = TU_VIC_drc_flame_forges }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_drc
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			army_experience = 40
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = VIC }
+			add_to_variable = { TU_VIC_influence_wellington = 8 }
+		}
+	}
+	focus = {
+		id = TU_VIC_drc_reed_legacy
+		icon = GFX_goal_generic_secret_weapon
+		prerequisite = { focus = TU_VIC_drc_draco_leader }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_drc
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			if = { limit = { check_variable = { TU_VIC_loyalty_wellington > 79 } } add_war_support = 0.10 add_manpower = 40000 army_experience = 50 }
+			else = { add_political_power = 60 }
+		}
+	}
+	focus = {
+		id = TU_VIC_drc_purple_dawn
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = TU_VIC_drc_tara_pact }
+		prerequisite = { focus = TU_VIC_drc_shard_burning }
+		prerequisite = { focus = TU_VIC_drc_reed_legacy }
+		x = 0
+		y = 0
+		cost = 15
+		allow_branch = {
+			has_country_flag = TU_VIC_route_drc
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.04
+			country_event = { id = tu_vic_enr.3 }
+		}
+	}
+	focus = {
+		id = TU_VIC_par_corps_networks
+		icon = GFX_goal_generic_secret_weapon
+		prerequisite = { focus = TU_VIC_par_free_press }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_par
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { TU_VIC_influence_stafford = 12 }
+			add_to_variable = { TU_VIC_influence_godolphin = 10 }
+			TU_VIC_shard_slow = yes
+			add_ideas = TU_VIC_corps_revolution
+		}
+	}
+	focus = {
+		id = TU_VIC_par_rhodes_pact
+		icon = GFX_goal_generic_demand_territory
+		prerequisite = { focus = TU_VIC_par_corps_networks }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_par
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			TU_VIC_shard_slow = yes
+			if = { limit = { country_exists = RHO } RHO = { add_opinion_modifier = { target = VIC modifier = TU_dip_trade } } }
+			add_political_power = 40
+		}
+	}
+	focus = {
+		id = TU_VIC_par_citizen_militia
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = TU_VIC_par_corps_networks }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_par
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_manpower = 30000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = VIC }
+			add_to_variable = { TU_VIC_loyalty_godolphin = 6 }
+		}
+	}
+	focus = {
+		id = TU_VIC_par_reform_assembly
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = TU_VIC_par_elections }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_par
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { TU_VIC_influence_stafford = 10 }
+			add_to_variable = { TU_VIC_influence_godolphin = 8 }
+			add_to_variable = { TU_VIC_influence_caster = -6 }
+			add_to_variable = { TU_VIC_loyalty_caster = -3 }
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = TU_VIC_par_clovisia_charter
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = TU_VIC_par_reform_assembly }
+		prerequisite = { focus = TU_VIC_par_rule_of_law }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_par
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 75
+			add_to_variable = { TU_VIC_loyalty_stafford = 8 }
+		}
+	}
+	focus = {
+		id = TU_VIC_par_faust_command
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = { focus = TU_VIC_par_citizen_militia }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_par
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			army_experience = 50
+			add_tech_bonus = { name = TU_VIC_par_faust bonus = 0.75 uses = 1 category = armor }
+		}
+	}
+	focus = {
+		id = TU_VIC_par_shard_dismantle
+		icon = GFX_goal_generic_secret_weapon
+		prerequisite = { focus = TU_VIC_par_rhodes_pact }
+		prerequisite = { focus = TU_VIC_par_faust_command }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_par
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			TU_VIC_shard_slow = yes
+			TU_VIC_shard_slow = yes
+			TU_VIC_shard_slow = yes
+			add_stability = 0.03
+			add_to_variable = { TU_VIC_influence_godolphin = 8 }
+		}
+	}
+	focus = {
+		id = TU_VIC_par_republic_dawn
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = TU_VIC_par_clovisia_charter }
+		prerequisite = { focus = TU_VIC_par_shard_dismantle }
+		prerequisite = { focus = TU_VIC_par_pm_election }
+		x = 0
+		y = 0
+		cost = 15
+		allow_branch = {
+			has_country_flag = TU_VIC_route_par
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.05
+			country_event = { id = tu_vic_enr.4 }
+		}
+	}
+	focus = {
+		id = TU_VIC_kzx_crucible_ovens
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = TU_VIC_kz_levy }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_kzd
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			TU_build_civ_factory = yes
+			add_political_power = 60
+			add_stability = -0.02
+		}
+	}
+	focus = {
+		id = TU_VIC_kzx_confessor_rites
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = TU_VIC_kz_governor }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_kzd
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { TU_VIC_loyalty_caster = 4 }
+			add_to_variable = { TU_VIC_loyalty_wellington = 4 }
+			add_to_variable = { TU_VIC_loyalty_windermere = 4 }
+			add_to_variable = { TU_VIC_loyalty_godolphin = 4 }
+			add_to_variable = { TU_VIC_loyalty_normandy = 4 }
+			add_to_variable = { TU_VIC_loyalty_abercorn = 4 }
+			add_to_variable = { TU_VIC_loyalty_stafford = 4 }
+			add_to_variable = { TU_VIC_loyalty_fife = 4 }
+			add_stability = 0.03
+		}
+	}
+	focus = {
+		id = TU_VIC_kzx_theresis_decree
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = TU_VIC_kzx_crucible_ovens }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_kzd
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_manpower = 40000
+			add_war_support = -0.05
+			army_experience = 30
+		}
+	}
+	focus = {
+		id = TU_VIC_kzx_sarkaz_end
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = TU_VIC_kz_free }
+		prerequisite = { focus = TU_VIC_kzx_confessor_rites }
+		prerequisite = { focus = TU_VIC_kzx_theresis_decree }
+		x = 0
+		y = 0
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_kzd
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.05
+			country_event = { id = tu_vic_enr.5 }
+		}
+	}

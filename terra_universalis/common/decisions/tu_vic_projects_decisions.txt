@@ -4,7 +4,7 @@ TU_VIC_projects_category = {
 		icon = GFX_decision_generic_military
 		allowed = { original_tag = VIC }
 		visible = {
-			has_completed_focus = TU_VIC_steam_knight_formation
+			OR = { has_completed_focus = TU_VIC_steam_knight_formation has_country_flag = TU_VIC_steam_ready }
 			NOT = { has_country_flag = TU_VIC_proj_steam_done }
 		}
 		cost = 150
@@ -25,11 +25,11 @@ TU_VIC_projects_category = {
 		icon = GFX_decision_generic_military
 		allowed = { original_tag = VIC }
 		visible = {
-			has_completed_focus = TU_VIC_eco_industry_charter
+			OR = { has_completed_focus = TU_VIC_eco_industry_charter has_country_flag = TU_VIC_dread_ready }
 			NOT = { has_country_flag = TU_VIC_proj_dread_done }
 		}
 		available = {
-			OR = { has_completed_focus = TU_VIC_eco_industry_charter check_variable = { TU_VIC_loyalty_wellington > 59 } }
+			OR = { has_completed_focus = TU_VIC_eco_industry_charter has_country_flag = TU_VIC_dread_ready check_variable = { TU_VIC_loyalty_wellington > 59 } }
 		}
 		cost = 200
 		days_remove = 300
