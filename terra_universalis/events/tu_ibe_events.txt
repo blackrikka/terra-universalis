@@ -1,6 +1,21 @@
 add_namespace = tu_ibe_ev
 
 country_event = {
+	id = tu_ibe_ev.61
+	title = tu_ibe_ev.61.t
+	desc = tu_ibe_ev.61.d
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+
+	option = {
+		name = tu_ibe_ev.61.a
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+country_event = {
 	id = tu_ibe_ev.59
 	title = tu_ibe_ev.59.t
 	desc = tu_ibe_ev.59.d
@@ -52,7 +67,7 @@ country_event = {
 	picture = GFX_report_event_generic_read_write
 
 	trigger = {
-		original_tag = IBE
+		has_country_flag = TU_IBE_journal
 		NOT = { has_country_flag = TU_IBE_ishar_route }
 		check_variable = { TU_IBE_cult > 39 }
 	}
@@ -85,7 +100,7 @@ country_event = {
 	picture = GFX_report_event_generic_read_write
 
 	trigger = {
-		original_tag = IBE
+		has_country_flag = TU_IBE_journal
 		NOT = { has_country_flag = TU_IBE_ishar_route }
 		check_variable = { TU_IBE_cult > 59 }
 		any_owned_state = { has_state_flag = TU_IBE_lighthouse NOT = { has_state_flag = TU_IBE_lh_damaged } }
@@ -120,7 +135,7 @@ country_event = {
 	picture = GFX_report_event_generic_read_write
 
 	trigger = {
-		original_tag = IBE
+		has_country_flag = TU_IBE_journal
 		NOT = { has_country_flag = TU_IBE_ishar_route }
 		check_variable = { TU_IBE_cult > 79 }
 		NOT = { has_idea = TU_IBE_cult_unrest }
@@ -238,15 +253,7 @@ country_event = {
 	title = tu_ibe_ev.20.t
 	desc = tu_ibe_ev.20.d
 	picture = GFX_report_event_generic_ruins
-
-	trigger = {
-		original_tag = IBE
-		check_variable = { TU_IBE_threat > 69 }
-	}
-
-	mean_time_to_happen = {
-		days = 60
-	}
+	is_triggered_only = yes
 
 	option = {
 		name = tu_ibe_ev.20.a
@@ -387,7 +394,7 @@ country_event = {
 	picture = GFX_report_event_generic_read_write
 
 	trigger = {
-		original_tag = IBE
+		has_country_flag = TU_IBE_journal
 		check_variable = { TU_IBE_threat > 39 }
 	}
 	fire_only_once = yes
@@ -421,7 +428,7 @@ country_event = {
 	picture = GFX_report_event_generic_read_write
 
 	trigger = {
-		original_tag = IBE
+		has_country_flag = TU_IBE_journal
 		check_variable = { TU_IBE_threat < 26 }
 	}
 	fire_only_once = yes
@@ -528,7 +535,7 @@ country_event = {
 	picture = GFX_report_event_generic_read_write
 
 	trigger = {
-		original_tag = IBE
+		has_country_flag = TU_IBE_journal
 		check_variable = { TU_IBE_lighthouses > 2 }
 	}
 	fire_only_once = yes
@@ -737,5 +744,20 @@ country_event = {
 		set_variable = { TU_IBE_threat = 0 }
 		add_ideas = TU_IBE_seaborn_kin
 		mark_focus_tree_layout_dirty = yes
+	}
+}
+
+country_event = {
+	id = tu_ibe_ev.62
+	title = tu_ibe_ev.62.t
+	desc = tu_ibe_ev.62.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = tu_ibe_ev.62.a
+		ai_chance = {
+			factor = 1
+		}
 	}
 }

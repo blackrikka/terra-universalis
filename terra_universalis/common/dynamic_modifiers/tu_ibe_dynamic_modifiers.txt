@@ -17,3 +17,23 @@ TU_IBE_cult_bane = {
 	stability_factor = TU_IBE_cult_stability
 	political_power_gain = TU_IBE_cult_pp
 }
+
+# Coastal Journal PP bonus (spec 82). Added by the Watchful Coast focus; active while this country holds the journal.
+TU_IBE_coast_duty = {
+	icon = GFX_modifiers_generic_military_plans
+	enable = {
+		has_country_flag = TU_IBE_journal
+		has_country_flag = TU_IBE_coast_pp
+		NOT = { has_country_flag = TU_IBE_ishar_route }
+	}
+
+	political_power_gain = 0.15
+}
+
+# Abandoned Coast (spec 82). State modifier put on every coastal state each month while the sea threat is 90+ (32 days).
+TU_IBE_abandoned_coast = {
+	icon = GFX_modifiers_generic_military_plans
+
+	local_manpower = -0.3
+	state_production_speed_buildings_factor = -0.3
+}

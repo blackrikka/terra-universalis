@@ -42,6 +42,7 @@ TU_IBE_monthly = {
 		set_variable = { TU_IBE_threat = 0 }
 	}
 	TU_IBE_pressure_monthly = yes
+	TU_IBE_erosion_monthly = yes
 }
 
 TU_IBE_cult_modifiers = {
@@ -1573,6 +1574,57 @@ TU_IBE_threat_m2 = {
 	}
 }
 
+TU_IBE_erode_state = {
+	set_state_flag = { flag = TU_IBE_eroded_now days = 2 value = 1 }
+	if = {
+		limit = { infrastructure > 0 }
+		damage_building = { type = infrastructure damage = 1 }
+	}
+	if = {
+		limit = { industrial_complex > 0 }
+		damage_building = { type = industrial_complex damage = 1 }
+	}
+	add_to_variable = { TU_IBE_erosion = 1 }
+	save_event_target_as = tu_ibe_ero_state
+	if = {
+		limit = {
+			is_core_of = ROOT
+			check_variable = { TU_IBE_erosion > 2.99 }
+		}
+		remove_core_of = ROOT
+		set_state_flag = TU_IBE_abandoned
+		set_variable = { TU_IBE_erosion = 0 }
+		ROOT = { country_event = { id = tu_ibe_ev.61 } }
+	}
+	else = {
+		ROOT = { country_event = { id = tu_ibe_ev.20 } }
+	}
+}
+
+TU_IBE_erosion_monthly = {
+	if = {
+		limit = { check_variable = { TU_IBE_threat > 69.99 } }
+		random_owned_controlled_state = {
+			limit = { is_coastal = yes }
+			TU_IBE_erode_state = yes
+		}
+	}
+	if = {
+		limit = { check_variable = { TU_IBE_threat > 89.99 } }
+		random_owned_controlled_state = {
+			limit = {
+				is_coastal = yes
+				NOT = { has_state_flag = TU_IBE_eroded_now }
+			}
+			TU_IBE_erode_state = yes
+		}
+		every_owned_state = {
+			limit = { is_coastal = yes }
+			add_dynamic_modifier = { modifier = TU_IBE_abandoned_coast days = 32 }
+		}
+	}
+}
+
 TU_IBE_pressure_monthly = {
 	if = {
 		limit = { has_country_flag = TU_IBE_ishar_route }
@@ -1786,5 +1838,60 @@ TU_IBE_threat_m6 = {
 	hidden_effect = {
 		add_to_variable = { TU_IBE_threat = -6 }
 		clamp_variable = { var = TU_IBE_threat min = 0 max = 100 }
+	}
+}
+
+TU_IBE_journal_inherit = {
+	if = {
+		limit = {
+			FROM = { has_country_flag = TU_IBE_journal }
+			NOT = { has_country_flag = TU_IBE_journal }
+		}
+		set_country_flag = TU_IBE_journal
+		set_country_flag = TU_IBE_coast
+		set_variable = { TU_IBE_threat = FROM.TU_IBE_threat }
+		set_variable = { TU_IBE_cult = FROM.TU_IBE_cult }
+		set_variable = { TU_IBE_pressure = FROM.TU_IBE_pressure }
+		set_variable = { TU_IBE_calm_months = 0 }
+		if = {
+			limit = { FROM = { has_country_flag = TU_IBE_coast_pp } }
+			set_country_flag = TU_IBE_coast_pp
+		}
+		if = {
+			limit = { FROM = { has_country_flag = TU_IBE_wave_warned } }
+			set_country_flag = TU_IBE_wave_warned
+		}
+		if = {
+			limit = { FROM = { has_country_flag = TU_IBE_wave_kindled } }
+			set_country_flag = TU_IBE_wave_kindled
+		}
+		if = {
+			limit = { FROM = { has_country_flag = TU_IBE_wave_evacuated } }
+			set_country_flag = TU_IBE_wave_evacuated
+		}
+		if = {
+			limit = { has_country_flag = TU_IBE_coast_pp }
+			add_dynamic_modifier = { modifier = TU_IBE_coast_duty }
+		}
+		# 합병된 나라의 진행 중이던 공사·보수·작전은 디시전과 함께 사라졌으니 주 깃발도 걷는다
+		every_state = {
+			limit = {
+				OR = {
+					has_state_flag = TU_IBE_lh_repairing
+					has_state_flag = TU_IBE_lh_fort_building
+					has_state_flag = TU_IBE_lh_building
+					has_state_flag = TU_IBE_lh_purging
+					has_state_flag = TU_IBE_reclaiming
+				}
+			}
+			clr_state_flag = TU_IBE_lh_repairing
+			clr_state_flag = TU_IBE_lh_fort_building
+			clr_state_flag = TU_IBE_lh_building
+			clr_state_flag = TU_IBE_lh_purging
+			clr_state_flag = TU_IBE_reclaiming
+		}
+		TU_IBE_lh_recount = yes
+		TU_IBE_cult_modifiers = yes
+		country_event = { id = tu_ibe_ev.62 }
 	}
 }
