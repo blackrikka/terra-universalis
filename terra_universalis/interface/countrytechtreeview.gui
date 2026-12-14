@@ -660,7 +660,7 @@ guiTypes = {
 				name = "size_filler"
 				position = { x=0 y=0 }
 				size = {
-					width = 1150 height = 1170
+					width = 940 height = 1170
 					min = { width = 100%% height = 100%% }
 				}
 				clipping = no
@@ -784,18 +784,6 @@ guiTypes = {
 					format = left
 					Orientation = "UPPER_LEFT"
 				}
-
-				instantTextBoxType = {
-					name = "tu_col_3"
-					position = { x = 690 y = 40 }
-					font = "hoi_20bs"
-					borderSize = { x = 0 y = 0 }
-					text = "TU_TECHCOL_ARTILLERY_FOLDER_3"
-					maxWidth = 200
-					maxHeight = 24
-					format = left
-					Orientation = "UPPER_LEFT"
-				}
 			}
 
 			gridboxtype = {
@@ -825,7 +813,7 @@ guiTypes = {
 				name = "size_filler"
 				position = { x=0 y=0 }
 				size = {
-					width = 1360 height = 1170
+					width = 1570 height = 1170
 					min = { width = 100%% height = 100%% }
 				}
 				clipping = no
@@ -973,6 +961,18 @@ guiTypes = {
 					format = left
 					Orientation = "UPPER_LEFT"
 				}
+
+				instantTextBoxType = {
+					name = "tu_col_5"
+					position = { x = 1110 y = 40 }
+					font = "hoi_20bs"
+					borderSize = { x = 0 y = 0 }
+					text = "TU_TECHCOL_MTGNAVALFOLDER_5"
+					maxWidth = 200
+					maxHeight = 24
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
 			}
 
 			gridboxtype = {
@@ -983,12 +983,6 @@ guiTypes = {
 			}
 			gridboxtype = {
 				name = "tu_ori_refining_1_tree"
-				position = { x = 110 y = 110 }
-				slotsize = { width = 70 height = 70 }
-				format = "UPPER_LEFT"
-			}
-			gridboxtype = {
-				name = "tu_ori_weapons_tree"
 				position = { x = 110 y = 110 }
 				slotsize = { width = 70 height = 70 }
 				format = "UPPER_LEFT"
@@ -1014,7 +1008,7 @@ guiTypes = {
 				name = "size_filler"
 				position = { x=0 y=0 }
 				size = {
-					width = 940 height = 1170
+					width = 1360 height = 1170
 					min = { width = 100%% height = 100%% }
 				}
 				clipping = no
@@ -1138,10 +1132,34 @@ guiTypes = {
 					format = left
 					Orientation = "UPPER_LEFT"
 				}
+
+				instantTextBoxType = {
+					name = "tu_col_3"
+					position = { x = 690 y = 40 }
+					font = "hoi_20bs"
+					borderSize = { x = 0 y = 0 }
+					text = "TU_TECHCOL_MTGNAVALSUPPORTFOLDER_3"
+					maxWidth = 200
+					maxHeight = 24
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+
+				instantTextBoxType = {
+					name = "tu_col_4"
+					position = { x = 900 y = 40 }
+					font = "hoi_20bs"
+					borderSize = { x = 0 y = 0 }
+					text = "TU_TECHCOL_MTGNAVALSUPPORTFOLDER_4"
+					maxWidth = 200
+					maxHeight = 24
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
 			}
 
 			gridboxtype = {
-				name = "tu_catastrophe_forecast_tree"
+				name = "tu_catastrophe_messengers_tree"
 				position = { x = 110 y = 110 }
 				slotsize = { width = 70 height = 70 }
 				format = "UPPER_LEFT"
@@ -1173,7 +1191,7 @@ guiTypes = {
 				name = "size_filler"
 				position = { x=0 y=0 }
 				size = {
-					width = 1360 height = 1170
+					width = 1570 height = 1170
 					min = { width = 100%% height = 100%% }
 				}
 				clipping = no
@@ -1316,6 +1334,18 @@ guiTypes = {
 					font = "hoi_20bs"
 					borderSize = { x = 0 y = 0 }
 					text = "TU_TECHCOL_AIR_TECHS_FOLDER_4"
+					maxWidth = 200
+					maxHeight = 24
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+
+				instantTextBoxType = {
+					name = "tu_col_5"
+					position = { x = 1110 y = 40 }
+					font = "hoi_20bs"
+					borderSize = { x = 0 y = 0 }
+					text = "TU_TECHCOL_AIR_TECHS_FOLDER_5"
 					maxWidth = 200
 					maxHeight = 24
 					format = left
@@ -1773,18 +1803,6 @@ guiTypes = {
 				}
 			}
 
-			gridboxtype = {
-				name = "basic_decryption_tree"
-				position = { x = 110 y = 110 }
-				slotsize = { width = 70 height = 70 }
-				format = "UPPER_LEFT"
-			}
-			gridboxtype = {
-				name = "basic_encryption_tree"
-				position = { x = 110 y = 110 }
-				slotsize = { width = 70 height = 70 }
-				format = "UPPER_LEFT"
-			}
 			gridboxtype = {
 				name = "basic_fortification_tech_tree"
 				position = { x = 110 y = 110 }
@@ -3365,8 +3383,8 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "techtree_mtgnavalfolder_item"
-		position = { x=-131 y=1 }
-		size = { width = 204 height = 72 }
+		position = { x=-56 y=-7 }
+		size = { width = 183 height = 84 }
 		clipping = no
 
 		background = {
@@ -3381,7 +3399,7 @@ guiTypes = {
 
 		iconType = {
 			name = "Icon"
-			position = { x=167 y=34 }
+			position = { x=90 y=50 }
 			spriteType = "GFX_technology_medium"
 			centerposition = yes
 			alwaystransparent = yes
@@ -3389,25 +3407,25 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "Name"
-			position = { x = 3 y = -1 }
+			position = { x = 3 y = -3 }
 			textureFile = ""
 			font = "hoi_20bs"
 			borderSize = {x = 4 y = 4}
-			text = "lol boat"
-			maxWidth = 270
+			text = "Happy-Go-Lucky-Tank"
+			maxWidth = 166
 			maxHeight = 20
 			fixedsize = yes
 			format = left
 		}
 		iconType = {
 			name = "bonus_icon"
-			position = { x=257 y=-18 }
+			position = { x=111 y=-22 }
 			spriteType = "GFX_tech_bonus"
 		}
 
 		instantTextBoxType = {
 			name = "bonus"
-			position = { x = 257 y = -19 }
+			position = { x = 111 y = -21 }
 			textureFile = ""
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
@@ -3416,9 +3434,10 @@ guiTypes = {
 			maxHeight = 20
 			format = center
 		}
+
 		containerWindowType = {
 			name = "sub_technology_slot_0"
-			position = { x=285 y=5 }
+			position = { x=141 y=1 }
 			size = { width = 35 height = 26 }
 			clipping = no
 
@@ -3430,14 +3449,14 @@ guiTypes = {
 			iconType = {
 				name = "picture"
 				position = { x=2 y=2 }
-				spriteType = "GFX_subtech_heavy_battleship"
+				spriteType = "GFX_subtech_rocket"
 				alwaystransparent = yes
 			}
 		}
 
 		iconType = {
 			name = "can_assign_design_team_icon"
-			position = { x=10 y=40 }
+			position = { x=5 y=55 }
 			spriteType = "GFX_design_team_icon"
 		}
 	}
@@ -3491,8 +3510,8 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "techtree_mtgnavalsupportfolder_item"
-		position = { x=-131 y=1 }
-		size = { width = 204 height = 72 }
+		position = { x=-56 y=-7 }
+		size = { width = 183 height = 84 }
 		clipping = no
 
 		background = {
@@ -3507,7 +3526,7 @@ guiTypes = {
 
 		iconType = {
 			name = "Icon"
-			position = { x=167 y=34 }
+			position = { x=90 y=50 }
 			spriteType = "GFX_technology_medium"
 			centerposition = yes
 			alwaystransparent = yes
@@ -3515,36 +3534,37 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "Name"
-			position = { x = 3 y = -1 }
+			position = { x = 3 y = -3 }
 			textureFile = ""
 			font = "hoi_20bs"
 			borderSize = {x = 4 y = 4}
-			text = "lol boat guns"
-			maxWidth = 270
+			text = "Happy-Go-Lucky-Tank"
+			maxWidth = 166
 			maxHeight = 20
 			fixedsize = yes
 			format = left
 		}
 		iconType = {
 			name = "bonus_icon"
-			position = { x=257 y=-18 }
+			position = { x=111 y=-22 }
 			spriteType = "GFX_tech_bonus"
 		}
 
 		instantTextBoxType = {
 			name = "bonus"
-			position = { x = 257 y = -19 }
+			position = { x = 111 y = -21 }
 			textureFile = ""
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
-			text = "lol boat guns"
+			text = "lol boat"
 			maxWidth = 80
 			maxHeight = 20
 			format = center
 		}
+
 		containerWindowType = {
 			name = "sub_technology_slot_0"
-			position = { x=285 y=5 }
+			position = { x=141 y=1 }
 			size = { width = 35 height = 26 }
 			clipping = no
 
@@ -3563,7 +3583,7 @@ guiTypes = {
 
 		iconType = {
 			name = "can_assign_design_team_icon"
-			position = { x=0 y=42 }
+			position = { x=5 y=55 }
 			spriteType = "GFX_design_team_icon"
 		}
 	}

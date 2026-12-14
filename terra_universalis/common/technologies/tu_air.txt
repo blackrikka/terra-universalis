@@ -309,13 +309,18 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
+		path = {
+			leads_to_tech = tu_cargo_rigging
+			research_cost_coeff = 1
+		}
+
 		research_cost = 1.5
 
-		start_year = 1100
+		start_year = 1090
 
 		folder = {
 			name = air_techs_folder
-			position = { x = 12 y = 4 }
+			position = { x = 12 y = 0 }
 		}
 
 		categories = {
@@ -346,6 +351,51 @@ technologies = {
 
 		ai_will_do = {
 			factor = 1
+		}
+	}
+	tu_cargo_rigging = {
+		path = {
+			leads_to_tech = tu_airship_mooring
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+
+		start_year = 1100
+
+		folder = {
+			name = air_techs_folder
+			position = { x = 15 y = 4 }
+		}
+
+		categories = {
+			air_equipment
+			industry
+		}
+
+		ai_will_do = {
+			factor = 4
+		}
+	}
+	tu_airship_mooring = {
+		supply_consumption_factor = -0.03
+
+		research_cost = 2
+
+		start_year = 1106
+
+		folder = {
+			name = air_techs_folder
+			position = { x = 15 y = 8 }
+		}
+
+		categories = {
+			air_equipment
+			logistics_tech
+		}
+
+		ai_will_do = {
+			factor = 3
 		}
 	}
 }

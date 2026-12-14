@@ -87,6 +87,10 @@ TU_landship_category = {
 				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
 			}
 			add_ideas = TU_city_in_transit
+			if = {
+				limit = { has_tech = tu_section_transfer }
+				add_political_power = 50
+			}
 		}
 
 		remove_effect = {

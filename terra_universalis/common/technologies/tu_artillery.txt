@@ -22,7 +22,7 @@ technologies = {
 
 		folder = {
 			name = artillery_folder
-			position = { x = 0 y = 0 }
+			position = { x = 3 y = 0 }
 		}
 
 		categories = {
@@ -48,11 +48,6 @@ technologies = {
 		}
 
 		path = {
-			leads_to_tech = interwar_antitank
-			research_cost_coeff = 1
-		}
-
-		path = {
 			leads_to_tech = interwar_antiair
 			research_cost_coeff = 1
 		}
@@ -63,7 +58,7 @@ technologies = {
 
 		folder = {
 			name = artillery_folder
-			position = { x = 0 y = 2 }
+			position = { x = 3 y = 2 }
 		}
 
 		categories = {
@@ -90,7 +85,7 @@ technologies = {
 
 		folder = {
 			name = artillery_folder
-			position = { x = 0 y = 4 }
+			position = { x = 3 y = 4 }
 		}
 
 		categories = {
@@ -126,7 +121,7 @@ technologies = {
 
 		folder = {
 			name = artillery_folder
-			position = { x = 0 y = 6 }
+			position = { x = 3 y = 6 }
 		}
 
 		categories = {
@@ -153,7 +148,7 @@ technologies = {
 
 		folder = {
 			name = artillery_folder
-			position = { x = 0 y = 8 }
+			position = { x = 3 y = 8 }
 		}
 
 		categories = {
@@ -179,95 +174,11 @@ technologies = {
 
 		folder = {
 			name = artillery_folder
-			position = { x = 0 y = 10 }
+			position = { x = 3 y = 10 }
 		}
 
 		categories = {
 			artillery
-		}
-
-		ai_will_do = {
-			factor = 2
-		}
-	}
-	interwar_antitank = {
-		enable_equipments = {
-			anti_tank_equipment_1
-		}
-
-		enable_subunits = {
-			anti_tank_brigade
-			anti_tank
-		}
-
-		path = {
-			leads_to_tech = antitank2
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1.5
-
-		start_year = 1100
-
-		folder = {
-			name = artillery_folder
-			position = { x = 3 y = 4 }
-		}
-
-		categories = {
-			artillery
-			cat_anti_tank
-		}
-
-		ai_will_do = {
-			factor = 3
-		}
-	}
-	antitank2 = {
-		enable_equipments = {
-			anti_tank_equipment_2
-		}
-
-		path = {
-			leads_to_tech = antitank5
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-
-		start_year = 1106
-
-		folder = {
-			name = artillery_folder
-			position = { x = 3 y = 8 }
-		}
-
-		categories = {
-			artillery
-			cat_anti_tank
-		}
-
-		ai_will_do = {
-			factor = 2
-		}
-	}
-	antitank5 = {
-		enable_equipments = {
-			anti_tank_equipment_3
-		}
-
-		research_cost = 2.5
-
-		start_year = 1112
-
-		folder = {
-			name = artillery_folder
-			position = { x = 3 y = 12 }
-		}
-
-		categories = {
-			artillery
-			cat_anti_tank
 		}
 
 		ai_will_do = {
@@ -300,7 +211,7 @@ technologies = {
 
 		folder = {
 			name = artillery_folder
-			position = { x = 6 y = 4 }
+			position = { x = 0 y = 4 }
 		}
 
 		categories = {
@@ -328,7 +239,7 @@ technologies = {
 
 		folder = {
 			name = artillery_folder
-			position = { x = 6 y = 8 }
+			position = { x = 0 y = 8 }
 		}
 
 		categories = {
@@ -351,7 +262,7 @@ technologies = {
 
 		folder = {
 			name = artillery_folder
-			position = { x = 6 y = 12 }
+			position = { x = 0 y = 12 }
 		}
 
 		categories = {
@@ -384,7 +295,7 @@ technologies = {
 
 		folder = {
 			name = artillery_folder
-			position = { x = 9 y = 8 }
+			position = { x = 6 y = 8 }
 		}
 
 		categories = {
@@ -407,7 +318,7 @@ technologies = {
 
 		folder = {
 			name = artillery_folder
-			position = { x = 9 y = 12 }
+			position = { x = 6 y = 12 }
 		}
 
 		categories = {

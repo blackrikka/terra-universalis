@@ -8,7 +8,7 @@
 하는 일:
   1. descriptor 두 곳(프로젝트 descriptor.mod, Documents의 terra_universalis.mod)에 replace_path를 추가한다.
      기존 줄은 그대로 두고, 없는 줄만 마지막 replace_path 뒤에 넣는다. path= 줄은 맨 끝에 남는다.
-  2. 바닐라 common/national_focus/generic.txt를 모드에 복사한다 (BOM 제거, ASCII인 경우에만 그대로 씀).
+  2. 바닐라 common/national_focus/generic.txt에서 테라 연구 분기에 맞게 보너스 대상을 바꿔 복사한다.
   3. 바닐라 common/ideas 가운데 국가 전용 파일을 같은 이름의 빈 파일(ideas = { })로 덮어쓴다.
      분류: (a) 파일명 앞부분이 바닐라 국가 태그인 경우, (b) 파일 안의 아이디어 id 대부분이 바닐라 태그 접두사(XXX_)인 경우.
      법률·정신 파일(_로 시작, zzz_, 일반 이름)은 남긴다. 목록과 분류 이유를 출력한다.
@@ -145,10 +145,33 @@ def ensure_replace_paths(descriptor, wanted, dry_run):
         print("  + replace_path=\"%s\"" % p)
 
 
+GENERIC_RESEARCH_CATEGORIES = {
+    "special_forces_bonus": ("para_tech", "mountaineers_tech"),
+    "fighter_bonus": ("light_fighter", "cas_bomber"),
+    "jet_rocket_bonus": ("mot_rockets", "air_equipment"),
+    "nuclear_bonus": ("tu_originium_tech",),
+}
+
+
+def remap_generic_bonus(match):
+    """지정한 일반 중점의 연구 대상만 교체하고 횟수·연도 보너스는 보존한다."""
+    block = match.group()
+    name = re.search(r"^[ \t]*name\s*=\s*(\w+)", block, re.M)
+    if not name or name[1] not in GENERIC_RESEARCH_CATEGORIES:
+        return block
+    targets = re.search(r"^(?:([ \t]*)(?:technology|category)\s*=\s*\w+[ \t]*(\r?\n))+", block, re.M)
+    if not targets:
+        raise ValueError("연구 보너스 대상이 없음: %s" % name[1])
+    indent, newline = targets.groups()
+    replacement = "".join(indent + "category = " + category + newline
+                          for category in GENERIC_RESEARCH_CATEGORIES[name[1]])
+    return block[:targets.start()] + replacement + block[targets.end():]
+
+
 def copy_generic_focus(vanilla, mod, dry_run):
     src = vanilla / "common" / "national_focus" / "generic.txt"
     dst = mod / "common" / "national_focus" / "generic.txt"
-    text = read_text(src)
+    text = re.sub(r"^[ \t]*add_tech_bonus\s*=\s*\{[^{}]*\}", remap_generic_bonus, read_text(src), flags=re.M)
     if text.isascii():
         data = text.encode("ascii")
         note = "ASCII"

@@ -14,13 +14,18 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
+		path = {
+			leads_to_tech = tu_dust_protection
+			research_cost_coeff = 1
+		}
+
 		research_cost = 1.5
 
-		start_year = 1097
+		start_year = 1090
 
 		folder = {
 			name = mtgnavalsupportfolder
-			position = { x = 0 y = 2 }
+			position = { x = 0 y = 0 }
 		}
 
 		categories = {
@@ -43,11 +48,11 @@ technologies = {
 
 		research_cost = 2
 
-		start_year = 1103
+		start_year = 1100
 
 		folder = {
 			name = mtgnavalsupportfolder
-			position = { x = 0 y = 6 }
+			position = { x = 0 y = 4 }
 		}
 
 		categories = {
@@ -70,11 +75,11 @@ technologies = {
 
 		research_cost = 2.5
 
-		start_year = 1109
+		start_year = 1106
 
 		folder = {
 			name = mtgnavalsupportfolder
-			position = { x = 0 y = 10 }
+			position = { x = 0 y = 8 }
 		}
 
 		categories = {
@@ -117,15 +122,16 @@ technologies = {
 
 		research_cost = 2
 
-		start_year = 1100
+		start_year = 1097
 
 		folder = {
 			name = mtgnavalsupportfolder
-			position = { x = 3 y = 4 }
+			position = { x = 3 y = 2 }
 		}
 
 		categories = {
 			tu_oripathy_tech
+			hospital_tech
 		}
 
 		ai_will_do = {
@@ -135,21 +141,125 @@ technologies = {
 	tu_combat_medics = {
 		army_morale_factor = 0.05
 
+		path = {
+			leads_to_tech = tu_mobile_clinics
+			research_cost_coeff = 1
+		}
+
 		research_cost = 2.5
 
-		start_year = 1106
+		start_year = 1103
 
 		folder = {
 			name = mtgnavalsupportfolder
-			position = { x = 3 y = 8 }
+			position = { x = 3 y = 6 }
 		}
 
 		categories = {
 			tu_oripathy_tech
+			hospital_tech
 		}
 
 		ai_will_do = {
 			factor = 3
+		}
+	}
+	tu_mobile_clinics = {
+		field_hospital = {
+			casualty_trickleback = 0.05
+		}
+
+		research_cost = 2.5
+
+		start_year = 1109
+
+		folder = {
+			name = mtgnavalsupportfolder
+			position = { x = 3 y = 10 }
+		}
+
+		categories = {
+			tu_oripathy_tech
+			hospital_tech
+		}
+
+		ai_will_do = {
+			factor = 3
+		}
+	}
+	tu_dust_protection = {
+		stability_factor = 0.01
+
+		path = {
+			leads_to_tech = tu_mine_clinics
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+
+		start_year = 1097
+
+		folder = {
+			name = mtgnavalsupportfolder
+			position = { x = 6 y = 2 }
+		}
+
+		categories = {
+			tu_oripathy_tech
+			excavation_tech
+		}
+
+		ai_will_do = {
+			factor = 5
+		}
+	}
+	tu_mine_clinics = {
+		stability_factor = 0.01
+
+		monthly_population = 0.03
+
+		research_cost = 2
+
+		start_year = 1103
+
+		folder = {
+			name = mtgnavalsupportfolder
+			position = { x = 6 y = 6 }
+		}
+
+		categories = {
+			tu_oripathy_tech
+			excavation_tech
+		}
+
+		ai_will_do = {
+			factor = 4
+		}
+	}
+	tu_catastrophe_messengers = {
+		industry_repair_factor = 0.05
+
+		path = {
+			leads_to_tech = tu_catastrophe_forecast
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+
+		start_year = 1097
+
+		folder = {
+			name = mtgnavalsupportfolder
+			position = { x = 9 y = 2 }
+		}
+
+		categories = {
+			tu_oripathy_tech
+			electronics
+		}
+
+		ai_will_do = {
+			factor = 5
 		}
 	}
 	tu_catastrophe_forecast = {
@@ -162,17 +272,23 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
+		path = {
+			leads_to_tech = tu_emergency_routes
+			research_cost_coeff = 1
+		}
+
 		research_cost = 2
 
 		start_year = 1100
 
 		folder = {
 			name = mtgnavalsupportfolder
-			position = { x = 6 y = 4 }
+			position = { x = 9 y = 4 }
 		}
 
 		categories = {
 			tu_oripathy_tech
+			electronics
 		}
 
 		ai_will_do = {
@@ -190,15 +306,63 @@ technologies = {
 
 		folder = {
 			name = mtgnavalsupportfolder
-			position = { x = 6 y = 8 }
+			position = { x = 9 y = 8 }
 		}
 
 		categories = {
 			tu_oripathy_tech
+			construction_tech
 		}
 
 		ai_will_do = {
 			factor = 3
+		}
+	}
+	tu_emergency_routes = {
+		supply_consumption_factor = -0.02
+
+		path = {
+			leads_to_tech = tu_section_transfer
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+
+		start_year = 1103
+
+		folder = {
+			name = mtgnavalsupportfolder
+			position = { x = 12 y = 6 }
+		}
+
+		categories = {
+			tu_oripathy_tech
+			logistics_tech
+		}
+
+		ai_will_do = {
+			factor = 3
+		}
+	}
+	tu_section_transfer = {
+		production_speed_infrastructure_factor = 0.1
+
+		research_cost = 2.5
+
+		start_year = 1109
+
+		folder = {
+			name = mtgnavalsupportfolder
+			position = { x = 12 y = 10 }
+		}
+
+		categories = {
+			tu_oripathy_tech
+			construction_tech
+		}
+
+		ai_will_do = {
+			factor = 2
 		}
 	}
 }

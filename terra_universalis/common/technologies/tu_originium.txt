@@ -130,11 +130,11 @@ technologies = {
 
 		research_cost = 2.5
 
-		start_year = 1106
+		start_year = 1103
 
 		folder = {
 			name = mtgnavalfolder
-			position = { x = 3 y = 8 }
+			position = { x = 3 y = 6 }
 		}
 
 		categories = {
@@ -153,11 +153,79 @@ technologies = {
 
 		research_cost = 3
 
+		start_year = 1106
+
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 3 y = 8 }
+		}
+
+		categories = {
+			tu_originium_tech
+		}
+
+		ai_will_do = {
+			factor = 4
+		}
+	}
+	tu_landship_1 = {
+		path = {
+			leads_to_tech = tu_landship_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+
+		start_year = 1100
+
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 6 y = 4 }
+		}
+
+		categories = {
+			tu_originium_tech
+		}
+
+		ai_will_do = {
+			factor = 6
+		}
+	}
+	tu_landship_2 = {
+		army_fuel_consumption_factor = -0.05
+
+		path = {
+			leads_to_tech = tu_landship_3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+
+		start_year = 1106
+
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 6 y = 8 }
+		}
+
+		categories = {
+			tu_originium_tech
+		}
+
+		ai_will_do = {
+			factor = 5
+		}
+	}
+	tu_landship_3 = {
+		army_fuel_consumption_factor = -0.05
+
+		research_cost = 3
+
 		start_year = 1112
 
 		folder = {
 			name = mtgnavalfolder
-			position = { x = 3 y = 12 }
+			position = { x = 6 y = 12 }
 		}
 
 		categories = {
@@ -172,7 +240,12 @@ technologies = {
 		research_speed_factor = 0.02
 
 		path = {
-			leads_to_tech = tu_arts_units
+			leads_to_tech = interwar_antitank
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = tu_ori_weapons
 			research_cost_coeff = 1
 		}
 
@@ -182,7 +255,7 @@ technologies = {
 
 		folder = {
 			name = mtgnavalfolder
-			position = { x = 6 y = 2 }
+			position = { x = 9 y = 2 }
 		}
 
 		categories = {
@@ -192,63 +265,6 @@ technologies = {
 
 		ai_will_do = {
 			factor = 8
-		}
-	}
-	tu_arts_units = {
-		enable_subunits = {
-			tu_arts_caster
-		}
-
-		category_all_infantry = {
-			soft_attack = 0.05
-		}
-
-		path = {
-			leads_to_tech = tu_arts_amplifier
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-
-		start_year = 1103
-
-		folder = {
-			name = mtgnavalfolder
-			position = { x = 6 y = 6 }
-		}
-
-		categories = {
-			tu_originium_tech
-		}
-
-		ai_will_do = {
-			factor = 6
-		}
-	}
-	tu_arts_amplifier = {
-		category_all_infantry = {
-			soft_attack = 0.05
-		}
-
-		artillery_brigade = {
-			soft_attack = 0.05
-		}
-
-		research_cost = 2.5
-
-		start_year = 1109
-
-		folder = {
-			name = mtgnavalfolder
-			position = { x = 6 y = 10 }
-		}
-
-		categories = {
-			tu_originium_tech
-		}
-
-		ai_will_do = {
-			factor = 4
 		}
 	}
 	tu_ori_weapons = {
@@ -310,13 +326,27 @@ technologies = {
 			factor = 3
 		}
 	}
-	tu_landship_1 = {
+	interwar_antitank = {
+		enable_equipments = {
+			anti_tank_equipment_1
+		}
+
+		enable_subunits = {
+			anti_tank_brigade
+			anti_tank
+		}
+
 		path = {
-			leads_to_tech = tu_landship_2
+			leads_to_tech = antitank2
 			research_cost_coeff = 1
 		}
 
-		research_cost = 2
+		path = {
+			leads_to_tech = tu_arts_units
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
 
 		start_year = 1100
 
@@ -327,21 +357,25 @@ technologies = {
 
 		categories = {
 			tu_originium_tech
+			artillery
+			cat_anti_tank
 		}
 
 		ai_will_do = {
-			factor = 6
+			factor = 4
 		}
 	}
-	tu_landship_2 = {
-		army_fuel_consumption_factor = -0.05
+	antitank2 = {
+		enable_equipments = {
+			anti_tank_equipment_2
+		}
 
 		path = {
-			leads_to_tech = tu_landship_3
+			leads_to_tech = antitank5
 			research_cost_coeff = 1
 		}
 
-		research_cost = 2.5
+		research_cost = 2
 
 		start_year = 1106
 
@@ -352,22 +386,89 @@ technologies = {
 
 		categories = {
 			tu_originium_tech
+			artillery
+			cat_anti_tank
 		}
 
 		ai_will_do = {
-			factor = 5
+			factor = 2
 		}
 	}
-	tu_landship_3 = {
-		army_fuel_consumption_factor = -0.05
+	antitank5 = {
+		enable_equipments = {
+			anti_tank_equipment_3
+		}
 
-		research_cost = 3
+		research_cost = 2.5
 
 		start_year = 1112
 
 		folder = {
 			name = mtgnavalfolder
 			position = { x = 12 y = 12 }
+		}
+
+		categories = {
+			tu_originium_tech
+			artillery
+			cat_anti_tank
+		}
+
+		ai_will_do = {
+			factor = 2
+		}
+	}
+	tu_arts_units = {
+		enable_subunits = {
+			tu_arts_caster
+		}
+
+		category_all_infantry = {
+			soft_attack = 0.05
+		}
+
+		path = {
+			leads_to_tech = tu_arts_amplifier
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+
+		start_year = 1103
+
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 15 y = 6 }
+		}
+
+		categories = {
+			tu_originium_tech
+		}
+
+		ai_will_do = {
+			factor = 6
+		}
+	}
+	tu_arts_amplifier = {
+		category_all_infantry = {
+			soft_attack = 0.05
+		}
+
+		artillery_brigade = {
+			soft_attack = 0.05
+		}
+
+		tu_arts_caster = {
+			soft_attack = 0.05
+		}
+
+		research_cost = 2.5
+
+		start_year = 1109
+
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 15 y = 10 }
 		}
 
 		categories = {

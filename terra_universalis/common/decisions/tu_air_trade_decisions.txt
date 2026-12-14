@@ -15,6 +15,10 @@ TU_air_trade_category = {
 		complete_effect = {
 			add_equipment_to_stockpile = { type = transport_plane_equipment amount = -5 }
 			add_equipment_to_stockpile = { type = convoy_1 amount = 10 }
+			if = {
+				limit = { has_tech = tu_cargo_rigging }
+				add_equipment_to_stockpile = { type = convoy_1 amount = 2 }
+			}
 		}
 
 		ai_will_do = {

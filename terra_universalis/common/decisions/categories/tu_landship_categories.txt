@@ -7,7 +7,10 @@ TU_landship_category = {
 	}
 
 	visible = {
-		has_tech = tu_landship_1
+		OR = {
+			has_tech = tu_landship_1
+			has_tech = tu_ori_mobile_cities
+		}
 	}
 
 	priority = 90

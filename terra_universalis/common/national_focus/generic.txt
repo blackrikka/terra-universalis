@@ -293,12 +293,8 @@ focus_tree = {
 				name = special_forces_bonus
 				bonus = 1.0
 				uses = 1
-				technology = paratroopers
-				technology = paratroopers2
-				technology = marines
-				technology = marines2
-				technology = tech_mountaineers
-				technology = tech_mountaineers2
+				category = para_tech
+				category = mountaineers_tech
 			}
 		}
 	}
@@ -408,7 +404,7 @@ focus_tree = {
 				bonus = 1.0
 				uses = 2
 				category = light_fighter
-				category = cat_heavy_fighter
+				category = cas_bomber
 			}
 		}
 	}
@@ -577,8 +573,8 @@ focus_tree = {
 				name = jet_rocket_bonus
 				ahead_reduction = 2
 				uses = 1 # was 2
-				category = rocketry
-				category = jet_technology
+				category = mot_rockets
+				category = air_equipment
 			}
 
 		}
@@ -1428,7 +1424,7 @@ focus_tree = {
 			add_tech_bonus = {
 				name = nuclear_bonus
 				ahead_reduction = 1 # was 2
-				category = nuclear
+				category = tu_originium_tech
 			}
 
 		}

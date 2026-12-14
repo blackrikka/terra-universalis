@@ -21,6 +21,7 @@ REPO = Path(__file__).resolve().parents[1]
 MOD = REPO / "terra_universalis"
 
 PLANES, CARGO, COST, DAYS = 5, 10, 10, 30
+GONDOLA_BONUS = 2    # 표준 화물 곤돌라 연구 시 개조 한 번에 추가 확보하는 화물 비행선
 # 건조 (사양서 67): 조선대 BUILD_SLOTS 곳에서 동시에. 한 곳에서 BUILD_DAYS 일 동안 민간 공장 BUILD_FACTORIES 개를 써서 BUILD_AMOUNT 대
 BUILD_SLOTS, BUILD_DAYS, BUILD_FACTORIES, BUILD_AMOUNT, BUILD_COST = 5, 90, 1, 1, 10
 CARGO_START = {"S": 60, "A": 40, "B": 25, "C": 10}     # tiers.py 가 읽는다
@@ -80,6 +81,10 @@ def main():
 		complete_effect = {
 			add_equipment_to_stockpile = { type = transport_plane_equipment amount = -%(planes)d }
 			add_equipment_to_stockpile = { type = convoy_1 amount = %(cargo)d }
+			if = {
+				limit = { has_tech = tu_cargo_rigging }
+				add_equipment_to_stockpile = { type = convoy_1 amount = %(extra)d }
+			}
 		}
 
 		ai_will_do = {
@@ -91,12 +96,14 @@ def main():
 		}
 	}
 %(build)s}
-""" % dict(cat=CAT, pm1=PLANES - 1, cost=COST, days=DAYS, planes=PLANES, cargo=CARGO, build=build_text()), encoding="utf-8")
+""" % dict(cat=CAT, pm1=PLANES - 1, cost=COST, days=DAYS, planes=PLANES, cargo=CARGO,
+           extra=GONDOLA_BONUS, build=build_text()), encoding="utf-8")
     ko = ["l_korean:",
           ' %s:0 "항공 화물"' % CAT,
           ' %s_desc:0 "바다를 건너는 무역은 화물 비행선이 나른다. 무역 화면에서 바다 건너 나라와 무역하려면 화물 비행선이 필요하다."' % CAT,
           ' TU_cargo_refit:0 "화물 비행선 개조"',
-          ' TU_cargo_refit_desc:0 "수송 비행선 §Y%d§!대를 화물 비행선 §G%d§!대로 개조한다. 화물 비행선은 무역 물자를 나른다."' % (PLANES, CARGO)] + [
+          ' TU_cargo_refit_desc:0 "수송 비행선 §Y%d§!대를 무역용 화물 비행선 §G%d§!대로 개조한다. §Y$tu_cargo_rigging$§! 연구 후에는 §G%d§!대를 얻는다."'
+          % (PLANES, CARGO, CARGO + GONDOLA_BONUS)] + [
           ' TU_cargo_build_%d:0 "화물 비행선 건조 (조선대 %d)"' % (i, i) for i in range(1, BUILD_SLOTS + 1)] + [
           ' TU_cargo_build_%d_desc:0 "%d일 동안 민간 공장 §Y%d§!개를 써서 화물 비행선 §G%d§!대를 만든다. 조선대 %d곳에서 동시에 지을 수 있다."'
           % (i, BUILD_DAYS, BUILD_FACTORIES, BUILD_AMOUNT, BUILD_SLOTS) for i in range(1, BUILD_SLOTS + 1)]
@@ -104,7 +111,8 @@ def main():
           ' %s:0 "Air Cargo"' % CAT,
           ' %s_desc:0 "Overseas trade is carried by cargo airships. You need them to trade with countries across the sea."' % CAT,
           ' TU_cargo_refit:0 "Refit Cargo Airships"',
-          ' TU_cargo_refit_desc:0 "Refit §Y%d§! transport airships into §G%d§! cargo airships, which carry trade."' % (PLANES, CARGO)] + [
+          ' TU_cargo_refit_desc:0 "Refit §Y%d§! transports into §G%d§! cargo airships for trade. Researching §Y$tu_cargo_rigging$§! raises the yield to §G%d§!."'
+          % (PLANES, CARGO, CARGO + GONDOLA_BONUS)] + [
           ' TU_cargo_build_%d:0 "Build a Cargo Airship (Slip %d)"' % (i, i) for i in range(1, BUILD_SLOTS + 1)] + [
           ' TU_cargo_build_%d_desc:0 "Use §Y%d§! civilian factory for %d days to build §G%d§! cargo airship. Up to %d can be built at once."'
           % (i, BUILD_FACTORIES, BUILD_DAYS, BUILD_AMOUNT, BUILD_SLOTS) for i in range(1, BUILD_SLOTS + 1)]

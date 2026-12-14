@@ -10,7 +10,7 @@
     갈래 뿌리 기술마다 "<뿌리>_tree" 그리드박스 (모두 같은 원점 → 기술 좌표가 곧 폴더 좌표), 칸 70x70, UPPER_LEFT.
     왼쪽에 테라력 연도 눈금, 위에 갈래 제목 (로컬라이제이션 키 TU_TECH_YEAR_<연도>, TU_TECHCOL_<폴더>_<열>).
     바닐라 배경 그림(연도·선이 박힌 그림)은 쓰지 않는다.
-- 탭 아이콘: 오리지늄 공학 = 산업 탭 그림, 광석병 의학 = 지원 탭 그림 (닻 그림 대신).
+- 옛 해군 탭 두 곳은 지원 탭의 큰 기술 상자를 공유해 첫 열과 연도 눈금의 겹침을 피한다.
 """
 
 import re
@@ -133,6 +133,14 @@ def build(TECHS, ERA, folders, all_folders, col_names):
     """TECHS: build_techs 의 기술 목록 (x 는 이미 GUI 칸 좌표로 바뀐 것). folders: 기술이 있는 폴더.
     col_names: {(folder, idx): (ko, en)}. 반환: 로컬라이제이션 (ko 목록, en 목록)."""
     s = base_path().read_text(encoding="utf-8-sig")
+    top = child_blocks(s, s.index("{") + 1, s.rindex("}"))
+    # 함선용 큰 칸은 원점에서 왼쪽으로 131px 튀어나오며 보너스도 다음 열에 걸친다.
+    # 지원 기술과 같은 183px 상자에서 아츠 유닛과 의료 기술의 이름을 표시한다.
+    frames = {name_of(s, a, b): s[start:b + 1] for _, start, a, b in top}
+    support = "techtree_support_folder_item"
+    for frame in ("techtree_mtgnavalfolder_item", "techtree_mtgnavalsupportfolder_item"):
+        if frame in frames and support in frames:
+            s = s.replace(frames[frame], frames[support].replace(support, frame, 1))
     top = child_blocks(s, s.index("{") + 1, s.rindex("}"))
     view = next(b for b in top if name_of(s, b[2], b[3]) == "countrytechtreeview")
     _, vh, va, vb = view
