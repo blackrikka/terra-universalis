@@ -41,6 +41,7 @@ TU_IBE_monthly = {
 		limit = { has_country_flag = TU_IBE_ishar_route }
 		set_variable = { TU_IBE_threat = 0 }
 	}
+	TU_IBE_pressure_monthly = yes
 }
 
 TU_IBE_cult_modifiers = {
@@ -80,7 +81,8 @@ TU_IBE_cult_modifiers = {
 }
 
 TU_IBE_cult_monthly = {
-	add_to_variable = { TU_IBE_cult = 2 }
+	# 사양서 81 6절: 자연 성장 +2 -> +1, 위협 가산 +1/+3/+5/+8 -> +1/+2/+3/+5
+	add_to_variable = { TU_IBE_cult = 1 }
 	if = {
 		limit = { check_variable = { TU_IBE_threat > 49 } }
 		add_to_variable = { TU_IBE_cult = 1 }
@@ -115,15 +117,15 @@ TU_IBE_cult_monthly = {
 	}
 	else_if = {
 		limit = { check_variable = { TU_IBE_cult > 79 } }
-		add_to_variable = { TU_IBE_threat = 8 }
-	}
-	else_if = {
-		limit = { check_variable = { TU_IBE_cult > 59 } }
 		add_to_variable = { TU_IBE_threat = 5 }
 	}
 	else_if = {
-		limit = { check_variable = { TU_IBE_cult > 39 } }
+		limit = { check_variable = { TU_IBE_cult > 59 } }
 		add_to_variable = { TU_IBE_threat = 3 }
+	}
+	else_if = {
+		limit = { check_variable = { TU_IBE_cult > 39 } }
+		add_to_variable = { TU_IBE_threat = 2 }
 	}
 	else_if = {
 		limit = { check_variable = { TU_IBE_cult > 19 } }
@@ -1422,6 +1424,7 @@ TU_IBE_lighthouse_monthly = {
 			limit = {
 				has_state_flag = TU_IBE_lh_damaged
 				NOT = { has_state_flag = TU_IBE_lh_repairing }
+				NOT = { has_state_flag = TU_IBE_lh_purging }
 				is_owned_and_controlled_by = ROOT
 			}
 			if = {
@@ -1490,25 +1493,37 @@ TU_IBE_lh_clear_damage = {
 	clr_state_flag = TU_IBE_lh_severe
 }
 
-TU_IBE_lh_damage = {
+TU_IBE_lh_damage_quiet = {
 	set_state_flag = TU_IBE_lh_damaged
 	clr_state_flag = TU_IBE_lh_severe
-	save_event_target_as = tu_ibe_lh_state
 	ROOT = {
 		activate_targeted_decision = { target = PREV decision = TU_IBE_lh_stage1 }
 		add_to_variable = { TU_IBE_lh_damaged = 1 }
+	}
+}
+
+TU_IBE_lh_damage = {
+	TU_IBE_lh_damage_quiet = yes
+	save_event_target_as = tu_ibe_lh_state
+	ROOT = {
+		add_to_variable = { TU_IBE_pressure = -10 }
+		clamp_variable = { var = TU_IBE_pressure min = 0 max = 100 }
 		country_event = { id = tu_ibe_ev.50 }
 	}
 }
 
-TU_IBE_lh_worsen = {
+TU_IBE_lh_worsen_quiet = {
 	set_state_flag = TU_IBE_lh_severe
-	save_event_target_as = tu_ibe_lh_state
 	ROOT = {
 		activate_targeted_decision = { target = PREV decision = TU_IBE_lh_stage2 }
 		add_to_variable = { TU_IBE_lh_severe = 1 }
-		country_event = { id = tu_ibe_ev.53 }
 	}
+}
+
+TU_IBE_lh_worsen = {
+	TU_IBE_lh_worsen_quiet = yes
+	save_event_target_as = tu_ibe_lh_state
+	ROOT = { country_event = { id = tu_ibe_ev.53 } }
 }
 
 TU_IBE_lighthouses_m1 = {
@@ -1556,6 +1571,129 @@ TU_IBE_threat_m2 = {
 		add_to_variable = { TU_IBE_threat = -2 }
 		clamp_variable = { var = TU_IBE_threat min = 0 max = 100 }
 	}
+}
+
+TU_IBE_pressure_monthly = {
+	if = {
+		limit = { has_country_flag = TU_IBE_ishar_route }
+		set_variable = { TU_IBE_pressure = 0 }
+	}
+	else = {
+		if = {
+			limit = { check_variable = { TU_IBE_threat < 40 } }
+			set_temp_variable = { tu_ibe_pr = 40 }
+			subtract_from_temp_variable = { tu_ibe_pr = TU_IBE_threat }
+			divide_temp_variable = { tu_ibe_pr = 4 }
+			add_to_variable = { TU_IBE_pressure = tu_ibe_pr }
+		}
+		else_if = {
+			limit = { check_variable = { TU_IBE_threat > 59.99 } }
+			add_to_variable = { TU_IBE_pressure = -5 }
+		}
+		# 교단이 바다를 부른다: 위협과 상관없이 세력 ÷ 25
+		set_temp_variable = { tu_ibe_pc = TU_IBE_cult }
+		divide_temp_variable = { tu_ibe_pc = 25 }
+		add_to_variable = { TU_IBE_pressure = tu_ibe_pc }
+		clamp_variable = { var = TU_IBE_pressure min = 0 max = 100 }
+		if = {
+			limit = {
+				check_variable = { TU_IBE_pressure > 69.99 }
+				NOT = { has_country_flag = TU_IBE_wave_warned }
+			}
+			set_country_flag = TU_IBE_wave_warned
+			country_event = { id = tu_ibe_ev.60 }
+		}
+		# 대해일 없이 압력이 빠지면 경고를 거둔다 (다음에 다시 70을 넘으면 또 경고한다). 해 둔 대비는 다음 대해일까지 남는다
+		if = {
+			limit = {
+				check_variable = { TU_IBE_pressure < 50 }
+				has_country_flag = TU_IBE_wave_warned
+			}
+			clr_country_flag = TU_IBE_wave_warned
+		}
+		if = {
+			limit = { check_variable = { TU_IBE_pressure > 99.99 } }
+			TU_IBE_great_wave = yes
+		}
+	}
+}
+
+TU_IBE_lh_wave_risk = {
+	set_temp_variable = { tu_ibe_wr = 60 }
+	set_temp_variable = { tu_ibe_f = TU_IBE_lh_fort }
+	multiply_temp_variable = { tu_ibe_f = -0.15 }
+	add_to_temp_variable = { tu_ibe_f = 1 }
+	multiply_temp_variable = { tu_ibe_wr = tu_ibe_f }
+	if = {
+		limit = { TU_IBE_garrison_40k = yes }
+		multiply_temp_variable = { tu_ibe_wr = 0.45 }
+	}
+	else_if = {
+		limit = { TU_IBE_garrison_20k = yes }
+		multiply_temp_variable = { tu_ibe_wr = 0.6 }
+	}
+	else_if = {
+		limit = { TU_IBE_garrison_10k = yes }
+		multiply_temp_variable = { tu_ibe_wr = 0.8 }
+	}
+	if = {
+		limit = { check_variable = { tu_ibe_wr < 20 } }
+		set_temp_variable = { tu_ibe_wr = 20 }
+	}
+	if = {
+		limit = { ROOT = { has_country_flag = TU_IBE_wave_kindled } }
+		multiply_temp_variable = { tu_ibe_wr = 0.5 }
+	}
+}
+
+TU_IBE_great_wave = {
+	set_variable = { TU_IBE_pressure = 0 }
+	clr_country_flag = TU_IBE_wave_warned
+	set_variable = { TU_IBE_wave_hit = 0 }
+	set_variable = { TU_IBE_wave_worse = 0 }
+	every_owned_state = {
+		limit = { has_state_flag = TU_IBE_lighthouse }
+		if = {
+			limit = {
+				NOT = { has_state_flag = TU_IBE_lh_damaged }
+				NOT = { has_state_flag = TU_IBE_lh_repairing }
+			}
+			TU_IBE_lh_wave_risk = yes
+			set_temp_variable_to_random = { var = tu_ibe_roll min = 0 max = 100 }
+			if = {
+				limit = { check_variable = { tu_ibe_roll < tu_ibe_wr } }
+				TU_IBE_lh_damage_quiet = yes
+				ROOT = { add_to_variable = { TU_IBE_wave_hit = 1 } }
+			}
+		}
+		else_if = {
+			limit = {
+				has_state_flag = TU_IBE_lh_damaged
+				NOT = { has_state_flag = TU_IBE_lh_severe }
+				NOT = { has_state_flag = TU_IBE_lh_repairing }
+				NOT = { has_state_flag = TU_IBE_lh_purging }
+			}
+			TU_IBE_lh_worsen_quiet = yes
+			ROOT = { add_to_variable = { TU_IBE_wave_worse = 1 } }
+		}
+		if = {
+			limit = {
+				TU_IBE_garrison_10k = yes
+				ROOT = { NOT = { has_country_flag = TU_IBE_wave_evacuated } }
+			}
+			TU_IBE_raid_damage = yes
+		}
+	}
+	add_to_variable = { TU_IBE_threat = 15 }
+	clamp_variable = { var = TU_IBE_threat min = 0 max = 100 }
+	if = {
+		limit = { NOT = { has_country_flag = TU_IBE_wave_evacuated } }
+		add_to_variable = { TU_IBE_cult = 10 }
+		clamp_variable = { var = TU_IBE_cult min = 10 max = 100 }
+	}
+	clr_country_flag = TU_IBE_wave_kindled
+	clr_country_flag = TU_IBE_wave_evacuated
+	country_event = { id = tu_ibe_ev.59 }
 }
 
 TU_IBE_threat_m1 = {

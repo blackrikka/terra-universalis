@@ -1,6 +1,36 @@
 add_namespace = tu_ibe_ev
 
 country_event = {
+	id = tu_ibe_ev.59
+	title = tu_ibe_ev.59.t
+	desc = tu_ibe_ev.59.d
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+
+	option = {
+		name = tu_ibe_ev.59.a
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+country_event = {
+	id = tu_ibe_ev.60
+	title = tu_ibe_ev.60.t
+	desc = tu_ibe_ev.60.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = tu_ibe_ev.60.a
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+country_event = {
 	id = tu_ibe_ev.50
 	title = tu_ibe_ev.50.t
 	desc = tu_ibe_ev.50.d

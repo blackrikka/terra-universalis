@@ -28,7 +28,7 @@ TU_IBE_coast_category = {
 			FROM = { NOT = { has_state_flag = TU_IBE_lh_building } }
 		}
 
-		cost = 50
+		cost = 35
 		days_remove = 60
 
 		modifier = {
@@ -262,7 +262,7 @@ TU_IBE_coast_category = {
 			FROM = { NOT = { has_state_flag = TU_IBE_lh_fort_building } }
 		}
 
-		cost = 40
+		cost = 30
 		days_remove = 45
 
 		modifier = {
@@ -301,6 +301,7 @@ TU_IBE_coast_category = {
 				is_owned_and_controlled_by = ROOT
 				has_state_flag = TU_IBE_lh_damaged
 				NOT = { has_state_flag = TU_IBE_lh_repairing }
+				NOT = { has_state_flag = TU_IBE_lh_purging }
 				NOT = { has_state_flag = TU_IBE_lh_severe }
 			}
 		}
@@ -327,6 +328,7 @@ TU_IBE_coast_category = {
 					NOT = { is_owned_and_controlled_by = ROOT }
 					NOT = { has_state_flag = TU_IBE_lh_damaged }
 					has_state_flag = TU_IBE_lh_repairing
+					has_state_flag = TU_IBE_lh_purging
 					NOT = { NOT = { has_state_flag = TU_IBE_lh_severe } }
 				}
 			}
@@ -359,6 +361,7 @@ TU_IBE_coast_category = {
 				is_owned_and_controlled_by = ROOT
 				has_state_flag = TU_IBE_lh_damaged
 				NOT = { has_state_flag = TU_IBE_lh_repairing }
+				NOT = { has_state_flag = TU_IBE_lh_purging }
 				has_state_flag = TU_IBE_lh_severe
 			}
 		}
@@ -385,6 +388,7 @@ TU_IBE_coast_category = {
 					NOT = { is_owned_and_controlled_by = ROOT }
 					NOT = { has_state_flag = TU_IBE_lh_damaged }
 					has_state_flag = TU_IBE_lh_repairing
+					has_state_flag = TU_IBE_lh_purging
 					NOT = { has_state_flag = TU_IBE_lh_severe }
 				}
 			}
@@ -426,9 +430,10 @@ TU_IBE_coast_category = {
 		available = {
 			num_of_civilian_factories_available_for_projects > 1
 			FROM = { NOT = { has_state_flag = TU_IBE_lh_repairing } }
+			FROM = { NOT = { has_state_flag = TU_IBE_lh_purging } }
 		}
 
-		cost = 25
+		cost = 15
 		days_remove = 30
 
 		modifier = {
@@ -478,18 +483,108 @@ TU_IBE_coast_category = {
 				tooltip = TU_IBE_lh_purge_tt
 				FROM = { TU_IBE_garrison_30k = yes }
 			}
+			FROM = { NOT = { has_state_flag = TU_IBE_lh_purging } }
 		}
 
-		cost = 10
+		cost = 20
+		days_remove = 30
 
 		complete_effect = {
-			FROM = { TU_IBE_lh_clear_damage = yes }
-			TU_IBE_threat_m3 = yes
-			army_experience = 2
+			FROM = { set_state_flag = { flag = TU_IBE_lh_purging days = 35 value = 1 } }
+		}
+
+		remove_effect = {
+			FROM = { clr_state_flag = TU_IBE_lh_purging }
+			if = {
+				limit = { FROM = { is_owned_and_controlled_by = ROOT has_state_flag = TU_IBE_lh_damaged } }
+				if = {
+					limit = { FROM = { TU_IBE_garrison_20k = yes } }
+					custom_effect_tooltip = TU_IBE_lh_purge_ok_tt
+					hidden_effect = {
+						FROM = {
+							TU_IBE_lh_clear_damage = yes
+							TU_IBE_raid_damage = yes
+						}
+						TU_IBE_threat_m3 = yes
+						army_experience = 2
+					}
+				}
+				else = {
+					custom_effect_tooltip = TU_IBE_lh_purge_fail_tt
+					hidden_effect = {
+						FROM = {
+							if = {
+								limit = { has_state_flag = TU_IBE_lh_severe }
+								TU_IBE_lh_collapse = yes
+							}
+							else = {
+								TU_IBE_lh_worsen = yes
+							}
+						}
+					}
+				}
+			}
 		}
 
 		ai_will_do = {
 			base = 5
+		}
+	}
+
+	TU_IBE_wave_kindle = {
+		icon = GFX_decision_generic_civil_support
+
+		allowed = {
+			original_tag = IBE
+		}
+
+		visible = {
+			has_country_flag = TU_IBE_coast
+			NOT = { has_country_flag = TU_IBE_ishar_route }
+			has_country_flag = TU_IBE_wave_warned
+		}
+
+		available = {
+			NOT = { has_country_flag = TU_IBE_wave_kindled }
+		}
+
+		cost = 75
+
+		complete_effect = {
+			set_country_flag = TU_IBE_wave_kindled
+		}
+
+		ai_will_do = {
+			base = 3
+		}
+	}
+
+	TU_IBE_wave_evacuate = {
+		icon = GFX_decision_generic_military
+
+		allowed = {
+			original_tag = IBE
+		}
+
+		visible = {
+			has_country_flag = TU_IBE_coast
+			NOT = { has_country_flag = TU_IBE_ishar_route }
+			has_country_flag = TU_IBE_wave_warned
+		}
+
+		available = {
+			NOT = { has_country_flag = TU_IBE_wave_evacuated }
+		}
+
+		cost = 25
+
+		complete_effect = {
+			set_country_flag = TU_IBE_wave_evacuated
+			add_stability = -0.05
+		}
+
+		ai_will_do = {
+			base = 2
 		}
 	}
 
