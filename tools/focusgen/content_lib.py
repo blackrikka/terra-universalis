@@ -63,6 +63,7 @@ class Country:
         self.ideas = []
         self.categories = []
         self.cat_holder = {}     # 분류 id -> 보유국 조건 (나라 태그 대신 이 조건을 가진 나라가 쓴다, 사양서 82)
+        self.open_ideas = set()     # allowed 를 쓰지 않는 국민정신
         self.decisions = {}
         self.events = []
         self.ko, self.en = {}, {}
@@ -103,9 +104,12 @@ class Country:
         return fid
 
     # ---------- 국민정신
-    def idea(self, sid, ko, en, mods, pic="generic_central_management", desc=("", ""), extra=""):
+    def idea(self, sid, ko, en, mods, pic="generic_central_management", desc=("", ""), extra="", anyone=False):
+        """anyone=True 면 allowed(태그 조건)를 쓰지 않는다: 장치를 물려받은 다른 나라도 가질 수 있는 국민정신 (사양서 83)."""
         iid = "TU_%s_%s" % (self.tag, sid)
         self.ideas.append((iid, pic, mods, extra))
+        if anyone:
+            self.open_ideas.add(iid)
         self.loc(iid, ko, en)
         self.loc(iid + "_desc", desc[0], desc[1])
         return iid
@@ -232,8 +236,9 @@ class Country:
         blocks = []
         for iid, pic, mods, extra in self.ideas:
             m = ind(["%s = %s" % kv for kv in mods.items()], 4)
-            blocks.append("\t\t%s = {\n\t\t\tpicture = %s\n\n\t\t\tallowed = {\n\t\t\t\toriginal_tag = %s\n\t\t\t}\n%s"
-                          "\n\t\t\tmodifier = {\n%s\n\t\t\t}\n\t\t}\n" % (iid, pic, t, extra, m))
+            allowed = "" if iid in self.open_ideas else "\n\t\t\tallowed = {\n\t\t\t\toriginal_tag = %s\n\t\t\t}\n" % t
+            blocks.append("\t\t%s = {\n\t\t\tpicture = %s\n%s%s"
+                          "\n\t\t\tmodifier = {\n%s\n\t\t\t}\n\t\t}\n" % (iid, pic, allowed, extra, m))
         (MOD / ("common/ideas/tu_%s_ideas.txt" % low)).write_text(
             "ideas = {\n\n\tcountry = {\n\n" + "\n".join(blocks) + "\t}\n}\n", encoding="utf-8")
         old = MOD / ("common/ideas/tu_%s_concept_ideas.txt" % low)

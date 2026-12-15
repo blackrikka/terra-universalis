@@ -44,7 +44,10 @@ TU_IBE_coast_category = {
 		remove_effect = {
 			FROM = { clr_state_flag = TU_IBE_lh_building }
 			if = {
-				limit = { FROM = { is_owned_and_controlled_by = ROOT } }
+				limit = {
+					has_country_flag = TU_IBE_journal
+					FROM = { is_owned_and_controlled_by = ROOT }
+				}
 				FROM = {
 					set_state_flag = TU_IBE_lighthouse
 					if = {
@@ -517,6 +520,10 @@ TU_IBE_coast_category = {
 							TU_IBE_raid_damage = yes
 						}
 						TU_IBE_threat_m3 = yes
+						if = {
+							limit = { has_country_flag = TU_IBE_studies }
+							TU_IBE_threat_m2 = yes
+						}
 						army_experience = 2
 					}
 				}
@@ -584,9 +591,12 @@ TU_IBE_coast_category = {
 		remove_effect = {
 			FROM = { clr_state_flag = TU_IBE_reclaiming }
 			if = {
-				limit = { FROM = { is_owned_and_controlled_by = ROOT } }
+				limit = {
+					has_country_flag = TU_IBE_journal
+					FROM = { is_owned_and_controlled_by = ROOT }
+				}
 				FROM = {
-					add_core_of = ROOT
+					add_core_of = IBE
 					clr_state_flag = TU_IBE_abandoned
 				}
 			}
@@ -679,11 +689,11 @@ TU_IBE_coast_category = {
 			NOT = { has_country_flag = TU_IBE_ishar_route }
 		}
 
-		cost = 50
-		days_re_enable = 180
+		cost = 35
+		days_re_enable = 120
 
 		complete_effect = {
-			TU_IBE_cult_m5 = yes
+			TU_IBE_cult_m8 = yes
 		}
 
 		ai_will_do = {
@@ -733,6 +743,124 @@ TU_IBE_coast_category = {
 
 		ai_will_do = {
 			base = 1
+		}
+	}
+
+	TU_IBE_cult_den_raid = {
+		icon = GFX_decision_generic_military
+
+		visible = {
+			has_country_flag = TU_IBE_journal
+			has_country_flag = TU_IBE_coast
+			NOT = { has_country_flag = TU_IBE_ishar_route }
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = TU_IBE_den_mp_tt
+				any_owned_state = { TU_IBE_home_coast = yes TU_IBE_garrison_20k = yes }
+			}
+		}
+
+		cost = 20
+		days_re_enable = 90
+		days_remove = 30
+
+		complete_effect = {
+			add_manpower = -1000
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = TU_IBE_den_ok_tt
+			hidden_effect = {
+				if = {
+					limit = { any_owned_state = { TU_IBE_home_coast = yes TU_IBE_garrison_20k = yes } }
+					TU_IBE_cult_m10 = yes
+					army_experience = 3
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 8
+		}
+	}
+
+	TU_IBE_cult_relief = {
+		icon = GFX_decision_generic_civil_support
+
+		visible = {
+			has_country_flag = TU_IBE_journal
+			has_country_flag = TU_IBE_coast
+			NOT = { has_country_flag = TU_IBE_ishar_route }
+		}
+
+		available = {
+			num_of_civilian_factories_available_for_projects > 1
+		}
+
+		cost = 25
+		days_re_enable = 120
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 2
+		}
+
+		remove_effect = {
+			TU_IBE_cult_m8 = yes
+			add_stability = 0.02
+		}
+
+		ai_will_do = {
+			base = 5
+		}
+	}
+
+	TU_IBE_specimen_show = {
+		icon = GFX_decision_generic_civil_support
+
+		visible = {
+			has_country_flag = TU_IBE_journal
+			has_country_flag = TU_IBE_coast
+			NOT = { has_country_flag = TU_IBE_ishar_route }
+			has_country_flag = TU_IBE_samples
+		}
+
+		cost = 30
+		days_re_enable = 180
+
+		complete_effect = {
+			TU_IBE_cult_m10 = yes
+			add_war_support = 0.02
+		}
+
+		ai_will_do = {
+			base = 6
+		}
+	}
+
+	TU_IBE_hunter_strike = {
+		icon = GFX_decision_generic_operation
+
+		visible = {
+			has_country_flag = TU_IBE_journal
+			has_country_flag = TU_IBE_coast
+			NOT = { has_country_flag = TU_IBE_ishar_route }
+			has_country_flag = TU_IBE_scouting
+		}
+
+		cost = 40
+		days_re_enable = 120
+
+		complete_effect = {
+			TU_IBE_cult_m10 = yes
+			TU_IBE_threat_m5 = yes
+			add_manpower = -1000
+		}
+
+		ai_will_do = {
+			base = 8
 		}
 	}
 
@@ -791,6 +919,10 @@ TU_IBE_coast_category = {
 
 		complete_effect = {
 			TU_IBE_threat_m4 = yes
+			if = {
+				limit = { has_country_flag = TU_IBE_studies }
+				TU_IBE_threat_m2 = yes
+			}
 			army_experience = 5
 		}
 
@@ -932,6 +1064,67 @@ TU_IBE_coast_category = {
 
 		ai_will_do = {
 			base = 1
+		}
+	}
+
+	TU_IBE_last_page = {
+		icon = GFX_decision_generic_civil_support
+
+		visible = {
+			has_country_flag = TU_IBE_journal
+			has_country_flag = TU_IBE_coast
+			NOT = { has_country_flag = TU_IBE_ishar_route }
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = TU_IBE_end_tide_tt
+				has_country_flag = TU_IBE_wave_survived
+			}
+			custom_trigger_tooltip = {
+				tooltip = TU_IBE_end_lights_tt
+				TU_IBE_all_lights_burn = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = TU_IBE_end_threat_tt
+				check_variable = { TU_IBE_threat < 21 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = TU_IBE_end_cult_tt
+				check_variable = { TU_IBE_cult < 21 }
+			}
+			num_of_civilian_factories_available_for_projects > 2
+		}
+
+		cost = 150
+		days_remove = 120
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = TU_IBE_end_ok_tt
+			custom_effect_tooltip = TU_IBE_end_fail_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						has_country_flag = TU_IBE_journal
+						NOT = { has_country_flag = TU_IBE_ishar_route }
+					}
+					if = {
+						limit = { TU_IBE_all_lights_burn = yes }
+						TU_IBE_ending_good = yes
+					}
+					else = {
+						country_event = { id = tu_ibe_ev.65 }
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 50
 		}
 	}
 

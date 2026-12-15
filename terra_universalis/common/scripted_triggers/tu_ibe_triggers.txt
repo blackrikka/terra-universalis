@@ -1,3 +1,42 @@
+TU_IBE_home_coast = {
+	OR = {
+		state = 199
+		state = 202
+		state = 205
+		state = 206
+		state = 208
+		state = 209
+		state = 211
+		state = 212
+		state = 214
+		state = 315
+		state = 317
+		state = 318
+		state = 319
+		state = 326
+		state = 470
+		state = 474
+		state = 1168
+		state = 1171
+		state = 1173
+		state = 1176
+		state = 1177
+		state = 1178
+		state = 1183
+		state = 1186
+		state = 1187
+		state = 1188
+		state = 1189
+		state = 1190
+		state = 1193
+		state = 1194
+		state = 1195
+		state = 1196
+		state = 1198
+		state = 1201
+	}
+}
+
 TU_IBE_garrison_10k = {
 	ROOT = { army_manpower_in_state = { state = PREV amount > 9999 } }
 }
@@ -12,4 +51,9 @@ TU_IBE_garrison_30k = {
 
 TU_IBE_garrison_40k = {
 	ROOT = { army_manpower_in_state = { state = PREV amount > 39999 } }
+}
+
+TU_IBE_all_lights_burn = {
+	check_variable = { TU_IBE_lighthouses > 4.99 }
+	check_variable = { TU_IBE_lh_damaged < 1 }
 }

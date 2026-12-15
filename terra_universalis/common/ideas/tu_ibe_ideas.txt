@@ -380,5 +380,57 @@ ideas = {
 				monthly_population = 0.2
 			}
 		}
+
+		TU_IBE_tide_watch = {
+			picture = generic_fortify_the_borders
+			name = TU_IBE_tide_watch
+
+			modifier = {
+				stability_weekly = 0.001
+				custom_modifier_tooltip = TU_IBE_tide_watch_mod
+			}
+		}
+
+		TU_IBE_tide_watch_2 = {
+			picture = generic_fortify_the_borders
+			name = TU_IBE_tide_watch
+
+			modifier = {
+				stability_weekly = 0.001
+				war_support_weekly = 0.001
+				custom_modifier_tooltip = TU_IBE_tide_watch_2_mod
+			}
+		}
+
+		TU_IBE_deep_trade = {
+			picture = generic_morale_bonus
+
+			allowed = {
+				original_tag = IBE
+			}
+
+			modifier = {
+				consumer_goods_factor = -0.05
+				local_resources_factor = 0.1
+			}
+		}
+
+		TU_IBE_keepers_legacy = {
+			picture = generic_morale_bonus
+
+			modifier = {
+				political_power_gain = 0.4
+				stability_factor = 0.05
+			}
+		}
+
+		TU_IBE_silent_coast = {
+			picture = generic_army_problems
+
+			modifier = {
+				stability_factor = -0.1
+				monthly_population = -0.1
+			}
+		}
 	}
 }

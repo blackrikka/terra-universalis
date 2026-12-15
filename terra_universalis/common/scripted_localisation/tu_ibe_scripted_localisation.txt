@@ -18,3 +18,27 @@ defined_text = {
 		localization_key = TU_IBE_deep_calm
 	}
 }
+
+defined_text = {
+	name = TU_IBE_GetCoastEnding
+	text = {
+		trigger = { has_country_flag = TU_IBE_path_inq }
+		localization_key = TU_IBE_coast_end_inq
+	}
+	text = {
+		trigger = { has_country_flag = TU_IBE_path_crown }
+		localization_key = TU_IBE_coast_end_crown
+	}
+	text = {
+		trigger = { has_country_flag = TU_IBE_path_sea }
+		localization_key = TU_IBE_coast_end_sea
+	}
+	text = {
+		trigger = { has_country_flag = TU_IBE_hunter_rule }
+		localization_key = TU_IBE_coast_end_hunter
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = TU_IBE_coast_end_other
+	}
+}

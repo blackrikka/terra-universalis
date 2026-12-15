@@ -490,6 +490,8 @@
 			unlock_decision_tooltip = TU_IBE_purification
 			unlock_decision_tooltip = TU_IBE_evacuate_town
 			unlock_decision_tooltip = TU_IBE_cult_inquiry
+			unlock_decision_tooltip = TU_IBE_cult_den_raid
+			unlock_decision_tooltip = TU_IBE_cult_relief
 		}
 	}
 
@@ -509,8 +511,14 @@
 
 		completion_reward = {
 			TU_IBE_threat_m3 = yes
-			add_political_power = 60
-			add_tech_bonus = { name = TU_IBE_sea_studies bonus = 0.75 uses = 1 category = industry }
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				custom_effect_tooltip = TU_IBE_studies_tt
+				hidden_effect = { set_country_flag = TU_IBE_studies }
+			}
+			else = {
+				add_political_power = 60
+			}
 			unlock_decision_tooltip = TU_IBE_sea_research
 		}
 	}
@@ -530,8 +538,13 @@
 		}
 
 		completion_reward = {
-			add_political_power = 60
-			add_tech_bonus = { name = TU_IBE_tide_charts bonus = 0.75 uses = 1 category = industry }
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				add_ideas = TU_IBE_tide_watch
+			}
+			else = {
+				add_political_power = 60
+			}
 		}
 	}
 
@@ -608,9 +621,21 @@
 				add_ideas = TU_IBE_watchful_coast
 			}
 			TU_IBE_threat_m5 = yes
-			set_country_flag = TU_IBE_coast_pp
-			custom_effect_tooltip = TU_IBE_coast_duty_tt
-			hidden_effect = { add_dynamic_modifier = { modifier = TU_IBE_coast_duty } }
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				custom_effect_tooltip = TU_IBE_coast_duty_tt
+				hidden_effect = {
+					set_country_flag = TU_IBE_coast_pp
+					add_to_variable = { TU_IBE_duty_pp = 0.15 }
+					if = {
+						limit = { NOT = { has_dynamic_modifier = { modifier = TU_IBE_coast_duty } } }
+						add_dynamic_modifier = { modifier = TU_IBE_coast_duty }
+					}
+				}
+			}
+			else = {
+				add_political_power = 60
+			}
 		}
 	}
 
@@ -630,8 +655,18 @@
 
 		completion_reward = {
 			TU_IBE_threat_m3 = yes
-			add_political_power = 60
-			add_tech_bonus = { name = TU_IBE_deep_sea_plan bonus = 0.75 uses = 1 category = industry }
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				custom_effect_tooltip = TU_IBE_plan_tt
+				hidden_effect = {
+					set_country_flag = TU_IBE_plan
+					add_to_variable = { TU_IBE_pressure = -30 }
+					clamp_variable = { var = TU_IBE_pressure min = 0 max = 100 }
+				}
+			}
+			else = {
+				add_political_power = 60
+			}
 			unlock_decision_tooltip = TU_IBE_deep_purge
 		}
 	}
@@ -715,8 +750,14 @@
 		}
 
 		completion_reward = {
-			add_political_power = 60
-			add_tech_bonus = { name = TU_IBE_aegir_contact bonus = 0.75 uses = 1 category = industry }
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				custom_effect_tooltip = TU_IBE_alarm_tt
+				hidden_effect = { set_country_flag = TU_IBE_alarm }
+			}
+			else = {
+				add_political_power = 60
+			}
 		}
 	}
 
@@ -735,8 +776,7 @@
 		}
 
 		completion_reward = {
-			add_political_power = 60
-			add_tech_bonus = { name = TU_IBE_deep_sea_trade bonus = 0.75 uses = 1 category = industry }
+			add_ideas = TU_IBE_deep_trade
 		}
 	}
 
@@ -1848,8 +1888,22 @@
 		}
 
 		completion_reward = {
-			add_political_power = 60
-			add_tech_bonus = { name = TU_IBE_lighthouse_keepers bonus = 0.75 uses = 1 category = industry }
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				add_political_power = 75
+				custom_effect_tooltip = TU_IBE_keepers_duty_tt
+				hidden_effect = {
+					set_country_flag = TU_IBE_coast_pp
+					add_to_variable = { TU_IBE_duty_pp = 0.25 }
+					if = {
+						limit = { NOT = { has_dynamic_modifier = { modifier = TU_IBE_coast_duty } } }
+						add_dynamic_modifier = { modifier = TU_IBE_coast_duty }
+					}
+				}
+			}
+			else = {
+				add_political_power = 60
+			}
 		}
 	}
 
@@ -1869,6 +1923,14 @@
 
 		completion_reward = {
 			TU_build_coastal_forts_2 = yes
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				custom_effect_tooltip = TU_IBE_wall_tt
+				hidden_effect = { set_country_flag = TU_IBE_wall }
+			}
+			else = {
+				add_political_power = 60
+			}
 		}
 	}
 
@@ -1887,8 +1949,15 @@
 		}
 
 		completion_reward = {
-			add_political_power = 60
-			add_tech_bonus = { name = TU_IBE_sea_samples bonus = 0.75 uses = 1 category = industry }
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				TU_IBE_cult_m5 = yes
+				hidden_effect = { set_country_flag = TU_IBE_samples }
+			}
+			else = {
+				add_political_power = 60
+			}
+			unlock_decision_tooltip = TU_IBE_specimen_show
 		}
 	}
 
@@ -2318,8 +2387,14 @@
 		}
 
 		completion_reward = {
-			add_political_power = 60
-			add_tech_bonus = { name = TU_IBE_watch_towers bonus = 0.75 uses = 1 category = industry }
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				custom_effect_tooltip = TU_IBE_towers_tt
+				hidden_effect = { set_country_flag = TU_IBE_towers }
+			}
+			else = {
+				add_political_power = 60
+			}
 		}
 	}
 
@@ -2339,6 +2414,14 @@
 
 		completion_reward = {
 			TU_build_coastal_forts_2 = yes
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				custom_effect_tooltip = TU_IBE_barriers_tt
+				hidden_effect = { set_country_flag = TU_IBE_barriers }
+			}
+			else = {
+				add_political_power = 60
+			}
 		}
 	}
 
@@ -2376,8 +2459,20 @@
 		}
 
 		completion_reward = {
-			add_political_power = 60
-			add_tech_bonus = { name = TU_IBE_deep_charts bonus = 0.75 uses = 1 category = industry }
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				if = {
+					limit = { has_idea = TU_IBE_tide_watch }
+					swap_ideas = { remove_idea = TU_IBE_tide_watch add_idea = TU_IBE_tide_watch_2 }
+				}
+				else = {
+					add_ideas = TU_IBE_tide_watch_2
+				}
+				custom_effect_tooltip = TU_IBE_charts_tt
+			}
+			else = {
+				add_political_power = 60
+			}
 		}
 	}
 
@@ -2396,8 +2491,15 @@
 		}
 
 		completion_reward = {
-			add_political_power = 60
-			add_tech_bonus = { name = TU_IBE_aegir_language bonus = 0.75 uses = 1 category = industry }
+			add_tech_bonus = { name = TU_IBE_aegir_language bonus = 1.0 uses = 2 category = electronics category = tu_originium_tech }
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				custom_effect_tooltip = TU_IBE_scripture_tt
+				hidden_effect = { set_country_flag = TU_IBE_scripture }
+			}
+			else = {
+				add_political_power = 60
+			}
 		}
 	}
 
@@ -2716,6 +2818,14 @@
 
 		completion_reward = {
 			TU_build_coastal_forts_2 = yes
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				custom_effect_tooltip = TU_IBE_ring_tt
+				hidden_effect = { set_country_flag = TU_IBE_ring }
+			}
+			else = {
+				add_political_power = 60
+			}
 		}
 	}
 
@@ -3013,8 +3123,16 @@
 		}
 
 		completion_reward = {
-			add_political_power = 60
-			add_tech_bonus = { name = TU_IBE_hunter_deep_scouting bonus = 0.75 uses = 1 category = industry }
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				TU_IBE_threat_m5 = yes
+				hidden_effect = { set_country_flag = TU_IBE_scouting }
+			}
+			else = {
+				add_political_power = 60
+			}
+			army_experience = 25
+			unlock_decision_tooltip = TU_IBE_hunter_strike
 		}
 	}
 

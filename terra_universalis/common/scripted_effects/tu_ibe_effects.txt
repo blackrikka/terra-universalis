@@ -35,6 +35,15 @@ TU_IBE_monthly = {
 	subtract_from_temp_variable = { tu_ibe_lh = TU_IBE_lh_damaged }
 	multiply_temp_variable = { tu_ibe_lh = -1 }
 	add_to_variable = { TU_IBE_threat = tu_ibe_lh }
+	# 조류 관측 (사양서 84)
+	if = {
+		limit = { has_idea = TU_IBE_tide_watch }
+		add_to_variable = { TU_IBE_threat = -1 }
+	}
+	else_if = {
+		limit = { has_idea = TU_IBE_tide_watch_2 }
+		add_to_variable = { TU_IBE_threat = -2 }
+	}
 	TU_IBE_cult_monthly = yes
 	clamp_variable = { var = TU_IBE_threat min = 0 max = 100 }
 	if = {
@@ -43,6 +52,7 @@ TU_IBE_monthly = {
 	}
 	TU_IBE_pressure_monthly = yes
 	TU_IBE_erosion_monthly = yes
+	TU_IBE_ending_check = yes
 }
 
 TU_IBE_cult_modifiers = {
@@ -83,11 +93,63 @@ TU_IBE_cult_modifiers = {
 
 TU_IBE_cult_monthly = {
 	# 사양서 81 6절: 자연 성장 +2 -> +1, 위협 가산 +1/+3/+5/+8 -> +1/+2/+3/+5
-	add_to_variable = { TU_IBE_cult = 1 }
+	set_temp_variable = { tu_ibe_grow = 1 }
 	if = {
 		limit = { check_variable = { TU_IBE_threat > 49 } }
-		add_to_variable = { TU_IBE_cult = 1 }
+		add_to_temp_variable = { tu_ibe_grow = 1 }
 	}
+	# 전쟁 지지도 (사양서 84): 10%마다 성장 -0.2. 성장을 0 밑으로 내리지는 않는다
+	if = {
+		limit = { has_war_support > 0.09 }
+		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+	}
+	if = {
+		limit = { has_war_support > 0.19 }
+		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+	}
+	if = {
+		limit = { has_war_support > 0.29 }
+		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+	}
+	if = {
+		limit = { has_war_support > 0.39 }
+		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+	}
+	if = {
+		limit = { has_war_support > 0.49 }
+		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+	}
+	if = {
+		limit = { has_war_support > 0.59 }
+		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+	}
+	if = {
+		limit = { has_war_support > 0.69 }
+		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+	}
+	if = {
+		limit = { has_war_support > 0.79 }
+		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+	}
+	if = {
+		limit = { has_war_support > 0.89 }
+		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+	}
+	if = {
+		limit = { has_war_support > 0.99 }
+		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+	}
+	clamp_temp_variable = { var = tu_ibe_grow min = 0 max = 2 }
+	if = {
+		limit = { has_country_flag = TU_IBE_scripture }
+		add_to_temp_variable = { tu_ibe_grow = -1 }
+	}
+	# 이샤믈라 루트에서는 신도가 힘이므로 억제하지 않는다
+	if = {
+		limit = { has_country_flag = TU_IBE_ishar_route }
+		set_temp_variable = { tu_ibe_grow = 1 }
+	}
+	add_to_variable = { TU_IBE_cult = tu_ibe_grow }
 	if = {
 		limit = { has_completed_focus = TU_IBE_faith_laws }
 		add_to_variable = { TU_IBE_cult = -1 }
@@ -1395,6 +1457,10 @@ TU_IBE_lh_update_risk = {
 		multiply_variable = { TU_IBE_lh_risk = 0.8 }
 	}
 	if = {
+		limit = { ROOT = { has_country_flag = TU_IBE_towers } }
+		multiply_variable = { TU_IBE_lh_risk = 0.8 }
+	}
+	if = {
 		limit = { check_variable = { TU_IBE_lh_risk < 2 } }
 		set_variable = { TU_IBE_lh_risk = 2 }
 	}
@@ -1452,6 +1518,10 @@ TU_IBE_lighthouse_monthly = {
 			if = {
 				limit = { has_state_flag = TU_IBE_lh_damaged }
 				multiply_temp_variable = { tu_ibe_raid = 3 }
+			}
+			if = {
+				limit = { ROOT = { has_country_flag = TU_IBE_ring } }
+				multiply_temp_variable = { tu_ibe_raid = 0.5 }
 			}
 			set_temp_variable_to_random = { var = tu_ibe_roll min = 0 max = 200 }
 			if = {
@@ -1588,10 +1658,14 @@ TU_IBE_erode_state = {
 	save_event_target_as = tu_ibe_ero_state
 	if = {
 		limit = {
-			is_core_of = ROOT
+			is_core_of = IBE
 			check_variable = { TU_IBE_erosion > 2.99 }
+			OR = {
+				ROOT = { NOT = { has_country_flag = TU_IBE_barriers } }
+				check_variable = { TU_IBE_erosion > 3.99 }
+			}
 		}
-		remove_core_of = ROOT
+		remove_core_of = IBE
 		set_state_flag = TU_IBE_abandoned
 		set_variable = { TU_IBE_erosion = 0 }
 		ROOT = { country_event = { id = tu_ibe_ev.61 } }
@@ -1605,7 +1679,7 @@ TU_IBE_erosion_monthly = {
 	if = {
 		limit = { check_variable = { TU_IBE_threat > 69.99 } }
 		random_owned_controlled_state = {
-			limit = { is_coastal = yes }
+			limit = { TU_IBE_home_coast = yes }
 			TU_IBE_erode_state = yes
 		}
 	}
@@ -1613,13 +1687,13 @@ TU_IBE_erosion_monthly = {
 		limit = { check_variable = { TU_IBE_threat > 89.99 } }
 		random_owned_controlled_state = {
 			limit = {
-				is_coastal = yes
+				TU_IBE_home_coast = yes
 				NOT = { has_state_flag = TU_IBE_eroded_now }
 			}
 			TU_IBE_erode_state = yes
 		}
 		every_owned_state = {
-			limit = { is_coastal = yes }
+			limit = { TU_IBE_home_coast = yes }
 			add_dynamic_modifier = { modifier = TU_IBE_abandoned_coast days = 32 }
 		}
 	}
@@ -1636,6 +1710,10 @@ TU_IBE_pressure_monthly = {
 			set_temp_variable = { tu_ibe_pr = 40 }
 			subtract_from_temp_variable = { tu_ibe_pr = TU_IBE_threat }
 			divide_temp_variable = { tu_ibe_pr = 4 }
+			if = {
+				limit = { has_country_flag = TU_IBE_alarm }
+				multiply_temp_variable = { tu_ibe_pr = 0.5 }
+			}
 			add_to_variable = { TU_IBE_pressure = tu_ibe_pr }
 		}
 		else_if = {
@@ -1645,6 +1723,10 @@ TU_IBE_pressure_monthly = {
 		# 교단이 바다를 부른다: 위협과 상관없이 세력 ÷ 25
 		set_temp_variable = { tu_ibe_pc = TU_IBE_cult }
 		divide_temp_variable = { tu_ibe_pc = 25 }
+		if = {
+			limit = { has_country_flag = TU_IBE_alarm }
+			multiply_temp_variable = { tu_ibe_pc = 0.5 }
+		}
 		add_to_variable = { TU_IBE_pressure = tu_ibe_pc }
 		clamp_variable = { var = TU_IBE_pressure min = 0 max = 100 }
 		if = {
@@ -1693,6 +1775,10 @@ TU_IBE_lh_wave_risk = {
 		set_temp_variable = { tu_ibe_wr = 20 }
 	}
 	if = {
+		limit = { ROOT = { has_country_flag = TU_IBE_wall } }
+		multiply_temp_variable = { tu_ibe_wr = 0.8 }
+	}
+	if = {
 		limit = { ROOT = { has_country_flag = TU_IBE_wave_kindled } }
 		multiply_temp_variable = { tu_ibe_wr = 0.5 }
 	}
@@ -1700,6 +1786,7 @@ TU_IBE_lh_wave_risk = {
 
 TU_IBE_great_wave = {
 	set_variable = { TU_IBE_pressure = 0 }
+	set_country_flag = TU_IBE_wave_survived
 	clr_country_flag = TU_IBE_wave_warned
 	set_variable = { TU_IBE_wave_hit = 0 }
 	set_variable = { TU_IBE_wave_worse = 0 }
@@ -1736,13 +1823,21 @@ TU_IBE_great_wave = {
 			TU_IBE_raid_damage = yes
 		}
 	}
-	add_to_variable = { TU_IBE_threat = 15 }
-	clamp_variable = { var = TU_IBE_threat min = 0 max = 100 }
+	set_variable = { TU_IBE_wave_thr = 15 }
+	set_variable = { TU_IBE_wave_cult = 10 }
 	if = {
-		limit = { NOT = { has_country_flag = TU_IBE_wave_evacuated } }
-		add_to_variable = { TU_IBE_cult = 10 }
-		clamp_variable = { var = TU_IBE_cult min = 10 max = 100 }
+		limit = { has_country_flag = TU_IBE_plan }
+		set_variable = { TU_IBE_wave_thr = 8 }
+		set_variable = { TU_IBE_wave_cult = 5 }
 	}
+	if = {
+		limit = { has_country_flag = TU_IBE_wave_evacuated }
+		set_variable = { TU_IBE_wave_cult = 0 }
+	}
+	add_to_variable = { TU_IBE_threat = TU_IBE_wave_thr }
+	clamp_variable = { var = TU_IBE_threat min = 0 max = 100 }
+	add_to_variable = { TU_IBE_cult = TU_IBE_wave_cult }
+	clamp_variable = { var = TU_IBE_cult min = 10 max = 100 }
 	clr_country_flag = TU_IBE_wave_kindled
 	clr_country_flag = TU_IBE_wave_evacuated
 	country_event = { id = tu_ibe_ev.59 }
@@ -1764,10 +1859,10 @@ TU_IBE_cult_m12 = {
 	}
 }
 
-TU_IBE_cult_m5 = {
-	custom_effect_tooltip = TU_IBE_cult_m5_tt
+TU_IBE_cult_m8 = {
+	custom_effect_tooltip = TU_IBE_cult_m8_tt
 	hidden_effect = {
-		add_to_variable = { TU_IBE_cult = -5 }
+		add_to_variable = { TU_IBE_cult = -8 }
 		clamp_variable = { var = TU_IBE_cult min = 10 max = 100 }
 	}
 }
@@ -1841,6 +1936,14 @@ TU_IBE_threat_m6 = {
 	}
 }
 
+TU_IBE_cult_m5 = {
+	custom_effect_tooltip = TU_IBE_cult_m5_tt
+	hidden_effect = {
+		add_to_variable = { TU_IBE_cult = -5 }
+		clamp_variable = { var = TU_IBE_cult min = 10 max = 100 }
+	}
+}
+
 TU_IBE_journal_inherit = {
 	if = {
 		limit = {
@@ -1852,10 +1955,55 @@ TU_IBE_journal_inherit = {
 		set_variable = { TU_IBE_threat = FROM.TU_IBE_threat }
 		set_variable = { TU_IBE_cult = FROM.TU_IBE_cult }
 		set_variable = { TU_IBE_pressure = FROM.TU_IBE_pressure }
+		set_variable = { TU_IBE_duty_pp = FROM.TU_IBE_duty_pp }
 		set_variable = { TU_IBE_calm_months = 0 }
 		if = {
 			limit = { FROM = { has_country_flag = TU_IBE_coast_pp } }
 			set_country_flag = TU_IBE_coast_pp
+		}
+		if = {
+			limit = { FROM = { has_country_flag = TU_IBE_wave_survived } }
+			set_country_flag = TU_IBE_wave_survived
+		}
+		if = {
+			limit = { FROM = { has_country_flag = TU_IBE_towers } }
+			set_country_flag = TU_IBE_towers
+		}
+		if = {
+			limit = { FROM = { has_country_flag = TU_IBE_ring } }
+			set_country_flag = TU_IBE_ring
+		}
+		if = {
+			limit = { FROM = { has_country_flag = TU_IBE_wall } }
+			set_country_flag = TU_IBE_wall
+		}
+		if = {
+			limit = { FROM = { has_country_flag = TU_IBE_barriers } }
+			set_country_flag = TU_IBE_barriers
+		}
+		if = {
+			limit = { FROM = { has_country_flag = TU_IBE_studies } }
+			set_country_flag = TU_IBE_studies
+		}
+		if = {
+			limit = { FROM = { has_country_flag = TU_IBE_samples } }
+			set_country_flag = TU_IBE_samples
+		}
+		if = {
+			limit = { FROM = { has_country_flag = TU_IBE_plan } }
+			set_country_flag = TU_IBE_plan
+		}
+		if = {
+			limit = { FROM = { has_country_flag = TU_IBE_alarm } }
+			set_country_flag = TU_IBE_alarm
+		}
+		if = {
+			limit = { FROM = { has_country_flag = TU_IBE_scripture } }
+			set_country_flag = TU_IBE_scripture
+		}
+		if = {
+			limit = { FROM = { has_country_flag = TU_IBE_scouting } }
+			set_country_flag = TU_IBE_scouting
 		}
 		if = {
 			limit = { FROM = { has_country_flag = TU_IBE_wave_warned } }
@@ -1868,6 +2016,14 @@ TU_IBE_journal_inherit = {
 		if = {
 			limit = { FROM = { has_country_flag = TU_IBE_wave_evacuated } }
 			set_country_flag = TU_IBE_wave_evacuated
+		}
+		if = {
+			limit = { FROM = { has_idea = TU_IBE_tide_watch } }
+			add_ideas = TU_IBE_tide_watch
+		}
+		if = {
+			limit = { FROM = { has_idea = TU_IBE_tide_watch_2 } }
+			add_ideas = TU_IBE_tide_watch_2
 		}
 		if = {
 			limit = { has_country_flag = TU_IBE_coast_pp }
@@ -1893,5 +2049,140 @@ TU_IBE_journal_inherit = {
 		TU_IBE_lh_recount = yes
 		TU_IBE_cult_modifiers = yes
 		country_event = { id = tu_ibe_ev.62 }
+	}
+	# 일지는 하나뿐이다: 합병된 나라에서 지운다 (나중에 독립해도 두 나라에서 같이 돌지 않게)
+	FROM = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = TU_IBE_coast_duty } }
+			remove_dynamic_modifier = { modifier = TU_IBE_coast_duty }
+		}
+		TU_IBE_tide_watch_end = yes
+		clr_country_flag = TU_IBE_journal
+		clr_country_flag = TU_IBE_coast_pp
+		clr_country_flag = TU_IBE_wave_warned
+		clr_country_flag = TU_IBE_wave_kindled
+		clr_country_flag = TU_IBE_wave_evacuated
+	}
+}
+
+TU_IBE_tide_watch_end = {
+	if = {
+		limit = { has_idea = TU_IBE_tide_watch }
+		remove_ideas = TU_IBE_tide_watch
+	}
+	if = {
+		limit = { has_idea = TU_IBE_tide_watch_2 }
+		remove_ideas = TU_IBE_tide_watch_2
+	}
+}
+
+TU_IBE_journal_close = {
+	clr_country_flag = TU_IBE_journal
+	clr_country_flag = TU_IBE_coast_pp
+	clr_country_flag = TU_IBE_wave_warned
+	clr_country_flag = TU_IBE_wave_kindled
+	clr_country_flag = TU_IBE_wave_evacuated
+	set_variable = { TU_IBE_pressure = 0 }
+	TU_IBE_tide_watch_end = yes
+	if = {
+		limit = { has_dynamic_modifier = { modifier = TU_IBE_coast_duty } }
+		remove_dynamic_modifier = { modifier = TU_IBE_coast_duty }
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = TU_IBE_cult_bane } }
+		remove_dynamic_modifier = { modifier = TU_IBE_cult_bane }
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = TU_IBE_cult_boon } }
+		remove_dynamic_modifier = { modifier = TU_IBE_cult_boon }
+	}
+	every_owned_state = {
+		limit = { TU_IBE_home_coast = yes }
+		set_variable = { TU_IBE_erosion = 0 }
+		if = {
+			limit = { has_dynamic_modifier = { modifier = TU_IBE_abandoned_coast } }
+			remove_dynamic_modifier = { modifier = TU_IBE_abandoned_coast }
+		}
+	}
+}
+
+TU_IBE_ending_good = {
+	set_country_flag = TU_IBE_ending_good
+	set_variable = { TU_IBE_threat = 0 }
+	set_variable = { TU_IBE_cult = 10 }
+	TU_IBE_journal_close = yes
+	every_owned_state = {
+		limit = {
+			TU_IBE_home_coast = yes
+			has_state_flag = TU_IBE_abandoned
+		}
+		add_core_of = IBE
+		clr_state_flag = TU_IBE_abandoned
+		clr_state_flag = TU_IBE_reclaiming
+	}
+	if = {
+		limit = { has_idea = TU_IBE_fear_of_the_sea }
+		remove_ideas = TU_IBE_fear_of_the_sea
+	}
+	if = {
+		limit = { has_idea = TU_IBE_fear_of_the_sea_eased }
+		remove_ideas = TU_IBE_fear_of_the_sea_eased
+	}
+	if = {
+		limit = { has_idea = TU_IBE_fear_of_the_sea_calmed }
+		remove_ideas = TU_IBE_fear_of_the_sea_calmed
+	}
+	country_event = { id = tu_ibe_ev.63 }
+}
+
+TU_IBE_ending_silent = {
+	set_country_flag = TU_IBE_silent_coast
+	set_country_flag = TU_IBE_lighthouse_fell
+	TU_IBE_journal_close = yes
+	every_owned_state = {
+		limit = {
+			OR = {
+				has_state_flag = TU_IBE_lighthouse
+				has_state_flag = TU_IBE_lh_building
+				has_state_flag = TU_IBE_lh_fort_building
+				has_state_flag = TU_IBE_reclaiming
+			}
+		}
+		clr_state_flag = TU_IBE_lighthouse
+		clr_state_flag = TU_IBE_lh_damaged
+		clr_state_flag = TU_IBE_lh_severe
+		clr_state_flag = TU_IBE_lh_repairing
+		clr_state_flag = TU_IBE_lh_purging
+		clr_state_flag = TU_IBE_lh_building
+		clr_state_flag = TU_IBE_lh_fort_building
+		clr_state_flag = TU_IBE_reclaiming
+	}
+	set_variable = { TU_IBE_lighthouses = 0 }
+	set_variable = { TU_IBE_lh_damaged = 0 }
+	set_variable = { TU_IBE_lh_severe = 0 }
+	country_event = { id = tu_ibe_ev.64 }
+}
+
+TU_IBE_ending_check = {
+	set_variable = { TU_IBE_lost_coast = 0 }
+	every_owned_state = {
+		limit = {
+			TU_IBE_home_coast = yes
+			has_state_flag = TU_IBE_abandoned
+		}
+		ROOT = { add_to_variable = { TU_IBE_lost_coast = 1 } }
+	}
+	if = {
+		limit = {
+			check_variable = { TU_IBE_lost_coast > 4.99 }
+			NOT = { has_country_flag = TU_IBE_ishar_route }
+			NOT = {
+				AND = {
+					has_country_flag = TU_IBE_leader_skadi
+					has_country_leader = { character = TU_IBE_skadi ruling_only = yes }
+				}
+			}
+		}
+		TU_IBE_ending_silent = yes
 	}
 }

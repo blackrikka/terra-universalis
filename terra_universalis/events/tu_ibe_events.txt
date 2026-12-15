@@ -734,6 +734,11 @@ country_event = {
 			factor = 1
 		}
 		set_country_flag = TU_IBE_ishar_route
+		hidden_effect = { set_country_flag = TU_IBE_journal }
+		if = {
+			limit = { has_idea = TU_IBE_silent_coast }
+			remove_ideas = TU_IBE_silent_coast
+		}
 		recruit_character = TU_IBE_ishar_mla
 		set_politics = { ruling_party = neutrality elections_allowed = no }
 		promote_character = {
@@ -756,6 +761,53 @@ country_event = {
 
 	option = {
 		name = tu_ibe_ev.62.a
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+country_event = {
+	id = tu_ibe_ev.63
+	title = tu_ibe_ev.63.t
+	desc = tu_ibe_ev.63.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = tu_ibe_ev.63.a
+		ai_chance = {
+			factor = 1
+		}
+		add_ideas = TU_IBE_keepers_legacy
+	}
+}
+
+country_event = {
+	id = tu_ibe_ev.64
+	title = tu_ibe_ev.64.t
+	desc = tu_ibe_ev.64.d
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+
+	option = {
+		name = tu_ibe_ev.64.a
+		ai_chance = {
+			factor = 1
+		}
+		add_ideas = TU_IBE_silent_coast
+	}
+}
+
+country_event = {
+	id = tu_ibe_ev.65
+	title = tu_ibe_ev.65.t
+	desc = tu_ibe_ev.65.d
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+
+	option = {
+		name = tu_ibe_ev.65.a
 		ai_chance = {
 			factor = 1
 		}
