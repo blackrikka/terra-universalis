@@ -936,7 +936,7 @@ C.ev(36, ("엄지", "The Thumb"),
 C.ev(37, ("발렌치나", "Valencina"),
      ("엄지에서 보낸 지휘관이 회의실 문을 걷어차고 들어왔다. 그녀는 아무에게도 고개를 숙이지 않았다.\\n\\n\"지긋지긋해, 너도 패밀리도, 모두 다!!!\"",
       "The commander sent by the Thumb kicks the meeting-room door open. She bows to no one.\\n\\n\"I'm sick of it. You, the family, all of it!!!\""),
-     [("...잘 부탁한다, 발렌치나.", "...Welcome aboard, Valencina.", ["recruit_character = TU_SIR_valencina", "army_experience = 25", FLAG("valencina_theme"), "play_song = \"tu_sir_valencina\""], 1)],
+     [("...잘 부탁한다, 발렌치나.", "...Welcome aboard, Valencina.", ["recruit_character = TU_SIR_valencina", "army_experience = 25", FLAG("valencina_theme")], 1)],
      picture="GFX_report_event_generic_battle")
 for sid in ("bellone_rebuild", "gambino_legion", "saluzzo_keys"):
     next(x for x in C.focuses if x["id"] == "TU_SIR_" + sid)["reward"].append(EV(35, 10))
