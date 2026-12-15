@@ -3,17 +3,22 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_support_caster = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = VIC }
+		visible = { NOT = { has_country_flag = TU_VIC_dissolved_caster } NOT = { has_country_flag = TU_VIC_absorbed_caster } NOT = { has_country_flag = TU_VIC_purged_caster } }
 		cost = 40
 		days_re_enable = 90
 		fire_only_once = no
 		complete_effect = { TU_VIC_support_caster = yes }
-		ai_will_do = { base = 1 }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 political_power < 120 }
+			modifier = { factor = 0 check_variable = { TU_VIC_loyalty_caster > 59 } }
+		}
 	}
 
 	TU_VIC_dec_appease_caster = {
 		icon = GFX_decision_generic_fundraising
 		allowed = { original_tag = VIC }
-		visible = { check_variable = { TU_VIC_loyalty_caster < 55 } }
+		visible = { check_variable = { TU_VIC_loyalty_caster < 55 } NOT = { has_country_flag = TU_VIC_dissolved_caster } NOT = { has_country_flag = TU_VIC_absorbed_caster } NOT = { has_country_flag = TU_VIC_purged_caster } }
 		cost = 25
 		days_re_enable = 60
 		fire_only_once = no
@@ -24,17 +29,22 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_support_wellington = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = VIC }
+		visible = { NOT = { has_country_flag = TU_VIC_dissolved_wellington } NOT = { has_country_flag = TU_VIC_absorbed_wellington } NOT = { has_country_flag = TU_VIC_purged_wellington } }
 		cost = 40
 		days_re_enable = 90
 		fire_only_once = no
 		complete_effect = { TU_VIC_support_wellington = yes }
-		ai_will_do = { base = 1 }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 political_power < 120 }
+			modifier = { factor = 0 check_variable = { TU_VIC_loyalty_wellington > 59 } }
+		}
 	}
 
 	TU_VIC_dec_appease_wellington = {
 		icon = GFX_decision_generic_fundraising
 		allowed = { original_tag = VIC }
-		visible = { check_variable = { TU_VIC_loyalty_wellington < 55 } }
+		visible = { check_variable = { TU_VIC_loyalty_wellington < 55 } NOT = { has_country_flag = TU_VIC_dissolved_wellington } NOT = { has_country_flag = TU_VIC_absorbed_wellington } NOT = { has_country_flag = TU_VIC_purged_wellington } }
 		cost = 25
 		days_re_enable = 60
 		fire_only_once = no
@@ -45,17 +55,22 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_support_windermere = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = VIC }
+		visible = { NOT = { has_country_flag = TU_VIC_dissolved_windermere } NOT = { has_country_flag = TU_VIC_absorbed_windermere } NOT = { has_country_flag = TU_VIC_purged_windermere } }
 		cost = 40
 		days_re_enable = 90
 		fire_only_once = no
 		complete_effect = { TU_VIC_support_windermere = yes }
-		ai_will_do = { base = 1 }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 political_power < 120 }
+			modifier = { factor = 0 check_variable = { TU_VIC_loyalty_windermere > 59 } }
+		}
 	}
 
 	TU_VIC_dec_appease_windermere = {
 		icon = GFX_decision_generic_fundraising
 		allowed = { original_tag = VIC }
-		visible = { check_variable = { TU_VIC_loyalty_windermere < 55 } }
+		visible = { check_variable = { TU_VIC_loyalty_windermere < 55 } NOT = { has_country_flag = TU_VIC_dissolved_windermere } NOT = { has_country_flag = TU_VIC_absorbed_windermere } NOT = { has_country_flag = TU_VIC_purged_windermere } }
 		cost = 25
 		days_re_enable = 60
 		fire_only_once = no
@@ -66,17 +81,22 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_support_godolphin = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = VIC }
+		visible = { NOT = { has_country_flag = TU_VIC_dissolved_godolphin } NOT = { has_country_flag = TU_VIC_absorbed_godolphin } NOT = { has_country_flag = TU_VIC_purged_godolphin } }
 		cost = 40
 		days_re_enable = 90
 		fire_only_once = no
 		complete_effect = { TU_VIC_support_godolphin = yes }
-		ai_will_do = { base = 1 }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 political_power < 120 }
+			modifier = { factor = 0 check_variable = { TU_VIC_loyalty_godolphin > 59 } }
+		}
 	}
 
 	TU_VIC_dec_appease_godolphin = {
 		icon = GFX_decision_generic_fundraising
 		allowed = { original_tag = VIC }
-		visible = { check_variable = { TU_VIC_loyalty_godolphin < 55 } }
+		visible = { check_variable = { TU_VIC_loyalty_godolphin < 55 } NOT = { has_country_flag = TU_VIC_dissolved_godolphin } NOT = { has_country_flag = TU_VIC_absorbed_godolphin } NOT = { has_country_flag = TU_VIC_purged_godolphin } }
 		cost = 25
 		days_re_enable = 60
 		fire_only_once = no
@@ -87,17 +107,22 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_support_normandy = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = VIC }
+		visible = { NOT = { has_country_flag = TU_VIC_dissolved_normandy } NOT = { has_country_flag = TU_VIC_absorbed_normandy } NOT = { has_country_flag = TU_VIC_purged_normandy } }
 		cost = 40
 		days_re_enable = 90
 		fire_only_once = no
 		complete_effect = { TU_VIC_support_normandy = yes }
-		ai_will_do = { base = 1 }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 political_power < 120 }
+			modifier = { factor = 0 check_variable = { TU_VIC_loyalty_normandy > 59 } }
+		}
 	}
 
 	TU_VIC_dec_appease_normandy = {
 		icon = GFX_decision_generic_fundraising
 		allowed = { original_tag = VIC }
-		visible = { check_variable = { TU_VIC_loyalty_normandy < 55 } }
+		visible = { check_variable = { TU_VIC_loyalty_normandy < 55 } NOT = { has_country_flag = TU_VIC_dissolved_normandy } NOT = { has_country_flag = TU_VIC_absorbed_normandy } NOT = { has_country_flag = TU_VIC_purged_normandy } }
 		cost = 25
 		days_re_enable = 60
 		fire_only_once = no
@@ -108,17 +133,22 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_support_abercorn = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = VIC }
+		visible = { NOT = { has_country_flag = TU_VIC_dissolved_abercorn } NOT = { has_country_flag = TU_VIC_absorbed_abercorn } NOT = { has_country_flag = TU_VIC_purged_abercorn } }
 		cost = 40
 		days_re_enable = 90
 		fire_only_once = no
 		complete_effect = { TU_VIC_support_abercorn = yes }
-		ai_will_do = { base = 1 }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 political_power < 120 }
+			modifier = { factor = 0 check_variable = { TU_VIC_loyalty_abercorn > 59 } }
+		}
 	}
 
 	TU_VIC_dec_appease_abercorn = {
 		icon = GFX_decision_generic_fundraising
 		allowed = { original_tag = VIC }
-		visible = { check_variable = { TU_VIC_loyalty_abercorn < 55 } }
+		visible = { check_variable = { TU_VIC_loyalty_abercorn < 55 } NOT = { has_country_flag = TU_VIC_dissolved_abercorn } NOT = { has_country_flag = TU_VIC_absorbed_abercorn } NOT = { has_country_flag = TU_VIC_purged_abercorn } }
 		cost = 25
 		days_re_enable = 60
 		fire_only_once = no
@@ -129,17 +159,22 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_support_stafford = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = VIC }
+		visible = { NOT = { has_country_flag = TU_VIC_dissolved_stafford } NOT = { has_country_flag = TU_VIC_absorbed_stafford } NOT = { has_country_flag = TU_VIC_purged_stafford } }
 		cost = 40
 		days_re_enable = 90
 		fire_only_once = no
 		complete_effect = { TU_VIC_support_stafford = yes }
-		ai_will_do = { base = 1 }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 political_power < 120 }
+			modifier = { factor = 0 check_variable = { TU_VIC_loyalty_stafford > 59 } }
+		}
 	}
 
 	TU_VIC_dec_appease_stafford = {
 		icon = GFX_decision_generic_fundraising
 		allowed = { original_tag = VIC }
-		visible = { check_variable = { TU_VIC_loyalty_stafford < 55 } }
+		visible = { check_variable = { TU_VIC_loyalty_stafford < 55 } NOT = { has_country_flag = TU_VIC_dissolved_stafford } NOT = { has_country_flag = TU_VIC_absorbed_stafford } NOT = { has_country_flag = TU_VIC_purged_stafford } }
 		cost = 25
 		days_re_enable = 60
 		fire_only_once = no
@@ -150,17 +185,22 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_support_fife = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = VIC }
+		visible = { NOT = { has_country_flag = TU_VIC_dissolved_fife } NOT = { has_country_flag = TU_VIC_absorbed_fife } NOT = { has_country_flag = TU_VIC_purged_fife } }
 		cost = 40
 		days_re_enable = 90
 		fire_only_once = no
 		complete_effect = { TU_VIC_support_fife = yes }
-		ai_will_do = { base = 1 }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 political_power < 120 }
+			modifier = { factor = 0 check_variable = { TU_VIC_loyalty_fife > 59 } }
+		}
 	}
 
 	TU_VIC_dec_appease_fife = {
 		icon = GFX_decision_generic_fundraising
 		allowed = { original_tag = VIC }
-		visible = { check_variable = { TU_VIC_loyalty_fife < 55 } }
+		visible = { check_variable = { TU_VIC_loyalty_fife < 55 } NOT = { has_country_flag = TU_VIC_dissolved_fife } NOT = { has_country_flag = TU_VIC_absorbed_fife } NOT = { has_country_flag = TU_VIC_purged_fife } }
 		cost = 25
 		days_re_enable = 60
 		fire_only_once = no
@@ -210,7 +250,7 @@ TU_VIC_shard_category = {
 		days_mission_timeout = 600
 		is_good = no
 		fire_only_once = yes
-		cancel_trigger = { OR = { controls_state = 117 has_completed_focus = TU_VIC_a1_end } }
+		cancel_trigger = { OR = { TU_VIC_londinium_free = yes has_completed_focus = TU_VIC_a1_end } }
 		timeout_effect = { TU_VIC_shard_fire = yes }
 		ai_will_do = { base = 0 }
 	}
@@ -218,7 +258,7 @@ TU_VIC_shard_category = {
 	TU_VIC_dec_shard_corps = {
 		icon = GFX_decision_generic_intelligence_operation
 		allowed = { original_tag = VIC }
-		visible = { NOT = { controls_state = 117 } NOT = { has_country_flag = TU_VIC_shard_fired } NOT = { has_completed_focus = TU_VIC_a1_end } }
+		visible = { NOT = { TU_VIC_londinium_free = yes } NOT = { has_country_flag = TU_VIC_shard_fired } NOT = { has_completed_focus = TU_VIC_a1_end } }
 		available = {
 			command_power > 19
 			has_equipment = { infantry_equipment > 999 }
@@ -237,7 +277,7 @@ TU_VIC_shard_category = {
 	TU_VIC_dec_shard_rhodes = {
 		icon = GFX_decision_generic_operation
 		allowed = { original_tag = VIC }
-		visible = { NOT = { controls_state = 117 } NOT = { has_country_flag = TU_VIC_shard_fired } NOT = { has_completed_focus = TU_VIC_a1_end } country_exists = RHO }
+		visible = { NOT = { TU_VIC_londinium_free = yes } NOT = { has_country_flag = TU_VIC_shard_fired } NOT = { has_completed_focus = TU_VIC_a1_end } country_exists = RHO }
 		available = {
 			country_exists = RHO
 			NOT = { has_war_with = RHO }
@@ -258,7 +298,7 @@ TU_VIC_shard_category = {
 	TU_VIC_dec_shard_sabotage = {
 		icon = GFX_decision_generic_police_action
 		allowed = { original_tag = VIC }
-		visible = { NOT = { controls_state = 117 } NOT = { has_country_flag = TU_VIC_shard_fired } NOT = { has_completed_focus = TU_VIC_a1_end } }
+		visible = { NOT = { TU_VIC_londinium_free = yes } NOT = { has_country_flag = TU_VIC_shard_fired } NOT = { has_completed_focus = TU_VIC_a1_end } }
 		available = { command_power > 39 check_variable = { TU_VIC_shard > 39 } }
 		cost = 50
 		days_re_enable = 180

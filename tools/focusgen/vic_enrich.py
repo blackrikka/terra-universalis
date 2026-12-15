@@ -32,13 +32,13 @@ NEW = [
     # ---- B. 철혈의 대공 의회 (duk)
     ("duk", "iron_blood_oath", "철혈의 서약", "Oath of Iron and Blood", "대공들이 피로 서약해 의회를 한 몸으로 묶는다. 모든 공작의 충성도가 오르고 캐스터의 영향력이 커진다. 철혈의 서약 국민정신.",
      "The dukes swear in blood and bind the council into one body. Every duke's loyalty rises and Caster's influence grows.", 10, ["duk_oligarchic_order"],
-     [INF("caster", 15)] + [LOY(d, 4) for d in ALL] + ["add_ideas = TU_VIC_iron_blood_oath"], "unity"),
+     [INF("caster", 15)] + [LOY(d, 4) for d in ALL] + ["add_ideas = TU_VIC_iron_blood_oath", "add_to_variable = { TU_VIC_b_stance = 10 }"], "unity"),
     ("duk", "shard_levy", "파편 대비 동원령", "Levy Against the Shard", "각 영지에서 파편 피해에 대비할 구호대를 모집한다. 지휘력과 인력을 얻지만 애버콘의 충성도가 떨어진다.",
      "The estates muster relief teams to deal with the Shard’s aftermath. Gain command power and manpower at the cost of Abercorn’s loyalty.", 10, ["duk_fortified_estates"],
      ["add_command_power = 10", "add_manpower = 25000", LOY("abercorn", -3), INF("abercorn", 8)], "war"),
     ("duk", "wellington_deal", "웰링턴 군부 협약", "Pact with Wellington's Junta", "웰링턴 공작에게 군부의 자율을 약속한다. 웰링턴 충성도가 크게 오르지만 캐스터는 못마땅해한다.",
      "Promise Duke Wellington the army's autonomy. His loyalty rises sharply; Caster is displeased.", 10, ["iron_blood_oath"],
-     [LOY("wellington", 14), INF("wellington", 8), LOY("caster", -4), "army_experience = 30"], "army"),
+     [LOY("wellington", 14), INF("wellington", 8), LOY("caster", -4), "army_experience = 30", "add_to_variable = { TU_VIC_b_stance = 4 }"], "army"),
     ("duk", "windermere_front", "윈더미어 전선군", "Windermere's Frontier Corps", "윈더미어 공작의 전선 돌파군을 정규군으로 편입한다. 기갑 기술 보너스.",
      "Fold Duke Windermere's Breakthrough Corps into the regular army. An armour research bonus.", 10, ["iron_blood_oath"],
      [LOY("windermere", 12), INF("windermere", 8), "add_tech_bonus = { name = TU_VIC_duk_windermere bonus = 0.75 uses = 1 category = armor }", "army_experience = 25"], "arm"),
@@ -47,23 +47,23 @@ NEW = [
      ["add_manpower = 30000", "add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = VIC }", INF("caster", 8)], "army"),
     ("duk", "estate_courts", "영지 재판소", "Estate Courts", "영지마다 재판소를 두어 치안을 세운다. 안정도가 오르고 공작들의 충성도가 조금씩 오른다.",
      "Set up courts in each estate. Stability rises and every duke's loyalty improves a little.", 10, ["duk_treasury_loans"],
-     ["add_stability = 0.05"] + [LOY(d, 3) for d in ALL] + ["add_political_power = 50"], "pol"),
+     ["add_stability = 0.05"] + [LOY(d, 3) for d in ALL] + ["add_political_power = 50", "add_to_variable = { TU_VIC_b_stance = 6 }"], "pol"),
     ("duk", "grand_council", "대공 대회의", "The Grand Council", "모든 공작이 글래스고에 모인다. 영향력이 가장 높은 공작에게 더 큰 몫이 돌아간다. 이후 철혈 헌장에 이른다.",
      "All dukes gather in Glasgow. The most influential duke is rewarded most. Leads to the Iron Charter.", 15, ["estate_courts", "wellington_deal"],
-     [INF("caster", 10), INF("abercorn", 10), "add_political_power = 100", "add_stability = 0.03"], "pol"),
+     [INF("caster", 10), INF("abercorn", 10), "add_political_power = 100", "add_stability = 0.03", "add_to_variable = { TU_VIC_b_stance = 8 }"], "pol"),
     ("duk", "iron_charter", "철혈 헌장", "The Iron Charter", "대공 의회가 철혈 헌장을 반포한다. 군수 공장 2개, 고속 육상전함 프로젝트 해금, 의회 마무리 이벤트.",
      "The council proclaims the Iron Charter. Two military factories, unlocks the fast landship project, and a closing event.", 15, ["grand_council", "windermere_front", "ducal_levies"],
      ["TU_build_mil_factory = yes", "TU_build_mil_factory = yes", "set_country_flag = TU_VIC_dread_ready", "army_experience = 40", "country_event = { id = tu_vic_enr.1 }"], "ind"),
     # ---- A. 아슬란의 새벽 (asl)
     ("asl", "vina_proclamation", "비나의 선언", "Vina's Proclamation", "비나 빅토리아가 아슬란의 이름으로 전국에 선언한다. 왕당 공작들의 영향력이 오른다. 아슬란의 새벽 국민정신.",
      "Vina Victoria proclaims in Aslan's name across the land. Royalist dukes gain influence.", 10, ["aslan_legitimacy"],
-     [INF("normandy", 15), INF("fife", 12), "add_ideas = TU_VIC_aslan_dawn", "add_political_power = 50"], "prop"),
+     [INF("normandy", 15), INF("fife", 12), "add_ideas = TU_VIC_aslan_dawn", "add_political_power = 50", "add_to_variable = { TU_VIC_a_auth = 8 }"], "prop"),
     ("asl", "royal_oath", "근위대 서약", "Oath of the Royal Guard", "옛 근위대가 다시 아슬란에게 충성을 맹세한다. 노르망디 충성도가 오르고 인력이 늘어난다.",
      "The old guard swears loyalty to Aslan again. Normandy's loyalty rises and manpower grows.", 10, ["vina_proclamation"],
-     [LOY("normandy", 12), "add_manpower = 20000", "army_experience = 25"], "army"),
+     [LOY("normandy", 12), "add_manpower = 20000", "army_experience = 25", "add_to_variable = { TU_VIC_a_auth = 6 }"], "army"),
     ("asl", "exemplar_academy", "모범군 사관학교", "Exemplar Academy", "모범군의 장교를 키우는 학교를 연다. 육군 경험치와 보병 연구 보너스를 얻는다.",
      "Open a school for Exemplar officers. Gain army experience and an infantry research bonus.", 10, ["asl_royal_army"],
-     ["army_experience = 50", "add_tech_bonus = { name = TU_VIC_asl_academy bonus = 0.75 uses = 1 category = infantry_weapons }", INF("fife", 8)], "arm"),
+     ["army_experience = 50", "add_tech_bonus = { name = TU_VIC_asl_academy bonus = 0.75 uses = 1 category = infantry_weapons }", INF("fife", 8), "add_to_variable = { TU_VIC_a_auth = 4 }"], "arm"),
     ("asl", "steam_restoration", "스팀 나이트 복원 칙령", "Edict of Steam Restoration", "옛 스팀 나이트 공방을 복원하라는 칙령. 특수 프로젝트 '스팀 나이트 재건'이 열린다.",
      "An edict to restore the old Steam Knight workshops. Unlocks the Special Project 'Rebuild the Steam Knights'.", 10, ["exemplar_academy"],
      ["set_country_flag = TU_VIC_steam_ready", "TU_build_mil_factory = yes", "add_political_power = 40"], "ind"),
@@ -75,29 +75,29 @@ NEW = [
      ["add_political_power = 75", "add_stability = 0.04", INF("caster", -5), LOY("caster", -3)], "pol"),
     ("asl", "aslan_banner", "아슬란의 깃발", "The Banner of Aslan", "글래스고 광장에 아슬란의 깃발을 건다. 전쟁 지지가 오르고 인력이 늘어난다.",
      "Raise Aslan's banner in Glasgow's square. War support and manpower rise.", 10, ["royal_shard_edict", "steam_restoration"],
-     ["add_war_support = 0.08", "add_manpower = 25000", INF("normandy", 8), INF("fife", 8)], "war"),
+     ["add_war_support = 0.08", "add_manpower = 25000", INF("normandy", 8), INF("fife", 8), "add_to_variable = { TU_VIC_a_auth = 6 }"], "war"),
     ("asl", "dawn_enthroned", "새벽의 즉위식", "The Enthronement of Dawn", "새벽에 맞춰 왕좌에 오른다. 정치력과 안정도를 얻고 마무리 이벤트가 열린다.",
      "Take the throne at dawn. Gain political power and stability; a closing event follows.", 15, ["aslan_banner", "asl_coronation"],
      ["add_political_power = 100", "add_stability = 0.05", "set_country_flag = TU_VIC_exemplars_unlocked", "country_event = { id = tu_vic_enr.2 }"], "unity"),
     # ---- C. 자줏빛 불꽃 (drc)
     ("drc", "tara_envoys", "타라 사절단", "Tara Envoys", "타라 각지에 사절을 보내 불꽃의 동조자를 모은다. 웰링턴과 윈더미어의 영향력이 오른다. 자줏빛 불꽃 국민정신.",
      "Send envoys across Tara to gather sympathisers. Wellington and Windermere gain influence.", 10, ["drc_flame_arts"],
-     [INF("wellington", 12), INF("windermere", 10), "add_ideas = TU_VIC_purple_flame", "add_political_power = 40"], "pol"),
+     [INF("wellington", 12), INF("windermere", 10), "add_ideas = TU_VIC_purple_flame", "add_political_power = 40", "add_to_variable = { TU_VIC_c_fervor = 8 }"], "pol"),
     ("drc", "land_battleship_refit", "육상전함 개수", "Landship Refit", "웰링턴의 육상전함을 불꽃 연료로 개수한다. 웰링턴 충성도가 오르고 포병 연구 보너스를 얻는다.",
      "Refit Wellington's landships with flame fuel. His loyalty rises; artillery research bonus.", 10, ["drc_tara_arsenal"],
      [LOY("wellington", 12), "add_tech_bonus = { name = TU_VIC_drc_refit bonus = 0.75 uses = 1 category = artillery }", "army_experience = 30"], "arm"),
     ("drc", "purple_banners", "자줏빛 깃발", "Purple Banners", "자줏빛 깃발 아래 지원병이 모인다. 전쟁 지지와 인력이 오른다.",
      "Volunteers rally beneath purple banners. War support and manpower rise.", 10, ["tara_envoys"],
-     ["add_war_support = 0.08", "add_manpower = 25000", INF("windermere", 6)], "war"),
+     ["add_war_support = 0.08", "add_manpower = 25000", INF("windermere", 6), "add_to_variable = { TU_VIC_c_fervor = 8 }"], "war"),
     ("drc", "flame_forges", "불꽃 용광로", "Flame Forges", "불꽃 아츠로 달군 용광로를 세운다. 군수 공장과 산업 연구 보너스.",
      "Build forges heated by flame Arts. A military factory and an industry research bonus.", 10, ["drc_flame_academies"],
-     ["TU_build_mil_factory = yes", "add_tech_bonus = { name = TU_VIC_drc_forges bonus = 0.75 uses = 1 category = industry }"], "ind"),
+     ["TU_build_mil_factory = yes", "add_tech_bonus = { name = TU_VIC_drc_forges bonus = 0.75 uses = 1 category = industry }", "add_to_variable = { TU_VIC_c_fervor = 4 }"], "ind"),
     ("drc", "shard_burning", "파편 태우기", "Burn the Shard", "불꽃 아츠로 파편의 잔류 에너지를 소진한다. 오리지늄 공학 연구에 쓸 기록을 얻지만 시민들의 불안이 커진다.",
      "Burn off the Shard’s residual energy with flame Arts. The findings aid Originium engineering research, but public anxiety grows.", 10, ["purple_banners"],
      ["add_tech_bonus = { name = TU_VIC_drc_shard_burning bonus = 0.75 uses = 1 category = tu_originium_tech }", "add_stability = -0.02", LOY("windermere", 6)], "sec"),
     ("drc", "tara_pact", "타라 군사 협약", "Tara Military Pact", "타라 군벌과 군사 협약을 맺는다. 군 경험치와 보병 장비를 얻는다.",
      "Sign a military pact with Tara's warlords. Army experience and infantry equipment.", 10, ["land_battleship_refit", "flame_forges"],
-     ["army_experience = 40", "add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = VIC }", INF("wellington", 8)], "army"),
+     ["army_experience = 40", "add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = VIC }", INF("wellington", 8), "add_to_variable = { TU_VIC_c_fervor = 6 }"], "army"),
     ("drc", "reed_legacy", "리드의 유산", "Reed's Legacy", "웰링턴 충성도가 높으면 숨은 불꽃의 계승자가 나선다. 충성도 80 이상이면 전쟁 지지와 인력을 크게 얻고, 아니면 정치력만 얻는다.",
      "If Wellington's loyalty is high, a hidden heir of the flame steps forward: big war support and manpower at 80+, otherwise only political power.", 10, ["drc_draco_leader"],
      ["if = { limit = { check_variable = { TU_VIC_loyalty_wellington > 79 } } add_war_support = 0.10 add_manpower = 40000 army_experience = 50 }",
@@ -108,25 +108,25 @@ NEW = [
     # ---- D. 자구군 혁명 (par)
     ("par", "corps_networks", "자구군 연락망", "Self-Salvation Networks", "론디니움 안팎의 자구군 연락망을 잇는다. 지휘력을 얻고 개혁 공작들의 영향력을 높인다. 자구군 혁명 국민정신을 얻는다.",
      "Link the Self-Salvation Corps cells in and outside Londinium. Gain command power for relief work, reformist influence and the Self-Salvation Revolution national spirit.", 10, ["par_free_press"],
-     [INF("stafford", 12), INF("godolphin", 10), "add_command_power = 10", "add_ideas = TU_VIC_corps_revolution"], "sec"),
+     [INF("stafford", 12), INF("godolphin", 10), "add_command_power = 10", "add_ideas = TU_VIC_corps_revolution", "add_to_variable = { TU_VIC_d_fervor = 10 }"], "sec"),
     ("par", "rhodes_pact", "로도스 연락선", "Rhodes Island Link", "론디니움의 구호 기록을 모아 광석병 연구를 지원한다. 로도스 아일랜드와 교전 중이 아니라면 기록을 공유해 관계를 개선한다.",
      "Collect relief records from Londinium for Oripathy research. Share the records with Rhodes Island to improve relations if the two countries are at peace.", 10, ["corps_networks"],
-     ["add_tech_bonus = { name = TU_VIC_par_rhodes_pact bonus = 0.5 uses = 1 category = tu_oripathy_tech }", "if = { limit = { country_exists = RHO NOT = { has_war_with = RHO } } RHO = { add_opinion_modifier = { target = VIC modifier = TU_dip_trade } } }", "add_political_power = 40"], "dem"),
+     ["add_tech_bonus = { name = TU_VIC_par_rhodes_pact bonus = 0.5 uses = 1 category = tu_oripathy_tech }", "if = { limit = { country_exists = RHO NOT = { has_war_with = RHO } } RHO = { add_opinion_modifier = { target = VIC modifier = TU_dip_trade } } }", "add_political_power = 40", "add_to_variable = { TU_VIC_d_fervor = 8 }"], "dem"),
     ("par", "citizen_militia", "시민 민병대", "Citizen Militia", "시민 민병대에 소총을 나눈다. 인력과 보병 장비를 얻는다.",
      "Arm the citizen militia. Manpower and infantry equipment.", 10, ["corps_networks"],
      ["add_manpower = 30000", "add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = VIC }", LOY("godolphin", 6)], "arm"),
     ("par", "reform_assembly", "개혁 의회", "Reform Assembly", "개혁 의회를 열어 공작령의 개혁을 논한다. 개혁 공작의 영향력이 오르고 귀족이 반발한다.",
      "Convene a reform assembly. Reformist dukes gain influence; nobles object.", 10, ["par_elections"],
-     [INF("stafford", 10), INF("godolphin", 8), INF("caster", -6), LOY("caster", -3), "add_political_power = 50"], "pol"),
+     [INF("stafford", 10), INF("godolphin", 8), INF("caster", -6), LOY("caster", -3), "add_political_power = 50", "add_to_variable = { TU_VIC_d_fervor = 10 }"], "pol"),
     ("par", "clovisia_charter", "클로비시아 헌장", "Clovisia's Charter", "클로비시아가 새 헌장을 기초한다. 안정도와 정치력을 얻는다.",
      "Clovisia drafts a new charter. Gain stability and political power.", 10, ["reform_assembly", "par_rule_of_law"],
-     ["add_stability = 0.05", "add_political_power = 75", LOY("stafford", 8)], "pol"),
+     ["add_stability = 0.05", "add_political_power = 75", LOY("stafford", 8), "add_to_variable = { TU_VIC_d_fervor = 6 }"], "pol"),
     ("par", "faust_command", "파이스트의 지휘", "Faust's Command", "파이스트가 민병대를 전선 부대로 키운다. 육군 경험치와 기갑 연구 보너스.",
      "Faust turns the militia into frontline units. Army experience and an armour research bonus.", 10, ["citizen_militia"],
      ["army_experience = 50", "add_tech_bonus = { name = TU_VIC_par_faust bonus = 0.75 uses = 1 category = armor }"], "army"),
     ("par", "shard_dismantle", "파편 해체 작전", "Operation: Dismantle the Shard", "자구군이 파편의 핵심을 해체하고 그 기록을 연구소에 넘긴다. 안정도가 오르고 오리지늄 공학과 재앙 대응 연구에 보너스를 얻는다.",
      "The Corps dismantles the Shard’s core and shares its findings with local laboratories. Gain stability and a research bonus for Originium engineering or Catastrophe response.", 10, ["rhodes_pact", "faust_command"],
-     ["add_tech_bonus = { name = TU_VIC_par_shard_dismantle bonus = 1.0 uses = 1 category = tu_originium_tech category = tu_oripathy_tech }", "add_stability = 0.03", INF("godolphin", 8)], "sec"),
+     ["add_tech_bonus = { name = TU_VIC_par_shard_dismantle bonus = 1.0 uses = 1 category = tu_originium_tech category = tu_oripathy_tech }", "add_stability = 0.03", INF("godolphin", 8), "add_to_variable = { TU_VIC_d_fervor = 6 }"], "sec"),
     ("par", "republic_dawn", "공화정의 새벽", "Dawn of the Republic", "자구군의 혁명이 공화정으로 이어진다. 정치력을 얻고 마무리 이벤트가 열린다.",
      "The Corps' revolution becomes a republic. Gain political power; a closing event follows.", 15, ["clovisia_charter", "shard_dismantle", "par_pm_election"],
      ["add_political_power = 100", "add_stability = 0.05", "country_event = { id = tu_vic_enr.4 }"], "unity"),
@@ -169,16 +169,6 @@ DECISIONS = [
      "March under Aslan's banner. War support and royalist influence rise. 50 PP, every 90 days.", 50, 90, ["add_war_support = 0.02", INF("normandy", 4), INF("fife", 4)]),
     ("asl", "exemplar_drill", "모범군 시범 훈련", "Exemplar Drill", "모범군이 시범 훈련을 한다. 육군 경험치 25. 모범군 개편 이후. 정치력 40, 60일마다.",
      "The Exemplars hold a drill. 25 army experience. After the Exemplar reform. 40 PP, every 60 days.", 40, 60, ["army_experience = 25"]),
-    ("drc", "flame_rite", "불꽃 의식", "Flame Rite", "불꽃 의식을 열어 전쟁 지지를 올린다. 안정도가 조금 떨어진다. 정치력 50, 90일마다.",
-     "Hold a flame rite to raise war support; stability dips slightly. 50 PP, every 90 days.", 50, 90, ["add_war_support = 0.03", "add_stability = -0.01", LOY("windermere", 3)]),
-    ("drc", "tara_muster", "타라 소집", "Tara Muster", "타라 지원병을 소집한다. 인력 20000, 웰링턴의 영향력이 오른다. 정치력 60, 120일마다.",
-     "Muster Tara volunteers. 20000 manpower; Wellington gains influence. 60 PP, every 120 days.", 60, 120, ["add_manpower = 20000", INF("wellington", 4)]),
-    ("par", "rally", "시민 집회", "Citizen Rally", "시민 집회를 열어 개혁 공작의 영향력을 올린다. 안정도가 오른다. 정치력 50, 90일마다.",
-     "Hold a citizen rally; reformist influence and stability rise. 50 PP, every 90 days.", 50, 90, [INF("stafford", 4), INF("godolphin", 4), "add_stability = 0.01"]),
-    ("par", "shard_leaks", "파편 정보 유출", "Leak the Shard's Secrets", "자구군이 파편에 관한 조사 기록을 공개해 소문을 잠재운다. 정치력 40을 사용해 안정도를 2% 높인다. 120일마다 실행할 수 있다.",
-     "The Corps releases records of the Shard inquiry to quiet rumours. Spend 40 political power for 2% stability every 120 days.", 40, 120, ["add_stability = 0.02"]),
-    ("kzd", "tribute", "카즈델 조공", "Tribute to Kazdel", "카즈델에 조공을 바쳐 정치력을 얻는다. 안정도가 조금 떨어진다. 120일마다.",
-     "Pay Kazdel tribute to gain political power; stability dips slightly. Every 120 days.", 0, 120, ["add_political_power = 60", "add_stability = -0.01"]),
     ("kzd", "smuggled_arms", "빼돌린 무기", "Smuggled Arms", "징발에서 빼돌린 무기를 모은다. 보병 장비 1000. 정치력 50, 90일마다.",
      "Gather arms diverted from the levy. 1000 infantry equipment. 50 PP, every 90 days.", 50, 90,
      ["add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = VIC }"]),
@@ -274,8 +264,6 @@ def loc():
     for iid, k, e, dk, de, _ in IDEAS:
         ko += [' %s:0 "%s"' % (iid, k), ' %s_desc:0 "%s"' % (iid, dk)]
         en += [' %s:0 "%s"' % (iid, e), ' %s_desc:0 "%s"' % (iid, de)]
-    ko += [' TU_VIC_route_category:0 "노선 활동"', ' TU_VIC_route_category_desc:0 "선택한 노선의 고유 활동. 공작 의회와 사변 이후의 복구에 영향을 준다."']
-    en += [' TU_VIC_route_category:0 "Route Actions"', ' TU_VIC_route_category_desc:0 "Actions of the chosen route. They affect the dukes and recovery after the Incident."']
     for route, did, k, e, dk, de, *_ in DECISIONS:
         ko += [' TU_VIC_dec_%s_%s:0 "%s"' % (route, did, k), ' TU_VIC_dec_%s_%s_desc:0 "%s"' % (route, did, dk)]
         en += [' TU_VIC_dec_%s_%s:0 "%s"' % (route, did, e), ' TU_VIC_dec_%s_%s_desc:0 "%s"' % (route, did, de)]
@@ -293,21 +281,28 @@ def game_files():
                   "\t\t\tremoval_cost = -1", "\t\t\tmodifier = {"] + ["\t\t\t\t%s" % m for m in mods] + ["\t\t\t}", "\t\t}"]
     ideas += ["\t}", "}", ""]
     (MOD / "common" / "ideas" / "tu_vic_enrich_ideas.txt").write_text("\n".join(ideas), encoding="utf-8")
-    (MOD / "common" / "decisions" / "categories" / "tu_vic_route_categories.txt").write_text(
-        "# generated by tools/focusgen/vic_enrich.py (spec 81)\nTU_VIC_route_category = {\n\ticon = GFX_decision_category_generic_political_actions\n"
-        "\tallowed = { original_tag = VIC }\n\tpriority = 97\n}\n", encoding="utf-8")
-    dec = ["# generated by tools/focusgen/vic_enrich.py (spec 81)", "TU_VIC_route_category = {"]
-    for route, did, _, _, _, _, pp, days, eff in DECISIONS:
-        extra = {"exemplar_drill": "has_country_flag = TU_VIC_exemplars_unlocked", "shard_leaks": "NOT = { has_country_flag = TU_VIC_shard_fired }"}.get(did, "")
-        dec += ["\tTU_VIC_dec_%s_%s = {" % (route, did), "\t\ticon = GFX_decision_generic_political_discourse", "\t\tallowed = { original_tag = VIC }",
-                "\t\tvisible = { has_country_flag = TU_VIC_route_%s }" % ROUTE_FLAG[route]]
-        if extra:
-            dec += ["\t\tavailable = { %s }" % extra]
-        if pp:
-            dec += ["\t\tcost = %d" % pp]
-        dec += ["\t\tdays_re_enable = %d" % days, "\t\tfire_only_once = no", "\t\tcomplete_effect = {"] + ["\t\t\t%s" % e for e in eff] + ["\t\t}", "\t\tai_will_do = { base = 1 }", "\t}", ""]
-    dec += ["}", ""]
+    cat = {"duk": "TU_VIC_bcouncil_category", "par": "TU_VIC_dissolve_category", "asl": "TU_VIC_acourt_category",
+           "drc": "TU_VIC_flame_category", "kzd": "TU_VIC_crucible_category"}
+    dec = ["# generated by tools/focusgen/vic_enrich.py (spec 81): 루트별 카테고리(vic_routes.py)에 소속"]
+    for r, c in cat.items():
+        rows = [d for d in DECISIONS if d[0] == r]
+        if not rows:
+            continue
+        dec.append("%s = {" % c)
+        for route, did, _, _, _, _, pp, days, eff in rows:
+            extra = {"exemplar_drill": "has_country_flag = TU_VIC_exemplars_unlocked"}.get(did, "")
+            dec += ["\tTU_VIC_dec_%s_%s = {" % (route, did), "\t\ticon = GFX_decision_generic_political_discourse", "\t\tallowed = { original_tag = VIC }",
+                    "\t\tvisible = { has_country_flag = TU_VIC_route_%s }" % ROUTE_FLAG[route]]
+            if extra:
+                dec += ["\t\tavailable = { %s }" % extra]
+            if pp:
+                dec += ["\t\tcost = %d" % pp]
+            dec += ["\t\tdays_re_enable = %d" % days, "\t\tfire_only_once = no", "\t\tcomplete_effect = {"] + ["\t\t\t%s" % e for e in eff] + ["\t\t}", "\t\tai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }", "\t}", ""]
+        dec += ["}", ""]
     (MOD / "common" / "decisions" / "tu_vic_route_decisions.txt").write_text("\n".join(dec), encoding="utf-8")
+    old = MOD / "common" / "decisions" / "categories" / "tu_vic_route_categories.txt"
+    if old.exists():
+        old.unlink()
     ev = ["# generated by tools/focusgen/vic_enrich.py (spec 81)", "add_namespace = tu_vic_enr", ""]
     for n, _, _, _, _, _, _, ea, _, _, eb in ENDINGS:
         ev += ["country_event = {", "\tid = tu_vic_enr.%d" % n, "\ttitle = tu_vic_enr.%d.t" % n, "\tdesc = tu_vic_enr.%d.d" % n,

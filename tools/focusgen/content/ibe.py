@@ -1500,12 +1500,12 @@ ISHAR = [HAS("ishar_route")]
 C.ev(40, ("노랫소리", "A Song"),
      ("마지막 등대의 불빛이 꺼진 밤, 어디선가 노랫소리가 들려와..",
       "On the night the last lighthouse went dark, a song drifts in from somewhere.."),
-     [("내 착각인것같다", "It must be my imagination", [], 100),
-      ("조금은 빠져들어도 되겠지..", "Surely I can lose myself a little..", [FLAG("ishar_song_heard"), EV(41, 15)], 0)],
+     [("내 착각인것같다", "It must be my imagination", [], 0),     # AI 는 늘 두 번째를 고른다 (사람은 ai_chance 와 무관)
+      ("조금은 빠져들어도 되겠지..", "Surely I can lose myself a little..", [FLAG("ishar_song_heard"), EV(41, 15)], 100)],
      picture="GFX_report_event_generic_read_write",
      trigger=["original_tag = IBE", "has_completed_focus = TU_IBE_hunter_skadi", HAS("leader_skadi"),
               "has_country_leader = { character = TU_IBE_skadi ruling_only = yes }",
-              "check_variable = { TU_IBE_lighthouses < 1 }", HAS("lighthouse_fell"), "NOT = { %s }" % HAS("ishar_route")],
+              "OR = { is_ai = yes AND = { check_variable = { TU_IBE_lighthouses < 1 } %s } }" % HAS("lighthouse_fell"), "NOT = { %s }" % HAS("ishar_route")],
      mtth=20)
 C.ev(41, ("하나", "One"),
      ("노래가 더 가까워졌다. 스카디의 목소리가 파도와 섞인다.\\n\\n\"하나가...되는거야...\"",
@@ -1957,6 +1957,35 @@ for _d in C.focuses:
         _d["reward"].append(scar_steps(1))
     for _u in UNLOCKS.get(_name, []):
         _d["reward"].append("unlock_decision_tooltip = TU_IBE_%s" % _u)
+
+# ------------------------------------------------------------------ AI 는 늘 숨은 루트(이샤믈라 / 심해 왕국)로 간다
+# 사냥꾼 루트의 중점 사슬을 최우선으로 삼고, 그 루트와 겹칠 수 없는 중점은 고르지 않는다. 지도자는 스카디, 노랫소리 이벤트는 AI 에게는 등대와 상관없이 뜬다.
+_FOC = {x["id"]: x for x in C.focuses}
+_EXCL = set(_FOC["TU_IBE_hunter_skadi"]["me"])
+_chain = set()
+
+
+def _walk(fid):
+    if fid in _chain:
+        return
+    _chain.add(fid)
+    for grp in _FOC[fid]["pre"]:
+        pick = next((g for g in grp if g not in _EXCL), grp[0])
+        _walk(pick)
+
+
+_walk("TU_IBE_hunter_skadi")
+for _fid in _chain:
+    _FOC[_fid]["ai"] = 50
+for _fid in _EXCL:
+    _FOC[_fid]["ai"] = 0
+for _cat in C.decisions.values():
+    for _dd in _cat:
+        if _dd["id"] == "TU_IBE_hunters_contact":
+            _dd["ai"] = 100
+for _e in C.events:
+    if _e["id"] == "tu_ibe_ev.42":
+        _e["options"] = [(o[0], o[1], o[2], 100 if "TU_IBE_skadi" in str(o[2]) else 0) for o in _e["options"]]
 
 if __name__ == "__main__":
     C.write()

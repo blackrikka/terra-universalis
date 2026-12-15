@@ -221,13 +221,17 @@
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { controls_state = 117 }
+		available = { TU_VIC_londinium_free = yes }
 
 		completion_reward = {
 			country_event = { id = tu_vic_ev.10 }
 			army_experience = 25
 			add_war_support = 0.03
 			add_doctrine_cost_reduction = { name = TU_VIC_kzd_victory_parade cost_reduction = 0.4 uses = 1 category = land_doctrine }
+			# vic_tie
+			add_to_variable = { TU_VIC_loyalty_caster = 2 }
+			add_to_variable = { TU_VIC_loyalty_windermere = 2 }
+			add_to_variable = { TU_VIC_loyalty_normandy = 2 }
 		}
 	}
 
@@ -244,6 +248,8 @@
 		completion_reward = {
 			add_manpower = 10000
 			army_experience = 25
+			# vic_tie
+			add_to_variable = { TU_VIC_influence_windermere = 4 }
 		}
 	}
 
@@ -257,7 +263,7 @@
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
-		available = { controls_state = 117 }
+		available = { TU_VIC_londinium_free = yes }
 
 		completion_reward = {
 			add_ideas = TU_VIC_exp_londinium_vow
@@ -267,6 +273,9 @@
 			}
 			add_political_power = 60
 			add_stability = 0.03
+			# vic_tie
+			add_to_variable = { TU_VIC_loyalty_caster = 3 }
+			add_to_variable = { TU_VIC_loyalty_wellington = 3 }
 		}
 	}
 
@@ -307,6 +316,8 @@
 			TU_build_forts_2 = yes
 			add_doctrine_cost_reduction = { name = TU_VIC_lei_claim cost_reduction = 0.4 uses = 1 category = land_doctrine }
 			army_experience = 25
+			# vic_tie
+			add_to_variable = { TU_VIC_influence_abercorn = 4 }
 		}
 	}
 
@@ -396,6 +407,8 @@
 			add_doctrine_cost_reduction = { name = TU_VIC_lei_supply_hub cost_reduction = 0.4 uses = 1 category = land_doctrine }
 			TU_build_civ_factory = yes
 			TU_build_railway = yes
+			# vic_tie
+			add_to_variable = { TU_VIC_loyalty_abercorn = 4 }
 		}
 	}
 
@@ -430,6 +443,8 @@
 		completion_reward = {
 			add_political_power = 100
 			add_tech_bonus = { name = TU_VIC_col_claim bonus = 1.0 uses = 1 category = industry }
+			# vic_tie
+			add_to_variable = { TU_VIC_influence_normandy = 4 }
 		}
 	}
 
@@ -516,6 +531,9 @@
 			add_war_support = 0.03
 			add_doctrine_cost_reduction = { name = TU_VIC_col_tariff_reform cost_reduction = 0.4 uses = 1 category = land_doctrine }
 			add_stability = 0.03
+			# vic_tie
+			add_to_variable = { TU_VIC_influence_stafford = 3 }
+			add_to_variable = { TU_VIC_loyalty_normandy = 3 }
 		}
 	}
 
@@ -532,6 +550,9 @@
 		completion_reward = {
 			add_political_power = 60
 			add_tech_bonus = { name = TU_VIC_col_harbour_legacy bonus = 0.75 uses = 1 category = industry }
+			# vic_tie
+			add_to_variable = { TU_VIC_loyalty_normandy = 4 }
+			add_to_variable = { TU_VIC_influence_godolphin = 3 }
 		}
 	}
 
@@ -553,6 +574,8 @@
 			army_experience = 25
 			TU_build_infrastructure = yes
 			add_tech_bonus = { name = TU_VIC_bol_claim bonus = 0.75 uses = 1 category = industry category = construction_tech }
+			# vic_tie
+			add_to_variable = { TU_VIC_influence_godolphin = 4 }
 		}
 	}
 
@@ -675,6 +698,9 @@
 			add_doctrine_cost_reduction = { name = TU_VIC_bol_southern_fair cost_reduction = 0.4 uses = 1 category = land_doctrine }
 			add_stability = 0.03
 			TU_build_civ_factory = yes
+			# vic_tie
+			add_to_variable = { TU_VIC_loyalty_godolphin = 4 }
+			add_to_variable = { TU_VIC_influence_normandy = 3 }
 		}
 	}
 
@@ -712,6 +738,8 @@
 			add_stability = 0.05
 			TU_build_forts_2 = yes
 			TU_build_railway = yes
+			# vic_tie
+			add_to_variable = { TU_VIC_influence_fife = 4 }
 		}
 	}
 
@@ -815,6 +843,9 @@
 			add_ideas = TU_VIC_exp_northern_bloc
 			add_political_power = 60
 			add_stability = 0.03
+			# vic_tie
+			add_to_variable = { TU_VIC_loyalty_fife = 4 }
+			add_to_variable = { TU_VIC_influence_abercorn = 3 }
 		}
 	}
 
@@ -853,6 +884,8 @@
 			army_experience = 25
 			add_war_support = 0.03
 			add_doctrine_cost_reduction = { name = TU_VIC_kaz_claim cost_reduction = 0.4 uses = 1 category = land_doctrine }
+			# vic_tie
+			add_to_variable = { TU_VIC_influence_windermere = 4 }
 		}
 	}
 
@@ -976,5 +1009,8 @@
 		completion_reward = {
 			add_political_power = 60
 			add_stability = 0.03
+			# vic_tie
+			add_to_variable = { TU_VIC_loyalty_windermere = 3 }
+			add_to_variable = { TU_VIC_loyalty_wellington = 3 }
 		}
 	}
