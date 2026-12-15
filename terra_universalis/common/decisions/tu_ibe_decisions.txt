@@ -2,12 +2,12 @@ TU_IBE_coast_category = {
 	TU_IBE_restore_lighthouse = {
 		icon = GFX_decision_generic_construction
 
-		allowed = {
-			original_tag = IBE
-		}
-
 		state_target = yes
 		on_map_mode = map_only
+
+		target_root_trigger = {
+			has_country_flag = TU_IBE_journal
+		}
 
 		target_trigger = {
 			FROM = {
@@ -18,6 +18,7 @@ TU_IBE_coast_category = {
 		}
 
 		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 		}
 
@@ -28,7 +29,7 @@ TU_IBE_coast_category = {
 			FROM = { NOT = { has_state_flag = TU_IBE_lh_building } }
 		}
 
-		cost = 50
+		cost = 35
 		days_remove = 60
 
 		modifier = {
@@ -65,12 +66,12 @@ TU_IBE_coast_category = {
 	TU_IBE_lh_threat_vh = {
 		icon = GFX_decision_generic_civil_support
 
-		allowed = {
-			original_tag = IBE
-		}
-
 		state_target = yes
 		on_map_mode = map_and_decisions_view
+
+		target_root_trigger = {
+			has_country_flag = TU_IBE_journal
+		}
 
 		target_trigger = {
 			FROM = {
@@ -82,6 +83,7 @@ TU_IBE_coast_category = {
 		}
 
 		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 		}
 
@@ -99,12 +101,12 @@ TU_IBE_coast_category = {
 	TU_IBE_lh_threat_h = {
 		icon = GFX_decision_generic_civil_support
 
-		allowed = {
-			original_tag = IBE
-		}
-
 		state_target = yes
 		on_map_mode = map_and_decisions_view
+
+		target_root_trigger = {
+			has_country_flag = TU_IBE_journal
+		}
 
 		target_trigger = {
 			FROM = {
@@ -117,6 +119,7 @@ TU_IBE_coast_category = {
 		}
 
 		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 		}
 
@@ -134,12 +137,12 @@ TU_IBE_coast_category = {
 	TU_IBE_lh_threat_m = {
 		icon = GFX_decision_generic_civil_support
 
-		allowed = {
-			original_tag = IBE
-		}
-
 		state_target = yes
 		on_map_mode = map_and_decisions_view
+
+		target_root_trigger = {
+			has_country_flag = TU_IBE_journal
+		}
 
 		target_trigger = {
 			FROM = {
@@ -152,6 +155,7 @@ TU_IBE_coast_category = {
 		}
 
 		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 		}
 
@@ -169,12 +173,12 @@ TU_IBE_coast_category = {
 	TU_IBE_lh_threat_l = {
 		icon = GFX_decision_generic_civil_support
 
-		allowed = {
-			original_tag = IBE
-		}
-
 		state_target = yes
 		on_map_mode = map_and_decisions_view
+
+		target_root_trigger = {
+			has_country_flag = TU_IBE_journal
+		}
 
 		target_trigger = {
 			FROM = {
@@ -187,6 +191,7 @@ TU_IBE_coast_category = {
 		}
 
 		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 		}
 
@@ -204,12 +209,12 @@ TU_IBE_coast_category = {
 	TU_IBE_lh_threat_vl = {
 		icon = GFX_decision_generic_civil_support
 
-		allowed = {
-			original_tag = IBE
-		}
-
 		state_target = yes
 		on_map_mode = map_and_decisions_view
+
+		target_root_trigger = {
+			has_country_flag = TU_IBE_journal
+		}
 
 		target_trigger = {
 			FROM = {
@@ -221,6 +226,7 @@ TU_IBE_coast_category = {
 		}
 
 		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 		}
 
@@ -238,12 +244,12 @@ TU_IBE_coast_category = {
 	TU_IBE_lh_fort = {
 		icon = GFX_decision_generic_fortification
 
-		allowed = {
-			original_tag = IBE
-		}
-
 		state_target = yes
 		on_map_mode = map_and_decisions_view
+
+		target_root_trigger = {
+			has_country_flag = TU_IBE_journal
+		}
 
 		target_trigger = {
 			FROM = {
@@ -253,6 +259,7 @@ TU_IBE_coast_category = {
 		}
 
 		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 		}
 
@@ -262,7 +269,7 @@ TU_IBE_coast_category = {
 			FROM = { NOT = { has_state_flag = TU_IBE_lh_fort_building } }
 		}
 
-		cost = 40
+		cost = 30
 		days_remove = 45
 
 		modifier = {
@@ -289,18 +296,19 @@ TU_IBE_coast_category = {
 	TU_IBE_lh_stage1 = {
 		icon = GFX_decision_generic_civil_support
 
-		allowed = {
-			original_tag = IBE
-		}
-
 		state_target = yes
 		on_map_mode = map_and_decisions_view
+
+		target_root_trigger = {
+			has_country_flag = TU_IBE_journal
+		}
 
 		target_trigger = {
 			FROM = {
 				is_owned_and_controlled_by = ROOT
 				has_state_flag = TU_IBE_lh_damaged
 				NOT = { has_state_flag = TU_IBE_lh_repairing }
+				NOT = { has_state_flag = TU_IBE_lh_purging }
 				NOT = { has_state_flag = TU_IBE_lh_severe }
 			}
 		}
@@ -310,6 +318,7 @@ TU_IBE_coast_category = {
 		}
 
 		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 		}
 
@@ -327,6 +336,7 @@ TU_IBE_coast_category = {
 					NOT = { is_owned_and_controlled_by = ROOT }
 					NOT = { has_state_flag = TU_IBE_lh_damaged }
 					has_state_flag = TU_IBE_lh_repairing
+					has_state_flag = TU_IBE_lh_purging
 					NOT = { NOT = { has_state_flag = TU_IBE_lh_severe } }
 				}
 			}
@@ -347,18 +357,19 @@ TU_IBE_coast_category = {
 	TU_IBE_lh_stage2 = {
 		icon = GFX_decision_generic_civil_support
 
-		allowed = {
-			original_tag = IBE
-		}
-
 		state_target = yes
 		on_map_mode = map_and_decisions_view
+
+		target_root_trigger = {
+			has_country_flag = TU_IBE_journal
+		}
 
 		target_trigger = {
 			FROM = {
 				is_owned_and_controlled_by = ROOT
 				has_state_flag = TU_IBE_lh_damaged
 				NOT = { has_state_flag = TU_IBE_lh_repairing }
+				NOT = { has_state_flag = TU_IBE_lh_purging }
 				has_state_flag = TU_IBE_lh_severe
 			}
 		}
@@ -368,6 +379,7 @@ TU_IBE_coast_category = {
 		}
 
 		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 		}
 
@@ -385,6 +397,7 @@ TU_IBE_coast_category = {
 					NOT = { is_owned_and_controlled_by = ROOT }
 					NOT = { has_state_flag = TU_IBE_lh_damaged }
 					has_state_flag = TU_IBE_lh_repairing
+					has_state_flag = TU_IBE_lh_purging
 					NOT = { has_state_flag = TU_IBE_lh_severe }
 				}
 			}
@@ -405,12 +418,12 @@ TU_IBE_coast_category = {
 	TU_IBE_lh_repair = {
 		icon = GFX_decision_generic_construction
 
-		allowed = {
-			original_tag = IBE
-		}
-
 		state_target = yes
 		on_map_mode = map_and_decisions_view
+
+		target_root_trigger = {
+			has_country_flag = TU_IBE_journal
+		}
 
 		target_trigger = {
 			FROM = {
@@ -420,15 +433,17 @@ TU_IBE_coast_category = {
 		}
 
 		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 		}
 
 		available = {
 			num_of_civilian_factories_available_for_projects > 1
 			FROM = { NOT = { has_state_flag = TU_IBE_lh_repairing } }
+			FROM = { NOT = { has_state_flag = TU_IBE_lh_purging } }
 		}
 
-		cost = 25
+		cost = 15
 		days_remove = 30
 
 		modifier = {
@@ -454,12 +469,12 @@ TU_IBE_coast_category = {
 	TU_IBE_lh_purge = {
 		icon = GFX_decision_generic_military
 
-		allowed = {
-			original_tag = IBE
-		}
-
 		state_target = yes
 		on_map_mode = map_and_decisions_view
+
+		target_root_trigger = {
+			has_country_flag = TU_IBE_journal
+		}
 
 		target_trigger = {
 			FROM = {
@@ -470,6 +485,7 @@ TU_IBE_coast_category = {
 		}
 
 		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 		}
 
@@ -478,14 +494,47 @@ TU_IBE_coast_category = {
 				tooltip = TU_IBE_lh_purge_tt
 				FROM = { TU_IBE_garrison_30k = yes }
 			}
+			FROM = { NOT = { has_state_flag = TU_IBE_lh_purging } }
 		}
 
-		cost = 10
+		cost = 20
+		days_remove = 30
 
 		complete_effect = {
-			FROM = { TU_IBE_lh_clear_damage = yes }
-			TU_IBE_threat_m3 = yes
-			army_experience = 2
+			FROM = { set_state_flag = { flag = TU_IBE_lh_purging days = 35 value = 1 } }
+		}
+
+		remove_effect = {
+			FROM = { clr_state_flag = TU_IBE_lh_purging }
+			if = {
+				limit = { FROM = { is_owned_and_controlled_by = ROOT has_state_flag = TU_IBE_lh_damaged } }
+				if = {
+					limit = { FROM = { TU_IBE_garrison_20k = yes } }
+					custom_effect_tooltip = TU_IBE_lh_purge_ok_tt
+					hidden_effect = {
+						FROM = {
+							TU_IBE_lh_clear_damage = yes
+							TU_IBE_raid_damage = yes
+						}
+						TU_IBE_threat_m3 = yes
+						army_experience = 2
+					}
+				}
+				else = {
+					custom_effect_tooltip = TU_IBE_lh_purge_fail_tt
+					hidden_effect = {
+						FROM = {
+							if = {
+								limit = { has_state_flag = TU_IBE_lh_severe }
+								TU_IBE_lh_collapse = yes
+							}
+							else = {
+								TU_IBE_lh_worsen = yes
+							}
+						}
+					}
+				}
+			}
 		}
 
 		ai_will_do = {
@@ -493,14 +542,117 @@ TU_IBE_coast_category = {
 		}
 	}
 
-	TU_IBE_cult_hunt = {
-		icon = GFX_decision_generic_police_action
+	TU_IBE_reclaim_coast = {
+		icon = GFX_decision_generic_construction
 
-		allowed = {
-			original_tag = IBE
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+
+		target_root_trigger = {
+			has_country_flag = TU_IBE_journal
+		}
+
+		target_trigger = {
+			FROM = {
+				is_owned_and_controlled_by = ROOT
+				has_state_flag = TU_IBE_abandoned
+			}
 		}
 
 		visible = {
+			has_country_flag = TU_IBE_journal
+			has_country_flag = TU_IBE_coast
+		}
+
+		available = {
+			check_variable = { TU_IBE_threat < 50 }
+			num_of_civilian_factories_available_for_projects > 0
+			FROM = { NOT = { has_state_flag = TU_IBE_reclaiming } }
+		}
+
+		cost = 50
+		days_remove = 90
+
+		modifier = {
+			civilian_factory_use = 1
+		}
+
+		complete_effect = {
+			FROM = { set_state_flag = { flag = TU_IBE_reclaiming days = 95 value = 1 } }
+		}
+
+		remove_effect = {
+			FROM = { clr_state_flag = TU_IBE_reclaiming }
+			if = {
+				limit = { FROM = { is_owned_and_controlled_by = ROOT } }
+				FROM = {
+					add_core_of = ROOT
+					clr_state_flag = TU_IBE_abandoned
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 4
+		}
+	}
+
+	TU_IBE_wave_kindle = {
+		icon = GFX_decision_generic_civil_support
+
+		visible = {
+			has_country_flag = TU_IBE_journal
+			has_country_flag = TU_IBE_coast
+			NOT = { has_country_flag = TU_IBE_ishar_route }
+			has_country_flag = TU_IBE_wave_warned
+		}
+
+		available = {
+			NOT = { has_country_flag = TU_IBE_wave_kindled }
+		}
+
+		cost = 75
+
+		complete_effect = {
+			set_country_flag = TU_IBE_wave_kindled
+		}
+
+		ai_will_do = {
+			base = 3
+		}
+	}
+
+	TU_IBE_wave_evacuate = {
+		icon = GFX_decision_generic_military
+
+		visible = {
+			has_country_flag = TU_IBE_journal
+			has_country_flag = TU_IBE_coast
+			NOT = { has_country_flag = TU_IBE_ishar_route }
+			has_country_flag = TU_IBE_wave_warned
+		}
+
+		available = {
+			NOT = { has_country_flag = TU_IBE_wave_evacuated }
+		}
+
+		cost = 25
+
+		complete_effect = {
+			set_country_flag = TU_IBE_wave_evacuated
+			add_stability = -0.05
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	TU_IBE_cult_hunt = {
+		icon = GFX_decision_generic_police_action
+
+		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 			has_country_flag = TU_IBE_path_inq
 			NOT = { has_country_flag = TU_IBE_ishar_route }
@@ -521,11 +673,8 @@ TU_IBE_coast_category = {
 	TU_IBE_cult_inquiry = {
 		icon = GFX_decision_generic_police_action
 
-		allowed = {
-			original_tag = IBE
-		}
-
 		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 			NOT = { has_country_flag = TU_IBE_ishar_route }
 		}
@@ -545,11 +694,8 @@ TU_IBE_coast_category = {
 	TU_IBE_cult_raid = {
 		icon = GFX_decision_generic_military
 
-		allowed = {
-			original_tag = IBE
-		}
-
 		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 			NOT = { has_country_flag = TU_IBE_ishar_route }
 			has_completed_focus = TU_IBE_elite_inquisitors
@@ -570,11 +716,8 @@ TU_IBE_coast_category = {
 	TU_IBE_cult_tribunal = {
 		icon = GFX_decision_generic_operation
 
-		allowed = {
-			original_tag = IBE
-		}
-
 		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 			NOT = { has_country_flag = TU_IBE_ishar_route }
 			has_completed_focus = TU_IBE_judgement_day
@@ -596,11 +739,8 @@ TU_IBE_coast_category = {
 	TU_IBE_coast_sweep = {
 		icon = GFX_decision_generic_naval
 
-		allowed = {
-			original_tag = IBE
-		}
-
 		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 			has_completed_focus = TU_IBE_anti_creature
 		}
@@ -620,11 +760,8 @@ TU_IBE_coast_category = {
 	TU_IBE_deep_purge = {
 		icon = GFX_decision_generic_operation
 
-		allowed = {
-			original_tag = IBE
-		}
-
 		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 			has_completed_focus = TU_IBE_deep_sea_plan
 		}
@@ -644,16 +781,13 @@ TU_IBE_coast_category = {
 	TU_IBE_coastal_patrol = {
 		icon = GFX_decision_generic_naval
 
-		allowed = {
-			original_tag = IBE
-		}
-
 		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 		}
 
 		cost = 25
-		days_re_enable = 180
+		days_re_enable = 120
 
 		complete_effect = {
 			TU_IBE_threat_m4 = yes
@@ -668,11 +802,8 @@ TU_IBE_coast_category = {
 	TU_IBE_purification = {
 		icon = GFX_decision_generic_operation
 
-		allowed = {
-			original_tag = IBE
-		}
-
 		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 		}
 
@@ -692,11 +823,8 @@ TU_IBE_coast_category = {
 	TU_IBE_evacuate_town = {
 		icon = GFX_decision_generic_political_discourse
 
-		allowed = {
-			original_tag = IBE
-		}
-
 		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 		}
 
@@ -720,11 +848,8 @@ TU_IBE_coast_category = {
 	TU_IBE_hunters_contact = {
 		icon = GFX_decision_generic_political_discourse
 
-		allowed = {
-			original_tag = IBE
-		}
-
 		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 			has_completed_focus = TU_IBE_abyssal_rumours
 		}
@@ -748,11 +873,8 @@ TU_IBE_coast_category = {
 	TU_IBE_sea_research = {
 		icon = GFX_decision_generic_political_discourse
 
-		allowed = {
-			original_tag = IBE
-		}
-
 		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 			has_completed_focus = TU_IBE_sea_studies
 		}
@@ -772,11 +894,8 @@ TU_IBE_coast_category = {
 	TU_IBE_inquisitor_recruits = {
 		icon = GFX_decision_generic_military
 
-		allowed = {
-			original_tag = IBE
-		}
-
 		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 			has_completed_focus = TU_IBE_inquisitor_guard
 		}
@@ -797,11 +916,8 @@ TU_IBE_coast_category = {
 	TU_IBE_hunter_aid = {
 		icon = GFX_decision_generic_political_discourse
 
-		allowed = {
-			original_tag = IBE
-		}
-
 		visible = {
+			has_country_flag = TU_IBE_journal
 			has_country_flag = TU_IBE_coast
 			has_country_flag = TU_IBE_hunters_met
 		}

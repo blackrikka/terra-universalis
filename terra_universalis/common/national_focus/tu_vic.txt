@@ -1,6 +1,6 @@
 focus_tree = {
 	id = TU_VIC_focus
-	continuous_focus_position = { x = 50 y = 2210 }
+	continuous_focus_position = { x = 50 y = 2470 }
 
 	country = {
 		factor = 0
@@ -22,7 +22,7 @@ focus_tree = {
 		id = TU_VIC_a1_glasgow
 		icon = GFX_goal_generic_construct_infrastructure
 		prerequisite = { focus = TU_VIC_dukes_summit }
-		x = -14
+		x = -11
 		y = 2
 		cost = 5
 
@@ -43,7 +43,7 @@ focus_tree = {
 		id = TU_VIC_a1_royal_guard
 		icon = GFX_goal_generic_army_tanks
 		prerequisite = { focus = TU_VIC_a1_glasgow }
-		x = -14
+		x = -11
 		y = 3
 		cost = 5
 
@@ -65,7 +65,7 @@ focus_tree = {
 		icon = GFX_goal_generic_major_war
 		prerequisite = { focus = TU_VIC_dukes_summit }
 		mutually_exclusive = { focus = TU_VIC_a1_selfsalv focus = TU_VIC_a1_wellington }
-		x = -8
+		x = -6
 		y = 2
 		cost = 10
 
@@ -112,7 +112,7 @@ focus_tree = {
 		icon = GFX_goal_generic_small_arms
 		prerequisite = { focus = TU_VIC_dukes_summit }
 		mutually_exclusive = { focus = TU_VIC_a1_mobilize focus = TU_VIC_a1_selfsalv }
-		x = 8
+		x = 6
 		y = 2
 		cost = 10
 
@@ -134,7 +134,7 @@ focus_tree = {
 		id = TU_VIC_a1_noble_levy
 		icon = GFX_goal_generic_army_tanks
 		prerequisite = { focus = TU_VIC_a1_mobilize }
-		x = -10
+		x = -8
 		y = 3
 		cost = 10
 
@@ -153,7 +153,7 @@ focus_tree = {
 		id = TU_VIC_a1_noble_council
 		icon = GFX_goal_generic_political_pressure
 		prerequisite = { focus = TU_VIC_a1_mobilize }
-		x = -8
+		x = -6
 		y = 3
 		cost = 10
 
@@ -173,7 +173,7 @@ focus_tree = {
 		id = TU_VIC_a1_noble_army
 		icon = GFX_goal_generic_small_arms
 		prerequisite = { focus = TU_VIC_a1_mobilize }
-		x = -6
+		x = -4
 		y = 3
 		cost = 10
 
@@ -252,7 +252,7 @@ focus_tree = {
 		id = TU_VIC_a1_tara_envoy
 		icon = GFX_goal_generic_political_pressure
 		prerequisite = { focus = TU_VIC_a1_wellington }
-		x = 6
+		x = 4
 		y = 3
 		cost = 10
 
@@ -272,7 +272,7 @@ focus_tree = {
 		id = TU_VIC_a1_tara_ls
 		icon = GFX_goal_generic_army_tanks
 		prerequisite = { focus = TU_VIC_a1_wellington }
-		x = 8
+		x = 6
 		y = 3
 		cost = 10
 
@@ -291,7 +291,7 @@ focus_tree = {
 		id = TU_VIC_a1_tara_junta
 		icon = GFX_goal_generic_major_war
 		prerequisite = { focus = TU_VIC_a1_wellington }
-		x = 10
+		x = 8
 		y = 3
 		cost = 10
 
@@ -481,7 +481,7 @@ focus_tree = {
 		id = TU_VIC_glasgow_return
 		prerequisite = { focus = TU_VIC_a1_end }
 		icon = GFX_goal_generic_demand_territory
-		x = -3
+		x = -1
 		y = 7
 		cost = 15
 		allow_branch = {
@@ -502,7 +502,7 @@ focus_tree = {
 		id = TU_VIC_glasgow_volunteers
 		prerequisite = { focus = TU_VIC_glasgow_return }
 		icon = GFX_goal_generic_allies_build_infantry
-		x = -5
+		x = -3
 		y = 8
 		cost = 10
 		allow_branch = {
@@ -521,7 +521,7 @@ focus_tree = {
 		id = TU_VIC_siege_crowned
 		prerequisite = { focus = TU_VIC_asl_route }
 		icon = GFX_goal_generic_major_alliance
-		x = -5
+		x = -7
 		y = 9
 		cost = 10
 		allow_branch = {
@@ -548,7 +548,7 @@ focus_tree = {
 		id = TU_VIC_aslan_legitimacy
 		prerequisite = { focus = TU_VIC_siege_crowned }
 		icon = GFX_goal_generic_propaganda
-		x = -5
+		x = -7
 		y = 10
 		cost = 10
 		allow_branch = {
@@ -680,6 +680,9 @@ focus_tree = {
 			add_political_power = 50
 			add_ideas = TU_VIC_oligarchic_council
 			country_event = { id = tu_vic_ev.2 }
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_caster = 4 }
+			add_to_variable = { TU_VIC_influence_abercorn = 3 }
 		}
 	}
 
@@ -704,6 +707,9 @@ focus_tree = {
 			TU_build_civ_factory = yes
 			add_political_power = 60
 			add_stability = 0.03
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_caster = 4 }
+			add_to_variable = { TU_VIC_influence_abercorn = 3 }
 		}
 	}
 
@@ -731,6 +737,9 @@ focus_tree = {
 			TU_build_mil_factory = yes
 			add_tech_bonus = { name = TU_VIC_duk_estate_industry bonus = 0.75 uses = 1 category = infantry_weapons }
 			army_experience = 25
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_caster = 4 }
+			add_to_variable = { TU_VIC_influence_abercorn = 3 }
 		}
 	}
 
@@ -755,6 +764,9 @@ focus_tree = {
 			TU_build_mil_factory = yes
 			add_tech_bonus = { name = TU_VIC_duk_grand_arsenal bonus = 0.75 uses = 1 category = infantry_weapons }
 			army_experience = 25
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_caster = 4 }
+			add_to_variable = { TU_VIC_influence_abercorn = 3 }
 		}
 	}
 
@@ -781,7 +793,9 @@ focus_tree = {
 			TU_build_infrastructure = yes
 			add_manpower = 10000
 			army_experience = 25
-			add_manpower = 10000
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_caster = 4 }
+			add_to_variable = { TU_VIC_influence_abercorn = 3 }
 		}
 	}
 
@@ -806,6 +820,9 @@ focus_tree = {
 			add_tech_bonus = { name = TU_VIC_duk_tax_farming bonus = 0.75 uses = 1 category = industry category = construction_tech }
 			add_political_power = 60
 			add_stability = 0.03
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_caster = 4 }
+			add_to_variable = { TU_VIC_influence_abercorn = 3 }
 		}
 	}
 
@@ -830,6 +847,9 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 100
 			add_stability = 0.05
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_caster = 4 }
+			add_to_variable = { TU_VIC_influence_abercorn = 3 }
 		}
 	}
 
@@ -853,6 +873,9 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 60
 			add_stability = 0.03
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_caster = 4 }
+			add_to_variable = { TU_VIC_influence_abercorn = 3 }
 		}
 	}
 
@@ -879,6 +902,9 @@ focus_tree = {
 			add_to_variable = { TU_VIC_loyalty_abercorn = 8 }
 			add_political_power = 60
 			add_war_support = 0.03
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_caster = 4 }
+			add_to_variable = { TU_VIC_influence_abercorn = 3 }
 		}
 	}
 
@@ -905,6 +931,9 @@ focus_tree = {
 			add_to_variable = { TU_VIC_loyalty_normandy = 8 }
 			add_political_power = 35
 			add_stability = 0.05
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_caster = 4 }
+			add_to_variable = { TU_VIC_influence_abercorn = 3 }
 		}
 	}
 
@@ -929,6 +958,9 @@ focus_tree = {
 			add_political_power = 60
 			add_stability = 0.03
 			TU_build_civ_factory = yes
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_caster = 4 }
+			add_to_variable = { TU_VIC_influence_abercorn = 3 }
 		}
 	}
 
@@ -953,6 +985,9 @@ focus_tree = {
 			add_political_power = 60
 			add_tech_bonus = { name = TU_VIC_duk_guild_pact bonus = 0.75 uses = 1 category = industry }
 			TU_build_civ_factory = yes
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_caster = 4 }
+			add_to_variable = { TU_VIC_influence_abercorn = 3 }
 		}
 	}
 
@@ -977,6 +1012,9 @@ focus_tree = {
 			add_political_power = 60
 			add_stability = 0.03
 			add_offsite_building = { type = industrial_complex level = 1 }
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_caster = 4 }
+			add_to_variable = { TU_VIC_influence_abercorn = 3 }
 		}
 	}
 
@@ -984,7 +1022,7 @@ focus_tree = {
 		id = TU_VIC_duk_fortified_estates
 		prerequisite = { focus = TU_VIC_duk_tax_farming }
 		icon = GFX_goal_generic_fortify_city
-		x = -2
+		x = -1
 		y = 13
 		cost = 10
 		allow_branch = {
@@ -999,6 +1037,9 @@ focus_tree = {
 
 		completion_reward = {
 			TU_build_forts_2 = yes
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_caster = 4 }
+			add_to_variable = { TU_VIC_influence_abercorn = 3 }
 		}
 	}
 
@@ -1006,7 +1047,7 @@ focus_tree = {
 		id = TU_VIC_asl_route
 		prerequisite = { focus = TU_VIC_glasgow_return }
 		icon = GFX_goal_generic_propaganda
-		x = -3
+		x = -1
 		y = 8
 		cost = 18
 		allow_branch = {
@@ -1029,6 +1070,9 @@ focus_tree = {
 			add_stability = 0.03
 			add_manpower = 10000
 			army_experience = 25
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_normandy = 4 }
+			add_to_variable = { TU_VIC_influence_fife = 3 }
 		}
 	}
 
@@ -1036,7 +1080,7 @@ focus_tree = {
 		id = TU_VIC_asl_glasgow_gangs
 		prerequisite = { focus = TU_VIC_asl_route }
 		icon = GFX_goal_generic_allies_build_infantry
-		x = -3
+		x = -1
 		y = 9
 		cost = 20
 		allow_branch = {
@@ -1060,6 +1104,9 @@ focus_tree = {
 			add_doctrine_cost_reduction = { name = TU_VIC_asl_glasgow_gangs cost_reduction = 0.4 uses = 1 category = land_doctrine }
 			TU_build_infrastructure = yes
 			add_political_power = 60
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_normandy = 4 }
+			add_to_variable = { TU_VIC_influence_fife = 3 }
 		}
 	}
 
@@ -1067,7 +1114,7 @@ focus_tree = {
 		id = TU_VIC_asl_street_war
 		prerequisite = { focus = TU_VIC_asl_glasgow_gangs }
 		icon = GFX_goal_generic_army_doctrines
-		x = -3
+		x = -1
 		y = 10
 		cost = 15
 		allow_branch = {
@@ -1085,6 +1132,9 @@ focus_tree = {
 			army_experience = 25
 			add_war_support = 0.03
 			add_stability = 0.03
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_normandy = 4 }
+			add_to_variable = { TU_VIC_influence_fife = 3 }
 		}
 	}
 
@@ -1092,7 +1142,7 @@ focus_tree = {
 		id = TU_VIC_asl_royal_levy
 		prerequisite = { focus = TU_VIC_asl_street_war }
 		icon = GFX_goal_generic_cavalry
-		x = -3
+		x = -1
 		y = 11
 		cost = 18
 		allow_branch = {
@@ -1110,6 +1160,9 @@ focus_tree = {
 			army_experience = 25
 			add_war_support = 0.03
 			add_stability = 0.03
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_normandy = 4 }
+			add_to_variable = { TU_VIC_influence_fife = 3 }
 		}
 	}
 
@@ -1117,7 +1170,7 @@ focus_tree = {
 		id = TU_VIC_asl_royal_army
 		prerequisite = { focus = TU_VIC_asl_royal_levy }
 		icon = GFX_goal_generic_army_motorized
-		x = -3
+		x = -1
 		y = 12
 		prerequisite = { focus = TU_VIC_siege_crowned }
 		cost = 20
@@ -1136,6 +1189,9 @@ focus_tree = {
 			add_doctrine_cost_reduction = { name = TU_VIC_asl_royal_army cost_reduction = 0.4 uses = 1 category = land_doctrine }
 			add_political_power = 60
 			add_stability = 0.03
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_normandy = 4 }
+			add_to_variable = { TU_VIC_influence_fife = 3 }
 		}
 	}
 
@@ -1143,7 +1199,7 @@ focus_tree = {
 		id = TU_VIC_asl_royal_mint
 		prerequisite = { focus = TU_VIC_asl_royal_army }
 		icon = GFX_goal_generic_consumer_goods
-		x = -4
+		x = -5
 		y = 13
 		cost = 15
 		allow_branch = {
@@ -1159,6 +1215,9 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 60
 			add_stability = 0.03
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_normandy = 4 }
+			add_to_variable = { TU_VIC_influence_fife = 3 }
 		}
 	}
 
@@ -1167,7 +1226,7 @@ focus_tree = {
 		prerequisite = { focus = TU_VIC_asl_royal_mint }
 		prerequisite = { focus = TU_VIC_siege_crowned }
 		icon = GFX_goal_generic_forceful_treaty
-		x = -4
+		x = -5
 		y = 14
 		cost = 15
 		allow_branch = {
@@ -1184,6 +1243,9 @@ focus_tree = {
 			every_country = { news_event = { id = tu_vic_ev.17 days = 0 } }
 			add_war_support = 0.05
 			add_stability = 0.05
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_normandy = 4 }
+			add_to_variable = { TU_VIC_influence_fife = 3 }
 		}
 	}
 
@@ -1192,7 +1254,7 @@ focus_tree = {
 		prerequisite = { focus = TU_VIC_asl_route }
 		mutually_exclusive = { focus = TU_VIC_asl_confiscation }
 		icon = GFX_goal_generic_improve_relations
-		x = -1
+		x = 1
 		y = 9
 		cost = 10
 		allow_branch = {
@@ -1210,6 +1272,9 @@ focus_tree = {
 			add_to_variable = { TU_VIC_loyalty_fife = 10 }
 			add_war_support = 0.03
 			add_stability = 0.03
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_normandy = 4 }
+			add_to_variable = { TU_VIC_influence_fife = 3 }
 		}
 	}
 
@@ -1218,7 +1283,7 @@ focus_tree = {
 		prerequisite = { focus = TU_VIC_asl_route }
 		mutually_exclusive = { focus = TU_VIC_asl_loyal_nobles }
 		icon = GFX_goal_generic_dangerous_deal
-		x = 1
+		x = 3
 		y = 9
 		cost = 10
 		allow_branch = {
@@ -1236,6 +1301,9 @@ focus_tree = {
 			add_to_variable = { TU_VIC_loyalty_abercorn = -10 }
 			add_political_power = 60
 			add_stability = 0.03
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_normandy = 4 }
+			add_to_variable = { TU_VIC_influence_fife = 3 }
 		}
 	}
 
@@ -1243,7 +1311,7 @@ focus_tree = {
 		id = TU_VIC_asl_docks_industry
 		prerequisite = { focus = TU_VIC_asl_route }
 		icon = GFX_goal_generic_construct_civ_factory
-		x = 3
+		x = 5
 		y = 9
 		cost = 10
 		allow_branch = {
@@ -1260,6 +1328,9 @@ focus_tree = {
 			TU_build_civ_factory = yes
 			add_political_power = 60
 			add_tech_bonus = { name = TU_VIC_asl_docks_industry bonus = 0.75 uses = 1 category = industry }
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_normandy = 4 }
+			add_to_variable = { TU_VIC_influence_fife = 3 }
 		}
 	}
 
@@ -1267,7 +1338,7 @@ focus_tree = {
 		id = TU_VIC_asl_smuggling
 		prerequisite = { focus = TU_VIC_asl_route }
 		icon = GFX_goal_generic_production
-		x = 5
+		x = 7
 		y = 9
 		cost = 15
 		allow_branch = {
@@ -1284,6 +1355,9 @@ focus_tree = {
 			add_tech_bonus = { name = TU_VIC_asl_smuggling bonus = 0.75 uses = 1 category = radar_tech category = electronics }
 			add_stability = 0.03
 			add_political_power = 60
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_normandy = 4 }
+			add_to_variable = { TU_VIC_influence_fife = 3 }
 		}
 	}
 
@@ -1291,7 +1365,7 @@ focus_tree = {
 		id = TU_VIC_asl_gang_pact
 		prerequisite = { focus = TU_VIC_asl_glasgow_gangs }
 		icon = GFX_goal_generic_trade
-		x = -1
+		x = 1
 		y = 10
 		cost = 15
 		allow_branch = {
@@ -1309,6 +1383,9 @@ focus_tree = {
 			add_political_power = 60
 			add_stability = 0.03
 			add_tech_bonus = { name = TU_VIC_asl_gang_pact bonus = 0.75 uses = 1 category = industry }
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_normandy = 4 }
+			add_to_variable = { TU_VIC_influence_fife = 3 }
 		}
 	}
 
@@ -1336,6 +1413,9 @@ focus_tree = {
 			add_stability = 0.02
 			add_political_power = 60
 			add_stability = 0.03
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_wellington = 4 }
+			add_to_variable = { TU_VIC_influence_windermere = 3 }
 		}
 	}
 
@@ -1365,6 +1445,9 @@ focus_tree = {
 			army_experience = 25
 			add_war_support = 0.03
 			add_doctrine_cost_reduction = { name = TU_VIC_drc_flame_arts cost_reduction = 0.4 uses = 1 category = land_doctrine }
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_wellington = 4 }
+			add_to_variable = { TU_VIC_influence_windermere = 3 }
 		}
 	}
 
@@ -1391,6 +1474,9 @@ focus_tree = {
 			TU_build_mil_factory = yes
 			add_tech_bonus = { name = TU_VIC_drc_secret_police bonus = 0.75 uses = 1 category = industry category = construction_tech }
 			TU_build_railway = yes
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_wellington = 4 }
+			add_to_variable = { TU_VIC_influence_windermere = 3 }
 		}
 	}
 
@@ -1414,6 +1500,9 @@ focus_tree = {
 		completion_reward = {
 			add_tech_bonus = { name = TU_VIC_drc_tara_arsenal bonus = 0.75 uses = 1 category = infantry_weapons }
 			army_experience = 25
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_wellington = 4 }
+			add_to_variable = { TU_VIC_influence_windermere = 3 }
 		}
 	}
 
@@ -1421,7 +1510,7 @@ focus_tree = {
 		id = TU_VIC_drc_purge_dublinn
 		prerequisite = { focus = TU_VIC_drc_tara_arsenal }
 		icon = GFX_goal_generic_defence
-		x = -4
+		x = -6
 		y = 13
 		cost = 20
 		allow_branch = {
@@ -1443,6 +1532,9 @@ focus_tree = {
 			army_experience = 25
 			add_war_support = 0.03
 			add_doctrine_cost_reduction = { name = TU_VIC_drc_purge_dublinn cost_reduction = 0.4 uses = 1 category = land_doctrine }
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_wellington = 4 }
+			add_to_variable = { TU_VIC_influence_windermere = 3 }
 		}
 	}
 
@@ -1450,7 +1542,7 @@ focus_tree = {
 		id = TU_VIC_drc_fascist_state
 		prerequisite = { focus = TU_VIC_drc_purge_dublinn }
 		icon = GFX_goal_generic_national_unity
-		x = -5
+		x = -6
 		y = 14
 		cost = 20
 		allow_branch = {
@@ -1469,6 +1561,9 @@ focus_tree = {
 			add_stability = 0.03
 			add_doctrine_cost_reduction = { name = TU_VIC_drc_fascist_state cost_reduction = 0.4 uses = 1 category = land_doctrine }
 			army_experience = 25
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_wellington = 4 }
+			add_to_variable = { TU_VIC_influence_windermere = 3 }
 		}
 	}
 
@@ -1476,7 +1571,7 @@ focus_tree = {
 		id = TU_VIC_drc_draco_leader
 		prerequisite = { focus = TU_VIC_drc_fascist_state }
 		icon = GFX_goal_generic_major_war
-		x = -5
+		x = -6
 		y = 15
 		cost = 15
 		allow_branch = {
@@ -1495,6 +1590,9 @@ focus_tree = {
 			remove_ideas = TU_VIC_vacant_throne
 			add_political_power = 100
 			add_stability = 0.05
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_wellington = 4 }
+			add_to_variable = { TU_VIC_influence_windermere = 3 }
 		}
 	}
 
@@ -1519,6 +1617,9 @@ focus_tree = {
 			add_to_variable = { TU_VIC_loyalty_windermere = 8 }
 			add_political_power = 60
 			add_stability = 0.03
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_wellington = 4 }
+			add_to_variable = { TU_VIC_influence_windermere = 3 }
 		}
 	}
 
@@ -1543,6 +1644,9 @@ focus_tree = {
 			add_political_power = 60
 			add_stability = 0.03
 			add_ideas = TU_VIC_choice_research_drive
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_wellington = 4 }
+			add_to_variable = { TU_VIC_influence_windermere = 3 }
 		}
 	}
 
@@ -1568,6 +1672,9 @@ focus_tree = {
 			army_experience = 25
 			TU_build_infrastructure = yes
 			TU_build_forts_2 = yes
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_wellington = 4 }
+			add_to_variable = { TU_VIC_influence_windermere = 3 }
 		}
 	}
 
@@ -1593,6 +1700,9 @@ focus_tree = {
 			add_manpower = 10000
 			army_experience = 25
 			TU_build_civ_factory = yes
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_wellington = 4 }
+			add_to_variable = { TU_VIC_influence_windermere = 3 }
 		}
 	}
 
@@ -1616,6 +1726,9 @@ focus_tree = {
 		completion_reward = {
 			add_war_support = 0.03
 			add_stability = 0.03
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_wellington = 4 }
+			add_to_variable = { TU_VIC_influence_windermere = 3 }
 		}
 	}
 
@@ -1623,7 +1736,7 @@ focus_tree = {
 		id = TU_VIC_drc_war_fund
 		prerequisite = { focus = TU_VIC_drc_purge_dublinn }
 		icon = GFX_goal_generic_military_deal
-		x = -3
+		x = -4
 		y = 14
 		cost = 10
 		allow_branch = {
@@ -1639,6 +1752,9 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 60
 			add_tech_bonus = { name = TU_VIC_drc_war_fund bonus = 0.75 uses = 1 category = industry }
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_wellington = 4 }
+			add_to_variable = { TU_VIC_influence_windermere = 3 }
 		}
 	}
 
@@ -1646,7 +1762,7 @@ focus_tree = {
 		id = TU_VIC_par_route
 		prerequisite = { focus = TU_VIC_a1_end }
 		icon = GFX_goal_generic_improve_relations
-		x = -4
+		x = -6
 		y = 7
 		cost = 10
 		allow_branch = {
@@ -1666,6 +1782,9 @@ focus_tree = {
 			add_stability = 0.02
 			add_political_power = 60
 			add_stability = 0.03
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_stafford = 4 }
+			add_to_variable = { TU_VIC_influence_godolphin = 3 }
 		}
 	}
 
@@ -1673,7 +1792,7 @@ focus_tree = {
 		id = TU_VIC_par_free_press
 		prerequisite = { focus = TU_VIC_par_route }
 		icon = GFX_goal_generic_propaganda
-		x = -4
+		x = -6
 		y = 8
 		cost = 15
 		allow_branch = {
@@ -1691,6 +1810,9 @@ focus_tree = {
 			country_event = { id = tu_vic_ev.12 }
 			add_political_power = 60
 			add_stability = 0.03
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_stafford = 4 }
+			add_to_variable = { TU_VIC_influence_godolphin = 3 }
 		}
 	}
 
@@ -1698,7 +1820,7 @@ focus_tree = {
 		id = TU_VIC_par_public_works
 		prerequisite = { focus = TU_VIC_par_free_press }
 		icon = GFX_goal_generic_construct_infrastructure
-		x = -4
+		x = -6
 		y = 9
 		cost = 18
 		allow_branch = {
@@ -1719,6 +1841,9 @@ focus_tree = {
 			add_political_power = 60
 			add_tech_bonus = { name = TU_VIC_par_public_works bonus = 0.75 uses = 1 category = industry }
 			add_tech_bonus = { name = TU_VIC_par_public_works bonus = 0.75 uses = 1 category = industry category = construction_tech }
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_stafford = 4 }
+			add_to_variable = { TU_VIC_influence_godolphin = 3 }
 		}
 	}
 
@@ -1726,7 +1851,7 @@ focus_tree = {
 		id = TU_VIC_par_elections
 		prerequisite = { focus = TU_VIC_par_public_works }
 		icon = GFX_goal_generic_political_pressure
-		x = -4
+		x = -6
 		y = 10
 		cost = 15
 		allow_branch = {
@@ -1748,6 +1873,9 @@ focus_tree = {
 			army_experience = 25
 			add_political_power = 60
 			add_stability = 0.03
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_stafford = 4 }
+			add_to_variable = { TU_VIC_influence_godolphin = 3 }
 		}
 	}
 
@@ -1755,7 +1883,7 @@ focus_tree = {
 		id = TU_VIC_par_london_exchange
 		prerequisite = { focus = TU_VIC_par_elections }
 		icon = GFX_goal_generic_positive_trade_relations
-		x = -4
+		x = -6
 		y = 11
 		cost = 18
 		allow_branch = {
@@ -1774,6 +1902,9 @@ focus_tree = {
 			add_stability = 0.03
 			add_manpower = 10000
 			army_experience = 25
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_stafford = 4 }
+			add_to_variable = { TU_VIC_influence_godolphin = 3 }
 		}
 	}
 
@@ -1781,7 +1912,7 @@ focus_tree = {
 		id = TU_VIC_par_ministry_war
 		prerequisite = { focus = TU_VIC_par_london_exchange }
 		icon = GFX_goal_generic_military_sphere
-		x = -4
+		x = -6
 		y = 12
 		cost = 15
 		allow_branch = {
@@ -1801,6 +1932,9 @@ focus_tree = {
 			add_tech_bonus = { name = TU_VIC_par_ministry_war bonus = 0.75 uses = 1 category = light_fighter category = tactical_bomber }
 			add_doctrine_cost_reduction = { name = TU_VIC_par_ministry_war cost_reduction = 0.4 uses = 1 category = air_doctrine }
 			air_experience = 25
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_stafford = 4 }
+			add_to_variable = { TU_VIC_influence_godolphin = 3 }
 		}
 	}
 
@@ -1808,7 +1942,7 @@ focus_tree = {
 		id = TU_VIC_par_rule_of_law
 		prerequisite = { focus = TU_VIC_par_ministry_war }
 		icon = GFX_goal_generic_national_unity
-		x = -4
+		x = -6
 		y = 13
 		cost = 18
 		allow_branch = {
@@ -1825,6 +1959,9 @@ focus_tree = {
 			add_political_power = 60
 			add_stability = 0.03
 			add_war_support = 0.03
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_stafford = 4 }
+			add_to_variable = { TU_VIC_influence_godolphin = 3 }
 		}
 	}
 
@@ -1832,7 +1969,7 @@ focus_tree = {
 		id = TU_VIC_par_pm_election
 		prerequisite = { focus = TU_VIC_par_rule_of_law }
 		icon = GFX_goal_generic_neutrality_focus
-		x = -4
+		x = -7
 		y = 15
 		prerequisite = { focus = TU_VIC_par_civil_rights }
 		cost = 15
@@ -1851,6 +1988,9 @@ focus_tree = {
 			country_event = { id = tu_vic_ev.43 }
 			add_political_power = 100
 			add_stability = 0.05
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_stafford = 4 }
+			add_to_variable = { TU_VIC_influence_godolphin = 3 }
 		}
 	}
 
@@ -1858,7 +1998,7 @@ focus_tree = {
 		id = TU_VIC_par_guild_charter
 		prerequisite = { focus = TU_VIC_par_free_press }
 		icon = GFX_goal_generic_production
-		x = -2
+		x = -4
 		y = 9
 		cost = 10
 		allow_branch = {
@@ -1875,6 +2015,9 @@ focus_tree = {
 			TU_build_civ_factory = yes
 			add_political_power = 60
 			add_tech_bonus = { name = TU_VIC_par_guild_charter bonus = 0.75 uses = 1 category = industry }
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_stafford = 4 }
+			add_to_variable = { TU_VIC_influence_godolphin = 3 }
 		}
 	}
 
@@ -1882,7 +2025,7 @@ focus_tree = {
 		id = TU_VIC_par_public_schools
 		prerequisite = { focus = TU_VIC_par_public_works }
 		icon = GFX_goal_generic_political_pressure
-		x = -2
+		x = -4
 		y = 10
 		cost = 10
 		allow_branch = {
@@ -1897,6 +2040,9 @@ focus_tree = {
 
 		completion_reward = {
 			add_tech_bonus = { name = TU_VIC_par_public_schools bonus = 0.75 uses = 1 category = electronics category = tu_originium_tech }
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_stafford = 4 }
+			add_to_variable = { TU_VIC_influence_godolphin = 3 }
 		}
 	}
 
@@ -1905,7 +2051,7 @@ focus_tree = {
 		prerequisite = { focus = TU_VIC_par_public_works }
 		mutually_exclusive = { focus = TU_VIC_par_tariffs }
 		icon = GFX_goal_generic_improve_relations
-		x = 0
+		x = -2
 		y = 10
 		cost = 10
 		allow_branch = {
@@ -1921,6 +2067,9 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 60
 			add_tech_bonus = { name = TU_VIC_par_free_trade bonus = 0.75 uses = 1 category = industry }
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_stafford = 4 }
+			add_to_variable = { TU_VIC_influence_godolphin = 3 }
 		}
 	}
 
@@ -1929,7 +2078,7 @@ focus_tree = {
 		prerequisite = { focus = TU_VIC_par_public_works }
 		mutually_exclusive = { focus = TU_VIC_par_free_trade }
 		icon = GFX_goal_generic_military_deal
-		x = 2
+		x = 0
 		y = 10
 		cost = 10
 		allow_branch = {
@@ -1945,6 +2094,9 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 60
 			add_tech_bonus = { name = TU_VIC_par_tariffs bonus = 0.75 uses = 1 category = industry }
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_stafford = 4 }
+			add_to_variable = { TU_VIC_influence_godolphin = 3 }
 		}
 	}
 
@@ -1952,7 +2104,7 @@ focus_tree = {
 		id = TU_VIC_par_steel_rail
 		prerequisite = { focus = TU_VIC_par_public_works }
 		icon = GFX_goal_generic_construct_civ_factory
-		x = 4
+		x = 2
 		y = 10
 		cost = 10
 		allow_branch = {
@@ -1970,6 +2122,9 @@ focus_tree = {
 			TU_build_civ_factory = yes
 			TU_build_railway = yes
 			TU_build_infrastructure = yes
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_stafford = 4 }
+			add_to_variable = { TU_VIC_influence_godolphin = 3 }
 		}
 	}
 
@@ -1977,7 +2132,7 @@ focus_tree = {
 		id = TU_VIC_par_free_elections
 		prerequisite = { focus = TU_VIC_par_elections }
 		icon = GFX_goal_generic_political_pressure
-		x = -2
+		x = -4
 		y = 11
 		cost = 10
 		allow_branch = {
@@ -1993,6 +2148,9 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 60
 			add_stability = 0.03
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_stafford = 4 }
+			add_to_variable = { TU_VIC_influence_godolphin = 3 }
 		}
 	}
 
@@ -2000,7 +2158,7 @@ focus_tree = {
 		id = TU_VIC_par_veterans_bill
 		prerequisite = { focus = TU_VIC_par_london_exchange }
 		icon = GFX_goal_generic_small_arms
-		x = -2
+		x = -4
 		y = 12
 		cost = 10
 		allow_branch = {
@@ -2017,6 +2175,9 @@ focus_tree = {
 			add_doctrine_cost_reduction = { name = TU_VIC_par_veterans_bill cost_reduction = 0.4 uses = 1 category = land_doctrine }
 			army_experience = 25
 			add_ideas = TU_VIC_choice_conscript_law
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_stafford = 4 }
+			add_to_variable = { TU_VIC_influence_godolphin = 3 }
 		}
 	}
 
@@ -2024,7 +2185,7 @@ focus_tree = {
 		id = TU_VIC_par_civil_rights
 		prerequisite = { focus = TU_VIC_par_rule_of_law }
 		icon = GFX_goal_generic_national_unity
-		x = -4
+		x = -7
 		y = 14
 		cost = 10
 		allow_branch = {
@@ -2040,6 +2201,9 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 60
 			add_stability = 0.03
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_stafford = 4 }
+			add_to_variable = { TU_VIC_influence_godolphin = 3 }
 		}
 	}
 
@@ -2049,7 +2213,7 @@ focus_tree = {
 		id = TU_VIC_exp_mandate
 		prerequisite = { focus = TU_VIC_crown_focus }
 		icon = GFX_goal_generic_national_unity
-		x = 33
+		x = 28
 		y = 1
 		cost = 10
 
@@ -2073,7 +2237,7 @@ focus_tree = {
 		id = TU_VIC_exp_relations_open
 		prerequisite = { focus = TU_VIC_exp_mandate }
 		icon = GFX_goal_generic_improve_relations
-		x = 33
+		x = 28
 		y = 2
 		cost = 20
 
@@ -2094,7 +2258,7 @@ focus_tree = {
 		id = TU_VIC_exp_alliance_search
 		prerequisite = { focus = TU_VIC_exp_relations_open }
 		icon = GFX_goal_generic_major_alliance
-		x = 33
+		x = 28
 		y = 3
 		cost = 10
 
@@ -2111,7 +2275,7 @@ focus_tree = {
 		id = TU_VIC_exp_frontier_hub
 		prerequisite = { focus = TU_VIC_exp_alliance_search }
 		icon = GFX_goal_generic_position_armies
-		x = 33
+		x = 28
 		y = 4
 		cost = 18
 
@@ -2132,7 +2296,7 @@ focus_tree = {
 		id = TU_VIC_kzd_border_scouts
 		prerequisite = { focus = TU_VIC_exp_frontier_hub }
 		icon = GFX_goal_generic_cavalry
-		x = 19
+		x = 14
 		y = 5
 		cost = 13
 
@@ -2152,7 +2316,7 @@ focus_tree = {
 		id = TU_VIC_kzd_claim_londinium
 		prerequisite = { focus = TU_VIC_kzd_border_scouts }
 		icon = GFX_goal_generic_more_territorial_claims
-		x = 19
+		x = 14
 		y = 6
 		cost = 20
 
@@ -2175,7 +2339,7 @@ focus_tree = {
 		prerequisite = { focus = TU_VIC_kzd_claim_londinium }
 		mutually_exclusive = { focus = TU_VIC_kzd_peace_talks }
 		icon = GFX_goal_generic_army_tanks
-		x = 19
+		x = 14
 		y = 7
 		cost = 10
 
@@ -2192,7 +2356,7 @@ focus_tree = {
 		id = TU_VIC_kzd_siege_prep
 		prerequisite = { focus = TU_VIC_kzd_war_plans }
 		icon = GFX_goal_generic_army_artillery
-		x = 19
+		x = 14
 		y = 8
 		cost = 20
 
@@ -2212,7 +2376,7 @@ focus_tree = {
 		prerequisite = { focus = TU_VIC_kzd_border_scouts }
 		mutually_exclusive = { focus = TU_VIC_kzd_war_plans }
 		icon = GFX_goal_generic_military_deal
-		x = 22
+		x = 17
 		y = 7
 		cost = 18
 
@@ -2230,7 +2394,7 @@ focus_tree = {
 		id = TU_VIC_kzd_security_pledge
 		prerequisite = { focus = TU_VIC_kzd_peace_talks }
 		icon = GFX_goal_generic_defence
-		x = 22
+		x = 17
 		y = 8
 		cost = 10
 
@@ -2246,7 +2410,7 @@ focus_tree = {
 		id = TU_VIC_kzd_nonaggression
 		prerequisite = { focus = TU_VIC_kzd_security_pledge }
 		icon = GFX_goal_generic_neutrality_focus
-		x = 22
+		x = 17
 		y = 9
 		cost = 10
 
@@ -2262,7 +2426,7 @@ focus_tree = {
 		id = TU_VIC_kzd_victory_parade
 		prerequisite = { focus = TU_VIC_kzd_siege_prep }
 		icon = GFX_goal_generic_propaganda
-		x = 18
+		x = 13
 		y = 9
 		cost = 10
 
@@ -2282,7 +2446,7 @@ focus_tree = {
 		id = TU_VIC_kzd_mercenaries
 		prerequisite = { focus = TU_VIC_kzd_siege_prep }
 		icon = GFX_goal_generic_small_arms
-		x = 20
+		x = 15
 		y = 9
 		cost = 10
 
@@ -2298,7 +2462,7 @@ focus_tree = {
 		id = TU_VIC_kzd_spoils
 		prerequisite = { focus = TU_VIC_kzd_victory_parade }
 		icon = GFX_goal_generic_construct_civ_factory
-		x = 18
+		x = 13
 		y = 10
 		cost = 10
 
@@ -2323,7 +2487,7 @@ focus_tree = {
 		id = TU_VIC_lei_envoy_road
 		prerequisite = { focus = TU_VIC_exp_frontier_hub }
 		icon = GFX_goal_generic_positive_trade_relations
-		x = 26
+		x = 21
 		y = 5
 		cost = 15
 
@@ -2342,7 +2506,7 @@ focus_tree = {
 		id = TU_VIC_lei_claim
 		prerequisite = { focus = TU_VIC_lei_envoy_road }
 		icon = GFX_goal_generic_more_territorial_claims
-		x = 25
+		x = 20
 		y = 6
 		cost = 20
 
@@ -2364,7 +2528,7 @@ focus_tree = {
 		prerequisite = { focus = TU_VIC_lei_claim }
 		mutually_exclusive = { focus = TU_VIC_lei_treaty_talks }
 		icon = GFX_goal_generic_demand_territory
-		x = 24
+		x = 19
 		y = 7
 		cost = 10
 
@@ -2382,7 +2546,7 @@ focus_tree = {
 		prerequisite = { focus = TU_VIC_lei_envoy_road }
 		mutually_exclusive = { focus = TU_VIC_lei_war_plans }
 		icon = GFX_goal_generic_improve_relations
-		x = 28
+		x = 23
 		y = 7
 		cost = 10
 
@@ -2398,7 +2562,7 @@ focus_tree = {
 		id = TU_VIC_lei_security_pledge
 		prerequisite = { focus = TU_VIC_lei_treaty_talks }
 		icon = GFX_goal_generic_defence
-		x = 28
+		x = 23
 		y = 8
 		cost = 10
 
@@ -2414,7 +2578,7 @@ focus_tree = {
 		id = TU_VIC_lei_nonaggression
 		prerequisite = { focus = TU_VIC_lei_security_pledge }
 		icon = GFX_goal_generic_neutrality_focus
-		x = 28
+		x = 23
 		y = 9
 		cost = 20
 
@@ -2431,7 +2595,7 @@ focus_tree = {
 		id = TU_VIC_lei_supply_hub
 		prerequisite = { focus = TU_VIC_lei_claim }
 		icon = GFX_goal_generic_construct_infrastructure
-		x = 26
+		x = 21
 		y = 7
 		cost = 18
 
@@ -2452,7 +2616,7 @@ focus_tree = {
 		id = TU_VIC_col_port_survey
 		prerequisite = { focus = TU_VIC_exp_frontier_hub }
 		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 32
+		x = 27
 		y = 5
 		cost = 13
 
@@ -2470,7 +2634,7 @@ focus_tree = {
 		id = TU_VIC_col_claim
 		prerequisite = { focus = TU_VIC_col_port_survey }
 		icon = GFX_goal_generic_more_territorial_claims
-		x = 30
+		x = 25
 		y = 6
 		cost = 15
 
@@ -2488,7 +2652,7 @@ focus_tree = {
 		id = TU_VIC_col_colonial_charter
 		prerequisite = { focus = TU_VIC_col_claim }
 		icon = GFX_goal_generic_construct_civilian
-		x = 30
+		x = 25
 		y = 7
 		cost = 10
 
@@ -2505,7 +2669,7 @@ focus_tree = {
 		id = TU_VIC_col_trade_talks
 		prerequisite = { focus = TU_VIC_col_port_survey }
 		icon = GFX_goal_generic_positive_trade_relations
-		x = 32
+		x = 27
 		y = 6
 		cost = 10
 
@@ -2522,7 +2686,7 @@ focus_tree = {
 		id = TU_VIC_col_nonaggression
 		prerequisite = { focus = TU_VIC_col_trade_talks }
 		icon = GFX_goal_generic_neutrality_focus
-		x = 32
+		x = 27
 		y = 7
 		cost = 10
 
@@ -2538,7 +2702,7 @@ focus_tree = {
 		id = TU_VIC_col_security_pledge
 		prerequisite = { focus = TU_VIC_col_nonaggression }
 		icon = GFX_goal_generic_defence
-		x = 32
+		x = 27
 		y = 8
 		cost = 10
 
@@ -2554,7 +2718,7 @@ focus_tree = {
 		id = TU_VIC_col_tariff_reform
 		prerequisite = { focus = TU_VIC_col_port_survey }
 		icon = GFX_goal_generic_dangerous_deal
-		x = 34
+		x = 29
 		y = 6
 		cost = 20
 
@@ -2574,7 +2738,7 @@ focus_tree = {
 		id = TU_VIC_col_harbour_legacy
 		prerequisite = { focus = TU_VIC_col_tariff_reform }
 		icon = GFX_goal_generic_build_navy
-		x = 34
+		x = 29
 		y = 7
 		cost = 10
 
@@ -2592,7 +2756,7 @@ focus_tree = {
 		id = TU_VIC_bol_claim
 		prerequisite = { focus = TU_VIC_exp_frontier_hub }
 		icon = GFX_goal_generic_more_territorial_claims
-		x = 37
+		x = 32
 		y = 5
 		cost = 20
 
@@ -2614,7 +2778,7 @@ focus_tree = {
 		prerequisite = { focus = TU_VIC_bol_claim }
 		mutually_exclusive = { focus = TU_VIC_bol_envoy_talks }
 		icon = GFX_goal_generic_army_motorized
-		x = 36
+		x = 31
 		y = 6
 		cost = 10
 
@@ -2631,7 +2795,7 @@ focus_tree = {
 		id = TU_VIC_bol_supply_depot
 		prerequisite = { focus = TU_VIC_bol_claim }
 		icon = GFX_goal_generic_construct_military
-		x = 38
+		x = 33
 		y = 6
 		cost = 15
 
@@ -2649,7 +2813,7 @@ focus_tree = {
 		prerequisite = { focus = TU_VIC_exp_frontier_hub }
 		mutually_exclusive = { focus = TU_VIC_bol_war_plans }
 		icon = GFX_goal_generic_improve_relations
-		x = 40
+		x = 35
 		y = 6
 		cost = 10
 
@@ -2665,7 +2829,7 @@ focus_tree = {
 		id = TU_VIC_bol_opinion_campaign
 		prerequisite = { focus = TU_VIC_bol_envoy_talks }
 		icon = GFX_goal_generic_propaganda
-		x = 40
+		x = 35
 		y = 7
 		cost = 10
 
@@ -2682,7 +2846,7 @@ focus_tree = {
 		id = TU_VIC_bol_security_pledge
 		prerequisite = { focus = TU_VIC_bol_opinion_campaign }
 		icon = GFX_goal_generic_defence
-		x = 40
+		x = 35
 		y = 8
 		cost = 10
 
@@ -2698,7 +2862,7 @@ focus_tree = {
 		id = TU_VIC_bol_nonaggression
 		prerequisite = { focus = TU_VIC_bol_security_pledge }
 		icon = GFX_goal_generic_neutrality_focus
-		x = 40
+		x = 35
 		y = 9
 		cost = 10
 
@@ -2714,7 +2878,7 @@ focus_tree = {
 		id = TU_VIC_bol_southern_fair
 		prerequisite = { focus = TU_VIC_bol_nonaggression }
 		icon = GFX_goal_generic_trade
-		x = 40
+		x = 35
 		y = 10
 		cost = 20
 
@@ -2735,7 +2899,7 @@ focus_tree = {
 		id = TU_VIC_urs_border_summit
 		prerequisite = { focus = TU_VIC_exp_frontier_hub }
 		icon = GFX_goal_generic_dangerous_deal
-		x = 44
+		x = 39
 		y = 5
 		cost = 13
 
@@ -2757,7 +2921,7 @@ focus_tree = {
 		id = TU_VIC_urs_claim
 		prerequisite = { focus = TU_VIC_urs_border_summit }
 		icon = GFX_goal_generic_more_territorial_claims
-		x = 42
+		x = 37
 		y = 6
 		cost = 20
 
@@ -2778,7 +2942,7 @@ focus_tree = {
 		prerequisite = { focus = TU_VIC_urs_claim }
 		mutually_exclusive = { focus = TU_VIC_urs_peace_talks }
 		icon = GFX_goal_generic_army_tanks
-		x = 42
+		x = 37
 		y = 7
 		cost = 20
 
@@ -2797,7 +2961,7 @@ focus_tree = {
 		prerequisite = { focus = TU_VIC_urs_border_summit }
 		mutually_exclusive = { focus = TU_VIC_urs_offensive_plans }
 		icon = GFX_goal_generic_improve_relations
-		x = 44
+		x = 39
 		y = 7
 		cost = 10
 
@@ -2813,7 +2977,7 @@ focus_tree = {
 		id = TU_VIC_urs_nonaggression
 		prerequisite = { focus = TU_VIC_urs_peace_talks }
 		icon = GFX_goal_generic_neutrality_focus
-		x = 44
+		x = 39
 		y = 8
 		cost = 10
 
@@ -2829,7 +2993,7 @@ focus_tree = {
 		id = TU_VIC_urs_security_pledge
 		prerequisite = { focus = TU_VIC_urs_nonaggression }
 		icon = GFX_goal_generic_defence
-		x = 44
+		x = 39
 		y = 9
 		cost = 15
 
@@ -2846,7 +3010,7 @@ focus_tree = {
 		id = TU_VIC_urs_scholars
 		prerequisite = { focus = TU_VIC_urs_security_pledge }
 		icon = GFX_goal_generic_intelligence_exchange
-		x = 44
+		x = 39
 		y = 10
 		cost = 18
 
@@ -2863,7 +3027,7 @@ focus_tree = {
 		id = TU_VIC_urs_northern_bloc
 		prerequisite = { focus = TU_VIC_urs_scholars }
 		icon = GFX_goal_generic_major_alliance
-		x = 44
+		x = 39
 		y = 11
 		cost = 15
 
@@ -2880,7 +3044,7 @@ focus_tree = {
 		id = TU_VIC_kaz_frontier_survey
 		prerequisite = { focus = TU_VIC_exp_frontier_hub }
 		icon = GFX_goal_generic_radar
-		x = 48
+		x = 43
 		y = 5
 		cost = 13
 
@@ -2899,7 +3063,7 @@ focus_tree = {
 		id = TU_VIC_kaz_claim
 		prerequisite = { focus = TU_VIC_kaz_frontier_survey }
 		icon = GFX_goal_generic_more_territorial_claims
-		x = 46
+		x = 41
 		y = 6
 		cost = 20
 
@@ -2921,7 +3085,7 @@ focus_tree = {
 		prerequisite = { focus = TU_VIC_kaz_claim }
 		mutually_exclusive = { focus = TU_VIC_kaz_talks }
 		icon = GFX_goal_generic_army_tanks
-		x = 46
+		x = 41
 		y = 7
 		cost = 15
 
@@ -2943,7 +3107,7 @@ focus_tree = {
 		id = TU_VIC_kaz_eastern_crusade
 		prerequisite = { focus = TU_VIC_kaz_war_plans }
 		icon = GFX_goal_generic_army_doctrines
-		x = 46
+		x = 41
 		y = 8
 		cost = 10
 
@@ -2962,7 +3126,7 @@ focus_tree = {
 		prerequisite = { focus = TU_VIC_kaz_frontier_survey }
 		mutually_exclusive = { focus = TU_VIC_kaz_war_plans }
 		icon = GFX_goal_generic_military_deal
-		x = 48
+		x = 43
 		y = 7
 		cost = 10
 
@@ -2978,7 +3142,7 @@ focus_tree = {
 		id = TU_VIC_kaz_opinion
 		prerequisite = { focus = TU_VIC_kaz_talks }
 		icon = GFX_goal_generic_propaganda
-		x = 48
+		x = 43
 		y = 8
 		cost = 10
 
@@ -2995,7 +3159,7 @@ focus_tree = {
 		id = TU_VIC_kaz_nonaggression
 		prerequisite = { focus = TU_VIC_kaz_opinion }
 		icon = GFX_goal_generic_neutrality_focus
-		x = 48
+		x = 43
 		y = 9
 		cost = 10
 
@@ -3011,7 +3175,7 @@ focus_tree = {
 		id = TU_VIC_kaz_security_pledge
 		prerequisite = { focus = TU_VIC_kaz_nonaggression }
 		icon = GFX_goal_generic_defence
-		x = 48
+		x = 43
 		y = 10
 		cost = 20
 
@@ -3030,7 +3194,7 @@ focus_tree = {
 		id = TU_VIC_kaz_settlers
 		prerequisite = { focus = TU_VIC_kaz_security_pledge }
 		icon = GFX_goal_generic_construct_civilian
-		x = 48
+		x = 43
 		y = 11
 		cost = 20
 
@@ -3048,7 +3212,7 @@ focus_tree = {
 		id = TU_VIC_eco_industry_charter
 		prerequisite = { focus = TU_VIC_crown_focus }
 		icon = GFX_goal_generic_construction2
-		x = 55
+		x = 48
 		y = 1
 		cost = 5
 
@@ -3069,7 +3233,7 @@ focus_tree = {
 		id = TU_VIC_eco_london_foundries
 		prerequisite = { focus = TU_VIC_eco_industry_charter }
 		icon = GFX_goal_generic_construct_civ_factory
-		x = 53
+		x = 46
 		y = 2
 		cost = 10
 
@@ -3089,7 +3253,7 @@ focus_tree = {
 		id = TU_VIC_eco_coal_fields
 		prerequisite = { focus = TU_VIC_eco_industry_charter }
 		icon = GFX_goal_generic_production
-		x = 57
+		x = 50
 		y = 2
 		cost = 10
 
@@ -3109,7 +3273,7 @@ focus_tree = {
 		id = TU_VIC_eco_rail_network
 		prerequisite = { focus = TU_VIC_eco_london_foundries }
 		icon = GFX_goal_generic_construct_infrastructure
-		x = 53
+		x = 46
 		y = 3
 		cost = 18
 
@@ -3132,7 +3296,7 @@ focus_tree = {
 		id = TU_VIC_eco_steel_mills
 		prerequisite = { focus = TU_VIC_eco_coal_fields }
 		icon = GFX_goal_generic_production2
-		x = 57
+		x = 50
 		y = 3
 		cost = 15
 
@@ -3155,7 +3319,7 @@ focus_tree = {
 		id = TU_VIC_eco_dock_city
 		prerequisite = { focus = TU_VIC_eco_steel_mills }
 		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 55
+		x = 48
 		y = 4
 		cost = 10
 
@@ -3177,7 +3341,7 @@ focus_tree = {
 		id = TU_VIC_eco_industrial_summit
 		prerequisite = { focus = TU_VIC_eco_rail_network }
 		icon = GFX_goal_generic_construction2
-		x = 52
+		x = 45
 		y = 5
 		prerequisite = { focus = TU_VIC_eco_power_grid }
 		prerequisite = { focus = TU_VIC_eco_oil_refineries }
@@ -3200,7 +3364,7 @@ focus_tree = {
 		id = TU_VIC_eco_oil_refineries
 		prerequisite = { focus = TU_VIC_eco_steel_mills }
 		icon = GFX_goal_generic_oil_refinery
-		x = 57
+		x = 50
 		y = 4
 		cost = 10
 
@@ -3225,7 +3389,7 @@ focus_tree = {
 		id = TU_VIC_eco_rubber_import
 		prerequisite = { focus = TU_VIC_eco_steel_mills }
 		icon = GFX_goal_generic_trade
-		x = 59
+		x = 52
 		y = 4
 		cost = 15
 
@@ -3248,7 +3412,7 @@ focus_tree = {
 		id = TU_VIC_eco_steel_export
 		prerequisite = { focus = TU_VIC_eco_dock_city }
 		icon = GFX_goal_generic_trade
-		x = 55
+		x = 48
 		y = 5
 		cost = 18
 
@@ -3275,7 +3439,7 @@ focus_tree = {
 		id = TU_VIC_eco_power_grid
 		prerequisite = { focus = TU_VIC_eco_rail_network }
 		icon = GFX_goal_generic_construct_civilian
-		x = 53
+		x = 46
 		y = 4
 		cost = 15
 
@@ -3299,7 +3463,7 @@ focus_tree = {
 		prerequisite = { focus = TU_VIC_eco_rail_network }
 		mutually_exclusive = { focus = TU_VIC_eco_war_factories }
 		icon = GFX_goal_generic_consumer_goods
-		x = 54
+		x = 47
 		y = 6
 		cost = 10
 
@@ -3321,7 +3485,7 @@ focus_tree = {
 		prerequisite = { focus = TU_VIC_eco_industrial_summit }
 		mutually_exclusive = { focus = TU_VIC_eco_consumer_markets }
 		icon = GFX_goal_generic_construct_mil_factory
-		x = 52
+		x = 45
 		y = 6
 		cost = 20
 
@@ -3346,7 +3510,7 @@ focus_tree = {
 		id = TU_VIC_eco_knight_recruit
 		prerequisite = { focus = TU_VIC_crown_focus }
 		icon = GFX_goal_generic_army_doctrines
-		x = 64
+		x = 55
 		y = 1
 		cost = 18
 
@@ -3370,7 +3534,7 @@ focus_tree = {
 		id = TU_VIC_eco_steam_boilers
 		prerequisite = { focus = TU_VIC_eco_knight_recruit }
 		icon = GFX_goal_generic_construct_mil_factory
-		x = 63
+		x = 54
 		y = 2
 		cost = 15
 
@@ -3392,7 +3556,7 @@ focus_tree = {
 		id = TU_VIC_eco_armour_doctrine
 		prerequisite = { focus = TU_VIC_eco_knight_recruit }
 		icon = GFX_goal_generic_army_tanks
-		x = 65
+		x = 56
 		y = 2
 		cost = 20
 
@@ -3415,7 +3579,7 @@ focus_tree = {
 		id = TU_VIC_eco_division_order
 		prerequisite = { focus = TU_VIC_eco_armour_doctrine }
 		icon = GFX_goal_generic_army_doctrines
-		x = 65
+		x = 56
 		y = 3
 		cost = 20
 
@@ -3437,7 +3601,7 @@ focus_tree = {
 		id = TU_VIC_eco_steam_heart
 		prerequisite = { focus = TU_VIC_eco_steam_boilers }
 		icon = GFX_goal_generic_army_tanks
-		x = 67
+		x = 58
 		y = 3
 		prerequisite = { focus = TU_VIC_eco_armour_doctrine }
 		cost = 20
@@ -3464,7 +3628,7 @@ focus_tree = {
 		id = TU_VIC_eco_champions
 		prerequisite = { focus = TU_VIC_eco_division_order }
 		icon = GFX_goal_generic_army_tanks
-		x = 65
+		x = 56
 		y = 4
 		cost = 20
 
@@ -3487,7 +3651,7 @@ focus_tree = {
 		id = TU_VIC_eco_knight_legion
 		prerequisite = { focus = TU_VIC_eco_champions }
 		icon = GFX_goal_generic_army_tanks
-		x = 65
+		x = 56
 		y = 5
 		prerequisite = { focus = TU_VIC_eco_steam_heart }
 		cost = 20
@@ -3510,7 +3674,7 @@ focus_tree = {
 		id = TU_VIC_eco_steam_supply
 		prerequisite = { focus = TU_VIC_eco_steam_heart }
 		icon = GFX_goal_generic_construct_infrastructure
-		x = 67
+		x = 58
 		y = 4
 		cost = 10
 
@@ -3530,7 +3694,7 @@ focus_tree = {
 		id = TU_VIC_eco_convoy_lanes
 		prerequisite = { focus = TU_VIC_crown_focus }
 		icon = GFX_goal_generic_trade
-		x = 71
+		x = 60
 		y = 1
 		cost = 10
 
@@ -3553,7 +3717,7 @@ focus_tree = {
 		id = TU_VIC_eco_island_fortress
 		prerequisite = { focus = TU_VIC_eco_convoy_lanes }
 		icon = GFX_goal_generic_fortify_city
-		x = 71
+		x = 60
 		y = 2
 		cost = 10
 
@@ -3575,7 +3739,7 @@ focus_tree = {
 		id = TU_VIC_eco_air_ministry
 		prerequisite = { focus = TU_VIC_crown_focus }
 		icon = GFX_goal_generic_air_doctrine
-		x = 77
+		x = 64
 		y = 1
 		cost = 5
 
@@ -3598,7 +3762,7 @@ focus_tree = {
 		id = TU_VIC_eco_airfield_survey
 		prerequisite = { focus = TU_VIC_eco_air_ministry }
 		icon = GFX_goal_generic_construct_civilian
-		x = 77
+		x = 64
 		y = 2
 		cost = 10
 
@@ -3620,7 +3784,7 @@ focus_tree = {
 		id = TU_VIC_eco_fighter_squadron
 		prerequisite = { focus = TU_VIC_eco_air_ministry }
 		icon = GFX_goal_generic_air_fighter
-		x = 79
+		x = 66
 		y = 2
 		cost = 20
 
@@ -3643,7 +3807,7 @@ focus_tree = {
 		id = TU_VIC_eco_airship_fleet
 		prerequisite = { focus = TU_VIC_eco_airfield_survey }
 		icon = GFX_goal_generic_air_production
-		x = 75
+		x = 62
 		y = 3
 		cost = 10
 
@@ -3667,7 +3831,7 @@ focus_tree = {
 		id = TU_VIC_eco_radar_chain
 		prerequisite = { focus = TU_VIC_eco_airfield_survey }
 		icon = GFX_goal_generic_radar
-		x = 77
+		x = 64
 		y = 3
 		cost = 10
 
@@ -3687,7 +3851,7 @@ focus_tree = {
 		id = TU_VIC_eco_air_base_network
 		prerequisite = { focus = TU_VIC_eco_radar_chain }
 		icon = GFX_goal_generic_construct_military
-		x = 77
+		x = 64
 		y = 4
 		cost = 10
 
@@ -3709,7 +3873,7 @@ focus_tree = {
 		id = TU_VIC_eco_air_production_lines
 		prerequisite = { focus = TU_VIC_eco_fighter_squadron }
 		icon = GFX_goal_generic_air_production
-		x = 79
+		x = 66
 		y = 3
 		cost = 10
 
@@ -3731,7 +3895,7 @@ focus_tree = {
 		id = TU_VIC_eco_jet_program
 		prerequisite = { focus = TU_VIC_eco_air_production_lines }
 		icon = GFX_goal_generic_air_fighter2
-		x = 77
+		x = 64
 		y = 5
 		prerequisite = { focus = TU_VIC_eco_air_base_network }
 		cost = 20
@@ -3756,7 +3920,7 @@ focus_tree = {
 		id = TU_VIC_eco_royal_academy
 		prerequisite = { focus = TU_VIC_crown_focus }
 		icon = GFX_goal_generic_scientific_exchange
-		x = 84
+		x = 69
 		y = 1
 		cost = 13
 
@@ -3778,7 +3942,7 @@ focus_tree = {
 		id = TU_VIC_eco_metallurgy
 		prerequisite = { focus = TU_VIC_eco_royal_academy }
 		icon = GFX_goal_generic_production2
-		x = 83
+		x = 68
 		y = 2
 		cost = 10
 
@@ -3798,7 +3962,7 @@ focus_tree = {
 		id = TU_VIC_eco_steam_engineering
 		prerequisite = { focus = TU_VIC_eco_metallurgy }
 		icon = GFX_goal_generic_construction2
-		x = 83
+		x = 68
 		y = 3
 		cost = 20
 
@@ -3821,7 +3985,7 @@ focus_tree = {
 		id = TU_VIC_eco_research_grants
 		prerequisite = { focus = TU_VIC_eco_royal_academy }
 		icon = GFX_goal_generic_scientific_exchange
-		x = 85
+		x = 70
 		y = 2
 		cost = 18
 
@@ -3840,7 +4004,7 @@ focus_tree = {
 		id = TU_VIC_eco_university_expansion
 		prerequisite = { focus = TU_VIC_eco_research_grants }
 		icon = GFX_goal_generic_scientific_exchange
-		x = 85
+		x = 70
 		y = 3
 		cost = 15
 
@@ -3859,7 +4023,7 @@ focus_tree = {
 		id = TU_VIC_eco_research_hall
 		prerequisite = { focus = TU_VIC_eco_university_expansion }
 		icon = GFX_goal_generic_scientific_exchange
-		x = 83
+		x = 68
 		y = 4
 		prerequisite = { focus = TU_VIC_eco_steam_engineering }
 		cost = 20
@@ -3928,7 +4092,7 @@ focus_tree = {
 		id = TU_VIC_kz_governor
 		icon = GFX_goal_generic_secret_weapon
 		prerequisite = { focus = TU_VIC_kz_levy }
-		x = -2
+		x = -3
 		y = 9
 		cost = 10
 		allow_branch = {
@@ -3950,7 +4114,7 @@ focus_tree = {
 		id = TU_VIC_kz_dukes
 		icon = GFX_goal_generic_secret_weapon
 		prerequisite = { focus = TU_VIC_kz_governor }
-		x = -2
+		x = -4
 		y = 10
 		cost = 10
 		allow_branch = {
@@ -4116,7 +4280,7 @@ focus_tree = {
 		id = TU_VIC_asl_exemplars
 		icon = GFX_goal_generic_army_tanks
 		prerequisite = { focus = TU_VIC_asl_royal_army }
-		x = -2
+		x = -3
 		y = 13
 		cost = 15
 		allow_branch = {
@@ -4133,6 +4297,883 @@ focus_tree = {
 			set_country_flag = TU_VIC_exemplars_unlocked
 			army_experience = 30
 			add_stability = 0.03
+			# vic_enrich
+			add_to_variable = { TU_VIC_influence_normandy = 4 }
+			add_to_variable = { TU_VIC_influence_fife = 3 }
+		}
+	}
+
+	focus = {
+		id = TU_VIC_duk_iron_blood_oath
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = TU_VIC_duk_oligarchic_order }
+		x = -4
+		y = 14
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_duk
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { TU_VIC_influence_caster = 15 }
+			add_to_variable = { TU_VIC_loyalty_caster = 4 }
+			add_to_variable = { TU_VIC_loyalty_wellington = 4 }
+			add_to_variable = { TU_VIC_loyalty_windermere = 4 }
+			add_to_variable = { TU_VIC_loyalty_godolphin = 4 }
+			add_to_variable = { TU_VIC_loyalty_normandy = 4 }
+			add_to_variable = { TU_VIC_loyalty_abercorn = 4 }
+			add_to_variable = { TU_VIC_loyalty_stafford = 4 }
+			add_to_variable = { TU_VIC_loyalty_fife = 4 }
+			add_ideas = TU_VIC_iron_blood_oath
+		}
+	}
+	focus = {
+		id = TU_VIC_duk_shard_levy
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = TU_VIC_duk_fortified_estates }
+		x = -1
+		y = 14
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_duk
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_command_power = 10
+			add_manpower = 25000
+			add_to_variable = { TU_VIC_loyalty_abercorn = -3 }
+			add_to_variable = { TU_VIC_influence_abercorn = 8 }
+		}
+	}
+	focus = {
+		id = TU_VIC_duk_wellington_deal
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = { focus = TU_VIC_duk_iron_blood_oath }
+		x = -5
+		y = 15
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_duk
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { TU_VIC_loyalty_wellington = 14 }
+			add_to_variable = { TU_VIC_influence_wellington = 8 }
+			add_to_variable = { TU_VIC_loyalty_caster = -4 }
+			army_experience = 30
+		}
+	}
+	focus = {
+		id = TU_VIC_duk_windermere_front
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = TU_VIC_duk_iron_blood_oath }
+		x = -3
+		y = 15
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_duk
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { TU_VIC_loyalty_windermere = 12 }
+			add_to_variable = { TU_VIC_influence_windermere = 8 }
+			add_tech_bonus = { name = TU_VIC_duk_windermere bonus = 0.75 uses = 1 category = armor }
+			army_experience = 25
+		}
+	}
+	focus = {
+		id = TU_VIC_duk_ducal_levies
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = { focus = TU_VIC_duk_shard_levy }
+		x = -1
+		y = 15
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_duk
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_manpower = 30000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = VIC }
+			add_to_variable = { TU_VIC_influence_caster = 8 }
+		}
+	}
+	focus = {
+		id = TU_VIC_duk_estate_courts
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = TU_VIC_duk_treasury_loans }
+		x = 2
+		y = 12
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_duk
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_stability = 0.05
+			add_to_variable = { TU_VIC_loyalty_caster = 3 }
+			add_to_variable = { TU_VIC_loyalty_wellington = 3 }
+			add_to_variable = { TU_VIC_loyalty_windermere = 3 }
+			add_to_variable = { TU_VIC_loyalty_godolphin = 3 }
+			add_to_variable = { TU_VIC_loyalty_normandy = 3 }
+			add_to_variable = { TU_VIC_loyalty_abercorn = 3 }
+			add_to_variable = { TU_VIC_loyalty_stafford = 3 }
+			add_to_variable = { TU_VIC_loyalty_fife = 3 }
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = TU_VIC_duk_grand_council
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = TU_VIC_duk_estate_courts }
+		prerequisite = { focus = TU_VIC_duk_wellington_deal }
+		x = -5
+		y = 16
+		cost = 15
+		allow_branch = {
+			has_country_flag = TU_VIC_route_duk
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { TU_VIC_influence_caster = 10 }
+			add_to_variable = { TU_VIC_influence_abercorn = 10 }
+			add_political_power = 100
+			add_stability = 0.03
+		}
+	}
+	focus = {
+		id = TU_VIC_duk_iron_charter
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = TU_VIC_duk_grand_council }
+		prerequisite = { focus = TU_VIC_duk_windermere_front }
+		prerequisite = { focus = TU_VIC_duk_ducal_levies }
+		x = -3
+		y = 17
+		cost = 15
+		allow_branch = {
+			has_country_flag = TU_VIC_route_duk
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			TU_build_mil_factory = yes
+			TU_build_mil_factory = yes
+			set_country_flag = TU_VIC_dread_ready
+			army_experience = 40
+			country_event = { id = tu_vic_enr.1 }
+		}
+	}
+	focus = {
+		id = TU_VIC_asl_vina_proclamation
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = TU_VIC_aslan_legitimacy }
+		x = -7
+		y = 11
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_asl
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { TU_VIC_influence_normandy = 15 }
+			add_to_variable = { TU_VIC_influence_fife = 12 }
+			add_ideas = TU_VIC_aslan_dawn
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = TU_VIC_asl_royal_oath
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = { focus = TU_VIC_asl_vina_proclamation }
+		x = -7
+		y = 12
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_asl
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { TU_VIC_loyalty_normandy = 12 }
+			add_manpower = 20000
+			army_experience = 25
+		}
+	}
+	focus = {
+		id = TU_VIC_asl_exemplar_academy
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = TU_VIC_asl_royal_army }
+		x = -1
+		y = 13
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_asl
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			army_experience = 50
+			add_tech_bonus = { name = TU_VIC_asl_academy bonus = 0.75 uses = 1 category = infantry_weapons }
+			add_to_variable = { TU_VIC_influence_fife = 8 }
+		}
+	}
+	focus = {
+		id = TU_VIC_asl_steam_restoration
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = TU_VIC_asl_exemplar_academy }
+		x = -1
+		y = 14
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_asl
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			set_country_flag = TU_VIC_steam_ready
+			TU_build_mil_factory = yes
+			add_political_power = 40
+		}
+	}
+	focus = {
+		id = TU_VIC_asl_royal_shard_edict
+		icon = GFX_goal_generic_secret_weapon
+		prerequisite = { focus = TU_VIC_asl_royal_oath }
+		x = -7
+		y = 13
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_asl
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = { name = TU_VIC_asl_royal_shard_edict bonus = 0.75 uses = 1 category = tu_oripathy_tech }
+			add_stability = 0.03
+			add_to_variable = { TU_VIC_influence_normandy = 6 }
+		}
+	}
+	focus = {
+		id = TU_VIC_asl_street_ministry
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = TU_VIC_asl_gang_pact }
+		x = 1
+		y = 11
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_asl
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.04
+			add_to_variable = { TU_VIC_influence_caster = -5 }
+			add_to_variable = { TU_VIC_loyalty_caster = -3 }
+		}
+	}
+	focus = {
+		id = TU_VIC_asl_aslan_banner
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = TU_VIC_asl_royal_shard_edict }
+		prerequisite = { focus = TU_VIC_asl_steam_restoration }
+		x = -1
+		y = 15
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_asl
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_war_support = 0.08
+			add_manpower = 25000
+			add_to_variable = { TU_VIC_influence_normandy = 8 }
+			add_to_variable = { TU_VIC_influence_fife = 8 }
+		}
+	}
+	focus = {
+		id = TU_VIC_asl_dawn_enthroned
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = TU_VIC_asl_aslan_banner }
+		prerequisite = { focus = TU_VIC_asl_coronation }
+		x = -1
+		y = 16
+		cost = 15
+		allow_branch = {
+			has_country_flag = TU_VIC_route_asl
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.05
+			set_country_flag = TU_VIC_exemplars_unlocked
+			country_event = { id = tu_vic_enr.2 }
+		}
+	}
+	focus = {
+		id = TU_VIC_drc_tara_envoys
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = TU_VIC_drc_flame_arts }
+		x = 6
+		y = 11
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_drc
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { TU_VIC_influence_wellington = 12 }
+			add_to_variable = { TU_VIC_influence_windermere = 10 }
+			add_ideas = TU_VIC_purple_flame
+			add_political_power = 40
+		}
+	}
+	focus = {
+		id = TU_VIC_drc_land_battleship_refit
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = TU_VIC_drc_tara_arsenal }
+		x = -2
+		y = 13
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_drc
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { TU_VIC_loyalty_wellington = 12 }
+			add_tech_bonus = { name = TU_VIC_drc_refit bonus = 0.75 uses = 1 category = artillery }
+			army_experience = 30
+		}
+	}
+	focus = {
+		id = TU_VIC_drc_purple_banners
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = TU_VIC_drc_tara_envoys }
+		x = 6
+		y = 12
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_drc
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_war_support = 0.08
+			add_manpower = 25000
+			add_to_variable = { TU_VIC_influence_windermere = 6 }
+		}
+	}
+	focus = {
+		id = TU_VIC_drc_flame_forges
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = TU_VIC_drc_flame_academies }
+		x = -2
+		y = 12
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_drc
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			TU_build_mil_factory = yes
+			add_tech_bonus = { name = TU_VIC_drc_forges bonus = 0.75 uses = 1 category = industry }
+		}
+	}
+	focus = {
+		id = TU_VIC_drc_shard_burning
+		icon = GFX_goal_generic_secret_weapon
+		prerequisite = { focus = TU_VIC_drc_purple_banners }
+		x = 6
+		y = 13
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_drc
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = { name = TU_VIC_drc_shard_burning bonus = 0.75 uses = 1 category = tu_originium_tech }
+			add_stability = -0.02
+			add_to_variable = { TU_VIC_loyalty_windermere = 6 }
+		}
+	}
+	focus = {
+		id = TU_VIC_drc_tara_pact
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = { focus = TU_VIC_drc_land_battleship_refit }
+		prerequisite = { focus = TU_VIC_drc_flame_forges }
+		x = -2
+		y = 14
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_drc
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			army_experience = 40
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = VIC }
+			add_to_variable = { TU_VIC_influence_wellington = 8 }
+		}
+	}
+	focus = {
+		id = TU_VIC_drc_reed_legacy
+		icon = GFX_goal_generic_secret_weapon
+		prerequisite = { focus = TU_VIC_drc_draco_leader }
+		x = -6
+		y = 16
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_drc
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			if = { limit = { check_variable = { TU_VIC_loyalty_wellington > 79 } } add_war_support = 0.10 add_manpower = 40000 army_experience = 50 }
+			else = { add_political_power = 60 }
+		}
+	}
+	focus = {
+		id = TU_VIC_drc_purple_dawn
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = TU_VIC_drc_tara_pact }
+		prerequisite = { focus = TU_VIC_drc_shard_burning }
+		prerequisite = { focus = TU_VIC_drc_reed_legacy }
+		x = -2
+		y = 17
+		cost = 15
+		allow_branch = {
+			has_country_flag = TU_VIC_route_drc
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.04
+			country_event = { id = tu_vic_enr.3 }
+		}
+	}
+	focus = {
+		id = TU_VIC_par_corps_networks
+		icon = GFX_goal_generic_secret_weapon
+		prerequisite = { focus = TU_VIC_par_free_press }
+		x = 6
+		y = 9
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_par
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { TU_VIC_influence_stafford = 12 }
+			add_to_variable = { TU_VIC_influence_godolphin = 10 }
+			add_command_power = 10
+			add_ideas = TU_VIC_corps_revolution
+		}
+	}
+	focus = {
+		id = TU_VIC_par_rhodes_pact
+		icon = GFX_goal_generic_demand_territory
+		prerequisite = { focus = TU_VIC_par_corps_networks }
+		x = 4
+		y = 10
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_par
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = { name = TU_VIC_par_rhodes_pact bonus = 0.5 uses = 1 category = tu_oripathy_tech }
+			if = { limit = { country_exists = RHO NOT = { has_war_with = RHO } } RHO = { add_opinion_modifier = { target = VIC modifier = TU_dip_trade } } }
+			add_political_power = 40
+		}
+	}
+	focus = {
+		id = TU_VIC_par_citizen_militia
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = TU_VIC_par_corps_networks }
+		x = 6
+		y = 10
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_par
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_manpower = 30000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = VIC }
+			add_to_variable = { TU_VIC_loyalty_godolphin = 6 }
+		}
+	}
+	focus = {
+		id = TU_VIC_par_reform_assembly
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = TU_VIC_par_elections }
+		x = -2
+		y = 11
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_par
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { TU_VIC_influence_stafford = 10 }
+			add_to_variable = { TU_VIC_influence_godolphin = 8 }
+			add_to_variable = { TU_VIC_influence_caster = -6 }
+			add_to_variable = { TU_VIC_loyalty_caster = -3 }
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = TU_VIC_par_clovisia_charter
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = TU_VIC_par_reform_assembly }
+		prerequisite = { focus = TU_VIC_par_rule_of_law }
+		x = -5
+		y = 14
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_par
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 75
+			add_to_variable = { TU_VIC_loyalty_stafford = 8 }
+		}
+	}
+	focus = {
+		id = TU_VIC_par_faust_command
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = { focus = TU_VIC_par_citizen_militia }
+		x = 6
+		y = 11
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_par
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			army_experience = 50
+			add_tech_bonus = { name = TU_VIC_par_faust bonus = 0.75 uses = 1 category = armor }
+		}
+	}
+	focus = {
+		id = TU_VIC_par_shard_dismantle
+		icon = GFX_goal_generic_secret_weapon
+		prerequisite = { focus = TU_VIC_par_rhodes_pact }
+		prerequisite = { focus = TU_VIC_par_faust_command }
+		x = 6
+		y = 12
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_par
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_tech_bonus = { name = TU_VIC_par_shard_dismantle bonus = 1.0 uses = 1 category = tu_originium_tech category = tu_oripathy_tech }
+			add_stability = 0.03
+			add_to_variable = { TU_VIC_influence_godolphin = 8 }
+		}
+	}
+	focus = {
+		id = TU_VIC_par_republic_dawn
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = TU_VIC_par_clovisia_charter }
+		prerequisite = { focus = TU_VIC_par_shard_dismantle }
+		prerequisite = { focus = TU_VIC_par_pm_election }
+		x = -5
+		y = 16
+		cost = 15
+		allow_branch = {
+			has_country_flag = TU_VIC_route_par
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.05
+			country_event = { id = tu_vic_enr.4 }
+		}
+	}
+	focus = {
+		id = TU_VIC_kzx_crucible_ovens
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = TU_VIC_kz_levy }
+		x = 4
+		y = 9
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_kzd
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			TU_build_civ_factory = yes
+			add_political_power = 60
+			add_stability = -0.02
+		}
+	}
+	focus = {
+		id = TU_VIC_kzx_confessor_rites
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = TU_VIC_kz_governor }
+		x = -2
+		y = 10
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_kzd
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_to_variable = { TU_VIC_loyalty_caster = 4 }
+			add_to_variable = { TU_VIC_loyalty_wellington = 4 }
+			add_to_variable = { TU_VIC_loyalty_windermere = 4 }
+			add_to_variable = { TU_VIC_loyalty_godolphin = 4 }
+			add_to_variable = { TU_VIC_loyalty_normandy = 4 }
+			add_to_variable = { TU_VIC_loyalty_abercorn = 4 }
+			add_to_variable = { TU_VIC_loyalty_stafford = 4 }
+			add_to_variable = { TU_VIC_loyalty_fife = 4 }
+			add_stability = 0.03
+		}
+	}
+	focus = {
+		id = TU_VIC_kzx_theresis_decree
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = TU_VIC_kzx_crucible_ovens }
+		x = 4
+		y = 10
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_kzd
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_manpower = 40000
+			add_war_support = -0.05
+			army_experience = 30
+		}
+	}
+	focus = {
+		id = TU_VIC_kzx_sarkaz_end
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = TU_VIC_kz_free }
+		prerequisite = { focus = TU_VIC_kzx_confessor_rites }
+		prerequisite = { focus = TU_VIC_kzx_theresis_decree }
+		x = 1
+		y = 14
+		cost = 10
+		allow_branch = {
+			has_country_flag = TU_VIC_route_kzd
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			base = 1
+		}
+
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.05
+			country_event = { id = tu_vic_enr.5 }
 		}
 	}
 }

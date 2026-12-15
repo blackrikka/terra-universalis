@@ -507,6 +507,7 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			add_political_power = 75
 			set_country_flag = TU_IBE_coast
 			TU_IBE_threat_m3 = yes
 			unlock_decision_tooltip = TU_IBE_restore_lighthouse
@@ -577,6 +578,7 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			add_political_power = 50
 			country_event = { id = tu_ibe_ev.23 days = 15 }
 			unlock_decision_tooltip = TU_IBE_hunters_contact
 		}
@@ -597,6 +599,7 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			add_political_power = 50
 			TU_build_coastal_forts_2 = yes
 		}
 	}
@@ -616,6 +619,7 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			add_political_power = 75
 			if = {
 				limit = { has_idea = TU_IBE_fear_of_the_sea }
 				swap_ideas = { remove_idea = TU_IBE_fear_of_the_sea add_idea = TU_IBE_watchful_coast }
@@ -632,6 +636,9 @@ focus_tree = {
 				add_ideas = TU_IBE_watchful_coast
 			}
 			TU_IBE_threat_m5 = yes
+			set_country_flag = TU_IBE_coast_pp
+			custom_effect_tooltip = TU_IBE_coast_duty_tt
+			hidden_effect = { add_dynamic_modifier = { modifier = TU_IBE_coast_duty } }
 		}
 	}
 

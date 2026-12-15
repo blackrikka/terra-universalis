@@ -2,9 +2,14 @@ on_actions = {
 	on_monthly = {
 		effect = {
 			if = {
-				limit = { original_tag = IBE }
+				limit = { has_country_flag = TU_IBE_journal }
 				TU_IBE_monthly = yes
 			}
+		}
+	}
+	on_annex = {
+		effect = {
+			TU_IBE_journal_inherit = yes
 		}
 	}
 }

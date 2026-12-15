@@ -76,13 +76,16 @@ def EV(n, days=0):
     return "country_event = { id = tu_ibe_ev.%d%s }" % (n, " days = %d" % days if days else "")
 
 
-C.history += ["set_variable = { TU_IBE_threat = 30 }", "set_variable = { TU_IBE_cult = 45 }", "set_variable = { TU_IBE_calm_months = 0 }", "set_variable = { TU_IBE_lighthouses = 0 }",
+# 해안 일지 (사양서 82): 바다의 위협·교단·등대·압력 장치를 가진 나라. 이베리아가 합병되면 합병국으로 넘어간다
+JOURNAL = "has_country_flag = TU_IBE_journal"
+C.history += ["set_country_flag = TU_IBE_journal", "set_variable = { TU_IBE_threat = 30 }", "set_variable = { TU_IBE_cult = 45 }", "set_variable = { TU_IBE_calm_months = 0 }", "set_variable = { TU_IBE_lighthouses = 0 }",
+              "set_variable = { TU_IBE_pressure = 0 }",
               "add_ideas = { TU_IBE_great_silence TU_IBE_fear_of_the_sea }"]
 # 대침묵의 상흔 (사양서 62 6절): 산업 중점을 찍을 때마다 한 단계, 왕실 재정은 여러 단계 완화된다.
 # 카이저라이히(BUL_industrial_transformation_1~3)처럼 단계마다 국민정신을 따로 두되 name 을 같게 한다.
 # 같은 이름끼리 swap_ideas 하면 엔진이 중점 툴팁에 "대침묵의 상흔 변동치:" 와 바뀌는 수치만 보여 주므로 따로 문구를 쓰지 않는다.
 SCAR_BASE = {"production_speed_buildings_factor": -0.25, "industrial_capacity_factory": -0.15, "monthly_population": -0.1,
-             "consumer_goods_factor": 0.60, "conscription_factor": -0.5, "local_resources_factor": -0.2, "political_power_cost": 0.5}
+             "consumer_goods_factor": 0.60, "conscription_factor": -0.5, "local_resources_factor": -0.2, "political_power_cost": 0.25}     # 정치력 비용은 하루 고정값 (사양서 82: 0.5 -> 0.25)
 SCAR_LEVELS = 9          # 9단계가 되면 상흔이 사라진다
 SCAR_TREASURY = 4        # 왕실 재정 = 4단계
 # 서로 배타인 군수·민간 공장 계획은 둘 다 적었다 (하나만 찍을 수 있으니 닿을 수 있는 중점은 10개, 9개면 끝난다)
@@ -155,6 +158,8 @@ C.effects.append("""TU_IBE_monthly = {
 		limit = { has_country_flag = TU_IBE_ishar_route }
 		set_variable = { TU_IBE_threat = 0 }
 	}
+	TU_IBE_pressure_monthly = yes
+	TU_IBE_erosion_monthly = yes
 }""")
 # 심해교단 (사양서 62): 매달 자라고, 세력만큼 바다의 위협을 더 올린다. 이샤믈라 루트에서는 신도가 힘이 된다
 C.loc("TU_IBE_cult_boon", "심해의 신도들", "Followers of the Deep")
@@ -195,7 +200,8 @@ C.effects.append("""TU_IBE_cult_modifiers = {
 	}
 }""")
 C.effects.append("""TU_IBE_cult_monthly = {
-	add_to_variable = { TU_IBE_cult = 2 }
+	# 사양서 81 6절: 자연 성장 +2 -> +1, 위협 가산 +1/+3/+5/+8 -> +1/+2/+3/+5
+	add_to_variable = { TU_IBE_cult = 1 }
 	if = {
 		limit = { check_variable = { TU_IBE_threat > 49 } }
 		add_to_variable = { TU_IBE_cult = 1 }
@@ -230,15 +236,15 @@ C.effects.append("""TU_IBE_cult_monthly = {
 	}
 	else_if = {
 		limit = { check_variable = { TU_IBE_cult > 79 } }
-		add_to_variable = { TU_IBE_threat = 8 }
-	}
-	else_if = {
-		limit = { check_variable = { TU_IBE_cult > 59 } }
 		add_to_variable = { TU_IBE_threat = 5 }
 	}
 	else_if = {
-		limit = { check_variable = { TU_IBE_cult > 39 } }
+		limit = { check_variable = { TU_IBE_cult > 59 } }
 		add_to_variable = { TU_IBE_threat = 3 }
+	}
+	else_if = {
+		limit = { check_variable = { TU_IBE_cult > 39 } }
+		add_to_variable = { TU_IBE_threat = 2 }
 	}
 	else_if = {
 		limit = { check_variable = { TU_IBE_cult > 19 } }
@@ -248,7 +254,7 @@ C.effects.append("""TU_IBE_cult_monthly = {
 C.on_actions.append("""on_monthly = {
 	effect = {
 		if = {
-			limit = { original_tag = IBE }
+			limit = { has_country_flag = TU_IBE_journal }
 			TU_IBE_monthly = yes
 		}
 	}
@@ -425,17 +431,19 @@ for sid, ko, en, pre, econ in (
 
 # ------------------------------------------------------------------ 디시전
 cat_coast = C.category("coast", "해안", "The Coast",
-                       ("바다의 위협은 매달 오르고, 온전한 등대 하나마다 덜 오른다. 70 이상이면 해안 마을이 침식된다.\n"
+                       ("[TU_IBE_GetDeepState]바다의 위협은 매달 오르고, 온전한 등대 하나마다 덜 오른다. 70 이상이면 해안 마을이 침식된다.\n"
                         "심해교단은 매달 자라며 세력이 클수록 위협을 더 빠르게 올린다. 완전히 뿌리 뽑을 수는 없다.\n"
                         "등대는 매달 시테러에게 손상될 수 있다. 손상은 45일마다 1단계, 2단계, 붕괴 순으로 악화되며, 지도에서 등대마다 위협 수준과 손상 단계를 확인할 수 있다. 해안 요새와 수비대로 지켜라. "
                         "등대를 지키는 수비대는 가끔 습격을 받아 조직력과 병력을 잃고, 등대가 손상된 동안에는 습격이 잦아진다.\n"
+                        "바다를 오래 눌러 두면 깊은 곳에 힘이 쌓이고, 언젠가 대해일로 터져 등대들을 한꺼번에 덮친다. 심해교단도 바다를 부른다.\n"
                         "등대 복원은 이 창을 연 채 지도의 해안 주에 뜨는 버튼으로 한다.",
-                        "The sea threat rises every month, less for each intact lighthouse. At 70+ coastal towns are eroded.\n"
+                        "[TU_IBE_GetDeepState]The sea threat rises every month, less for each intact lighthouse. At 70+ coastal towns are eroded.\n"
                         "The Deep Sea Cult grows every month, and the stronger it is the faster the threat climbs. It can never be fully rooted out.\n"
                         "Lighthouses can be damaged by Sea Terrors each month. Damage worsens every 45 days from stage 1 to stage 2 to collapse. Check each lighthouse's threat and damage on the map and guard it with "
                         "coastal forts and garrisons. Lighthouse garrisons are sometimes ambushed and lose organisation and strength, more often while the lighthouse is damaged.\n"
+                        "Keep the sea pressed down too long and strength gathers in the deep, until it breaks as a Great Tide over every lighthouse at once. The Deep Sea Cult calls the sea as well.\n"
                         "Restore lighthouses with the buttons on coastal states on the map while this window is open."),
-                       visible=[HAS("coast")])
+                       visible=[HAS("coast")], holder=JOURNAL)
 # ------------------------------------------------------------------ 등대 (사양서 29·31)
 # 주 대상 디시전: 디시전 탭을 열면 지도에서 해당 주 위에 버튼이 뜬다. 주 깃발:
 #   TU_IBE_lighthouse 등대 있음 / TU_IBE_lh_building 복원 공사 중 / TU_IBE_lh_damaged 손상 / TU_IBE_lh_severe 손상 2단계
@@ -448,6 +456,19 @@ LH_RESTORE_DAYS = 60        # 등대 복원 공사 일수
 LH_FACTORIES = "num_of_civilian_factories_available_for_projects > 1"     # 공장 2개를 쓰는 디시전의 바닐라 조건
 LH_MIN_RISK = 2             # 최소 월간 손상 확률 % (이샤믈라 루트만 0)
 LH_RAID_DAMAGED_MULT = 3    # 등대가 손상된 동안 습격 확률 배율 (평소 = 손상 확률의 절반)
+LH_PURGE_DAYS = 30          # 해안 토벌 작전 일수 (사양서 81)
+LH_PURGE_END_MP = 20000     # 토벌이 끝날 때 남아 있어야 하는 병력 (LH_GARRISON 에 있는 값이어야 조건이 생긴다)
+# 심해의 압력 (사양서 81): 위협이 PR_PIVOT 아래면 매달 (PR_PIVOT - 위협) / PR_DIV 쌓이고, PR_RELEASE_AT 이상이면 PR_RELEASE 씩 빠진다
+PR_PIVOT, PR_DIV = 40, 4
+PR_RELEASE_AT, PR_RELEASE = 60, 5
+PR_VENT = 10                # 평소의 등대 손상 한 번마다 빠지는 압력
+PR_WARN = 70                # 경고 이벤트
+WAVE_THREAT = 15            # 대해일의 위협 증가
+WAVE_BASE, WAVE_MIN = 60, 20    # 대해일 때 온전한 등대의 손상 확률 % (요새·수비대 보정 전), 최소값
+PR_CULT_DIV = 25            # 심해교단 세력 ÷ 이 값만큼 매달 압력이 더 쌓인다 (위협과 상관없이, 사양서 81 4절)
+WAVE_CULT = 10              # 대해일 뒤 교단 세력 증가 (해안 대피령이면 없음)
+KINDLE_COST, KINDLE_MULT = 75, 0.5      # 등대 불 강화: 대해일 손상 확률 배율 (최소값에도 걸린다)
+EVAC_COST, EVAC_STAB = 25, -0.05        # 해안 대피령: 수비대 습격과 교단 증가를 막는다
 # (id, 한, 영, 색, 하한 %(이상), 상한 %(미만), 설명에 쓰는 구간 한/영). 숨은 루트(이샤믈라)의 0% 는 "매우 적음"에 들어간다 (화면에 언급하지 않음)
 LH_BANDS = [
     ("vh", "매우 높음", "Very High", "R", 15, None, "15% 이상", "15% or more"),
@@ -549,6 +570,7 @@ C.effects.append("""TU_IBE_lighthouse_monthly = {
 			limit = {
 				has_state_flag = TU_IBE_lh_damaged
 				NOT = { has_state_flag = TU_IBE_lh_repairing }
+				NOT = { has_state_flag = TU_IBE_lh_purging }
 				is_owned_and_controlled_by = ROOT
 			}
 			if = {
@@ -618,24 +640,36 @@ C.effects.append("""TU_IBE_lh_clear_damage = {
 	clr_state_flag = TU_IBE_lh_damaged
 	clr_state_flag = TU_IBE_lh_severe
 }""")
-C.effects.append("""TU_IBE_lh_damage = {
+# _quiet 은 이벤트 없이 상태만 바꾼다 (대해일이 여러 등대를 한꺼번에 칠 때 이벤트 하나로 묶는다, 사양서 81)
+C.effects.append("""TU_IBE_lh_damage_quiet = {
 	set_state_flag = TU_IBE_lh_damaged
 	clr_state_flag = TU_IBE_lh_severe
-	save_event_target_as = tu_ibe_lh_state
 	ROOT = {
 		activate_targeted_decision = { target = PREV decision = TU_IBE_lh_stage1 }
 		add_to_variable = { TU_IBE_lh_damaged = 1 }
-		country_event = { id = tu_ibe_ev.50 }
 	}
 }""")
-C.effects.append("""TU_IBE_lh_worsen = {
-	set_state_flag = TU_IBE_lh_severe
+# 평소의 손상은 깊은 곳의 압력을 조금 빼 준다 (사양서 81)
+C.effects.append("""TU_IBE_lh_damage = {
+	TU_IBE_lh_damage_quiet = yes
 	save_event_target_as = tu_ibe_lh_state
+	ROOT = {
+		add_to_variable = { TU_IBE_pressure = -%d }
+		clamp_variable = { var = TU_IBE_pressure min = 0 max = 100 }
+		country_event = { id = tu_ibe_ev.50 }
+	}
+}""" % PR_VENT)
+C.effects.append("""TU_IBE_lh_worsen_quiet = {
+	set_state_flag = TU_IBE_lh_severe
 	ROOT = {
 		activate_targeted_decision = { target = PREV decision = TU_IBE_lh_stage2 }
 		add_to_variable = { TU_IBE_lh_severe = 1 }
-		country_event = { id = tu_ibe_ev.53 }
 	}
+}""")
+C.effects.append("""TU_IBE_lh_worsen = {
+	TU_IBE_lh_worsen_quiet = yes
+	save_event_target_as = tu_ibe_lh_state
+	ROOT = { country_event = { id = tu_ibe_ev.53 } }
 }""")
 C.effects.append("""TU_IBE_lh_collapse = {
 	clr_state_flag = TU_IBE_lighthouse
@@ -655,7 +689,7 @@ C.effects.append("""TU_IBE_lh_collapse = {
 C.d(cat_coast, "restore_lighthouse", "등대 복원", "Restore a Lighthouse",
     ["FROM = { set_state_flag = { flag = TU_IBE_lh_building days = %d value = 1 } }" % (LH_RESTORE_DAYS + 10),
      "set_country_flag = { flag = TU_IBE_lighthouse_cooldown days = 120 value = 1 }"],
-    cost=50, once=False, state_target=True, map_only=True, days_remove=LH_RESTORE_DAYS,
+    cost=35, once=False, state_target=True, map_only=True, days_remove=LH_RESTORE_DAYS,
     modifier={"civilian_factory_use": 2},
     remove_effect=["FROM = { clr_state_flag = TU_IBE_lh_building }", """if = {
 	limit = { FROM = { is_owned_and_controlled_by = ROOT } }
@@ -673,16 +707,15 @@ C.d(cat_coast, "restore_lighthouse", "등대 복원", "Restore a Lighthouse",
     target=["is_coastal = yes", "is_owned_and_controlled_by = ROOT", "NOT = { has_state_flag = TU_IBE_lighthouse }"],
     available=[LH_FACTORIES, AT_MOST("lighthouses", 4), "NOT = { has_country_flag = TU_IBE_lighthouse_cooldown }",
                "FROM = { NOT = { has_state_flag = TU_IBE_lh_building } }"],
-    desc=("이 해안 주의 등대를 복원한다: 정치력 50, %d일 동안 민간 공장 2개 사용. 공사가 끝나면 등대 +1 (최대 5), 위협 -2, 이 주의 기반시설 +1. 복원 사이 120일.\n복원한 등대는 시테러에게 손상될 수 있다. 해안 요새와 수비대로 위험을 줄인다." % LH_RESTORE_DAYS,
-          "Restore this coastal state's lighthouse: 50 political power, 2 civilian factories for %d days. When work ends: lighthouse +1 (max 5), threat -2, +1 infrastructure here. 120 days between restorations.\nRestored lighthouses can be damaged by Sea Terrors. Coastal forts and garrisons lower the risk." % LH_RESTORE_DAYS),
+    desc=("이 해안 주의 등대를 복원한다: 정치력 35, %d일 동안 민간 공장 2개 사용. 공사가 끝나면 등대 +1 (최대 5), 위협 -2, 이 주의 기반시설 +1. 복원 사이 120일.\n복원한 등대는 시테러에게 손상될 수 있다. 해안 요새와 수비대로 위험을 줄인다." % LH_RESTORE_DAYS,
+          "Restore this coastal state's lighthouse: 35 political power, 2 civilian factories for %d days. When work ends: lighthouse +1 (max 5), threat -2, +1 infrastructure here. 120 days between restorations.\nRestored lighthouses can be damaged by Sea Terrors. Coastal forts and garrisons lower the risk." % LH_RESTORE_DAYS),
     icon="GFX_decision_generic_construction")
 
 # 위협 표시: 등대가 있는 주마다 위협 구간에 맞는 하나만 보인다 (누를 수 없음, 이름에 구간이 나온다).
 # 기간이 있는 디시전(요새·보수)은 진행 중에 대상 조건이 거짓이 되면 취소될 수 있어, 매달 바뀌는 구간은 표시 전용으로 뗀다.
-LH_WHY = ("손상 확률 = 바다의 위협 ÷ 4 × 요새 보정(해안 요새 평균 단계마다 -15%%%%) × 수비대 보정(이 주의 병력 1만 ×0.8 / 2만 ×0.6 / 4만 ×0.45), "
-          "최소 %d%%%%. 매달 다시 계산한다." % LH_MIN_RISK,
-          "Damage chance = Sea Threat ÷ 4 × fort factor (-15%%%% per average coastal fort level) × garrison factor (manpower here 10k x0.8 / 20k x0.6 / 40k x0.45), "
-          "at least %d%%%%. Recalculated monthly." % LH_MIN_RISK)
+# 설명에는 계산식을 쓰지 않는다 (사양서 81): 무엇이 확률을 올리고 내리는지만 말로
+LH_WHY = ("바다의 위협이 높을수록 오르고, 이 주의 해안 요새와 수비대가 많을수록 내려간다. 매달 다시 정해진다.",
+          "It rises with the sea threat and falls with this state's coastal forts and garrison. It is reset every month.")
 for bid, ko, en, col, lo, hi, rng_ko, rng_en in LH_BANDS:
     band = ["check_variable = { TU_IBE_lh_risk > %s }" % (lo - 0.001) if lo is not None else "",
             "check_variable = { TU_IBE_lh_risk < %s }" % hi if hi is not None else ""]
@@ -691,11 +724,11 @@ for bid, ko, en, col, lo, hi, rng_ko, rng_en in LH_BANDS:
         target=["is_owned_and_controlled_by = ROOT", "has_state_flag = TU_IBE_lighthouse",
                 "NOT = { has_state_flag = TU_IBE_lh_damaged }"] + [b for b in band if b],
         available=["always = no"],
-        desc=("이 등대의 월간 손상 확률: %s.\n%s" % (rng_ko, LH_WHY[0] % ()), "This lighthouse's monthly damage chance: %s.\n%s" % (rng_en, LH_WHY[1] % ())),
+        desc=("이 등대의 월간 손상 확률: %s.\n%s" % (rng_ko, LH_WHY[0]), "This lighthouse's monthly damage chance: %s.\n%s" % (rng_en, LH_WHY[1])),
         icon="GFX_decision_generic_civil_support", ai=0)
 
 C.d(cat_coast, "lh_fort", "[FROM.GetName] 등대 해안 요새 보강", "Fortify the [FROM.GetName] Lighthouse Coast",
-    ["FROM = { set_state_flag = TU_IBE_lh_fort_building }"], cost=40, once=False, state_target=True, days_remove=45,
+    ["FROM = { set_state_flag = TU_IBE_lh_fort_building }"], cost=30, once=False, state_target=True, days_remove=45,
     modifier={"civilian_factory_use": 2},
     remove_effect=["""FROM = {
 	clr_state_flag = TU_IBE_lh_fort_building
@@ -705,10 +738,10 @@ C.d(cat_coast, "lh_fort", "[FROM.GetName] 등대 해안 요새 보강", "Fortify
     target=["is_owned_and_controlled_by = ROOT", "OR = { has_state_flag = TU_IBE_lighthouse has_state_flag = TU_IBE_lh_fort_building }"],
     available=[LH_FACTORIES, "FROM = { check_variable = { TU_IBE_lh_fort < %d } }" % LH_FORT_MAX,
                "FROM = { NOT = { has_state_flag = TU_IBE_lh_fort_building } }"],
-    desc=("정치력 40, 45일 동안 민간 공장 2개 사용, 끝나면 이 주의 모든 해안 프로빈스에 해안 요새 +1.\n"
+    desc=("정치력 30, 45일 동안 민간 공장 2개 사용, 끝나면 이 주의 모든 해안 프로빈스에 해안 요새 +1.\n"
           "등대의 손상 확률은 이 주 해안 프로빈스들의 해안 요새 §Y평균§! 단계로 정해진다: 평균 1단계마다 -15%, 최대 3단계 "
           "(한 프로빈스는 3단계까지만 센다). 해안 요새는 시테러에게 가끔 파손되고, 파손된 요새는 건설로 수리된다.",
-          "40 political power, 2 civilian factories for 45 days, then +1 coastal fort in every coastal province of this state.\n"
+          "30 political power, 2 civilian factories for 45 days, then +1 coastal fort in every coastal province of this state.\n"
           "This lighthouse's damage chance depends on the §Yaverage§! coastal fort level across the state's coastal provinces: "
           "-15% per average level, up to 3 (each province counts at most 3 levels). Sea Terrors sometimes damage coastal forts, "
           "which are repaired through construction."),
@@ -739,33 +772,311 @@ for sid, ko, en, cond, after, verb_ko, verb_en, why_ko, why_en in LH_STAGES:
         # activate_targeted_decision 은 fire_only_once 를 무시하므로 다시 손상되면 효과로 또 켤 수 있다.
         # 대상 조건은 취소 조건의 정반대로 쓴다
         target=["is_owned_and_controlled_by = ROOT", "has_state_flag = TU_IBE_lh_damaged",
-                "NOT = { has_state_flag = TU_IBE_lh_repairing }", cond],
+                "NOT = { has_state_flag = TU_IBE_lh_repairing }", "NOT = { has_state_flag = TU_IBE_lh_purging }", cond],
         # 조건은 그대로 보여 준다. 깃발 이름은 아래 번역 키로 읽을 수 있게 한다
         mission={"days": LH_STAGE_DAYS,
                  "cancel": ["FROM = {\n\tOR = {\n\t\tNOT = { is_owned_and_controlled_by = ROOT }\n\t\tNOT = { has_state_flag = TU_IBE_lh_damaged }\n"
-                            "\t\thas_state_flag = TU_IBE_lh_repairing\n\t\tNOT = { %s }\n\t}\n}" % cond],
+                            "\t\thas_state_flag = TU_IBE_lh_repairing\n\t\thas_state_flag = TU_IBE_lh_purging\n\t\tNOT = { %s }\n\t}\n}" % cond],
                  "timeout": ["custom_effect_tooltip = %s_tt" % after,
                              "hidden_effect = {\n\tFROM = { %s = yes }\n}" % after]},
         desc=("시테러에게 손상된 등대. 손상된 등대는 바다의 위협을 막지 못한다. %s 보수하거나 수비대로 토벌하면 멈춘다." % why_ko,
               "A lighthouse damaged by Sea Terrors. It does not hold back the sea threat. %s Repairing it or clearing it with a garrison stops this." % why_en),
         icon="GFX_decision_generic_civil_support", ai=0)
 C.d(cat_coast, "lh_repair", "[FROM.GetName] 등대 보수", "Repair the [FROM.GetName] Lighthouse",
-    ["FROM = { set_state_flag = TU_IBE_lh_repairing }"], cost=25, once=False, state_target=True, days_remove=30,
+    ["FROM = { set_state_flag = TU_IBE_lh_repairing }"], cost=15, once=False, state_target=True, days_remove=30,
     modifier={"civilian_factory_use": 2},
     remove_effect=["FROM = {\n\tTU_IBE_lh_clear_damage = yes\n\tclr_state_flag = TU_IBE_lh_repairing\n}"],
     target=["is_owned_and_controlled_by = ROOT", "has_state_flag = TU_IBE_lh_damaged"],     # 손상 깃발은 보수가 끝날 때 지운다
-    available=[LH_FACTORIES, "FROM = { NOT = { has_state_flag = TU_IBE_lh_repairing } }"],
-    desc=("손상된 등대를 고친다: 정치력 25, 30일 동안 민간 공장 2개 사용. 보수를 시작하면 악화가 멈춘다.",
-          "Fix the damaged lighthouse: 25 political power, 2 civilian factories for 30 days. Starting repairs stops it worsening."),
+    available=[LH_FACTORIES, "FROM = { NOT = { has_state_flag = TU_IBE_lh_repairing } }", "FROM = { NOT = { has_state_flag = TU_IBE_lh_purging } }"],
+    desc=("손상된 등대를 고친다: 정치력 15, 30일 동안 민간 공장 2개 사용. 보수를 시작하면 악화가 멈춘다.",
+          "Fix the damaged lighthouse: 15 political power, 2 civilian factories for 30 days. Starting repairs stops it worsening."),
     icon="GFX_decision_generic_construction", ai=10)
 C.loc("TU_IBE_lh_purge_tt", "이 주에 배치된 인력 §Y30,000§! 이상", "§Y30,000§! or more manpower deployed in this state")
+# 해안 토벌 작전 (사양서 81): 기간이 있는 작전. 끝날 때 병력이 남아 있으면 성공, 모자라면 등대가 한 단계 악화된다.
+# 주를 잃어 디시전이 끝나지 않아도 작전 깃발은 시간이 지나 저절로 지워진다
+C.loc("TU_IBE_lh_purging", "해안 토벌 작전 중", "Coastal Clearing Under Way")
+C.loc("TU_IBE_lh_purge_ok_tt", "토벌 성공: 등대의 손상이 사라지고 바다의 위협 §G-3§!, 육군 경험치 §G+2§!.\n싸움의 대가로 이 주의 사단이 습격 피해를 입는다.",
+      "Clearing succeeds: the lighthouse damage is removed, sea threat §G-3§!, army experience §G+2§!.\nDivisions in this state take ambush losses in the fighting.")
+C.loc("TU_IBE_lh_purge_fail_tt", "병력이 모자라 토벌이 실패한다: 등대가 §R한 단계 악화§!된다 (1단계는 2단계로, 2단계는 붕괴).",
+      "Not enough troops remain and the clearing fails: the lighthouse §Rworsens one stage§! (stage 1 to 2, stage 2 collapses).")
 C.d(cat_coast, "lh_purge", "[FROM.GetName] 해안 토벌", "Clear the [FROM.GetName] Coast",
-    ["FROM = { TU_IBE_lh_clear_damage = yes }", THR(-3), "army_experience = 2"], cost=10, once=False, state_target=True,
+    ["FROM = { set_state_flag = { flag = TU_IBE_lh_purging days = %d value = 1 } }" % (LH_PURGE_DAYS + 5)],
+    cost=20, once=False, state_target=True, days_remove=LH_PURGE_DAYS,
+    remove_effect=["""FROM = { clr_state_flag = TU_IBE_lh_purging }
+if = {
+	limit = { FROM = { is_owned_and_controlled_by = ROOT has_state_flag = TU_IBE_lh_damaged } }
+	if = {
+		limit = { FROM = { TU_IBE_garrison_%dk = yes } }
+		custom_effect_tooltip = TU_IBE_lh_purge_ok_tt
+		hidden_effect = {
+			FROM = {
+				TU_IBE_lh_clear_damage = yes
+				TU_IBE_raid_damage = yes
+			}
+			%s
+			army_experience = 2
+		}
+	}
+	else = {
+		custom_effect_tooltip = TU_IBE_lh_purge_fail_tt
+		hidden_effect = {
+			FROM = {
+				if = {
+					limit = { has_state_flag = TU_IBE_lh_severe }
+					TU_IBE_lh_collapse = yes
+				}
+				else = {
+					TU_IBE_lh_worsen = yes
+				}
+			}
+		}
+	}
+}""" % (LH_PURGE_END_MP // 1000, THR(-3))],
     target=["is_owned_and_controlled_by = ROOT", "has_state_flag = TU_IBE_lh_damaged", "NOT = { has_state_flag = TU_IBE_lh_repairing }"],
-    available=["custom_trigger_tooltip = {\n\ttooltip = TU_IBE_lh_purge_tt\n\tFROM = { TU_IBE_garrison_%dk = yes }\n}" % (LH_PURGE_MP // 1000)],
-    desc=("이 주에 병력 3만 이상이 있으면 시테러를 몰아내고 등대를 바로 되찾는다: 위협 -3, 육군 경험치 +2.",
-          "With 30,000+ manpower in this state, drive off the Sea Terrors and reclaim the lighthouse at once: threat -3, army experience +2."),
+    available=["custom_trigger_tooltip = {\n\ttooltip = TU_IBE_lh_purge_tt\n\tFROM = { TU_IBE_garrison_%dk = yes }\n}" % (LH_PURGE_MP // 1000),
+               "FROM = { NOT = { has_state_flag = TU_IBE_lh_purging } }"],
+    desc=("이 주에 병력 3만 이상이 있으면 %d일 동안 시테러를 몰아낸다. 작전 중에는 손상이 악화되지 않는다.\n"
+          "끝날 때 이 주에 병력 %s만 이상이 남아 있으면 성공: 손상이 사라지고 위협 -3, 육군 경험치 +2, 이 주의 사단은 습격 피해를 입는다.\n"
+          "병력이 모자라면 실패하고 등대가 한 단계 악화된다 (1단계는 2단계로, 2단계는 붕괴)." % (LH_PURGE_DAYS, LH_PURGE_END_MP // 10000),
+          "With 30,000+ manpower in this state, spend %d days driving off the Sea Terrors. The damage does not worsen during the operation.\n"
+          "If %s0,000+ manpower is still here when it ends, it succeeds: the damage is removed, threat -3, army experience +2, and divisions here take ambush losses.\n"
+          "Otherwise it fails and the lighthouse worsens one stage (stage 1 to 2, stage 2 collapses)." % (LH_PURGE_DAYS, LH_PURGE_END_MP // 10000)),
     icon="GFX_decision_generic_military", ai=5)
+
+
+# ---------- 침식 (사양서 82 2절): 위협이 높으면 해안 주가 실제로 무너지고, 거듭되면 핵심을 잃는다
+ERODE_AT, ERODE_TWICE_AT = 70, 90   # 매달 한 곳 / 두 곳 + 버려진 해안
+ERODE_CORE = 3                       # 한 주가 이만큼 침식되면 핵심 상실
+RECLAIM_COST, RECLAIM_DAYS, RECLAIM_MAX_THREAT = 50, 90, 49
+C.loc("TU_IBE_abandoned_coast", "버려진 해안", "Abandoned Coast")
+C.loc("TU_IBE_abandoned", "버려진 해안", "Abandoned Coast")
+C.effects.append("""TU_IBE_erode_state = {
+	set_state_flag = { flag = TU_IBE_eroded_now days = 2 value = 1 }
+	if = {
+		limit = { infrastructure > 0 }
+		damage_building = { type = infrastructure damage = 1 }
+	}
+	if = {
+		limit = { industrial_complex > 0 }
+		damage_building = { type = industrial_complex damage = 1 }
+	}
+	add_to_variable = { TU_IBE_erosion = 1 }
+	save_event_target_as = tu_ibe_ero_state
+	if = {
+		limit = {
+			is_core_of = ROOT
+			check_variable = { TU_IBE_erosion > %(core)s }
+		}
+		remove_core_of = ROOT
+		set_state_flag = TU_IBE_abandoned
+		set_variable = { TU_IBE_erosion = 0 }
+		ROOT = { country_event = { id = tu_ibe_ev.61 } }
+	}
+	else = {
+		ROOT = { country_event = { id = tu_ibe_ev.20 } }
+	}
+}""" % dict(core=ERODE_CORE - 0.01))
+C.effects.append("""TU_IBE_erosion_monthly = {
+	if = {
+		limit = { check_variable = { TU_IBE_threat > %(one)s } }
+		random_owned_controlled_state = {
+			limit = { is_coastal = yes }
+			TU_IBE_erode_state = yes
+		}
+	}
+	if = {
+		limit = { check_variable = { TU_IBE_threat > %(two)s } }
+		random_owned_controlled_state = {
+			limit = {
+				is_coastal = yes
+				NOT = { has_state_flag = TU_IBE_eroded_now }
+			}
+			TU_IBE_erode_state = yes
+		}
+		every_owned_state = {
+			limit = { is_coastal = yes }
+			add_dynamic_modifier = { modifier = TU_IBE_abandoned_coast days = 32 }
+		}
+	}
+}""" % dict(one=ERODE_AT - 0.01, two=ERODE_TWICE_AT - 0.01))
+C.ev(61, ("잃어버린 해안", "The Lost Coast"),
+     ("[tu_ibe_ero_state.GetName]의 마지막 주민들이 내륙으로 떠났다. 바다가 가져간 땅을 더는 우리 땅이라 부를 수 없다.\n\n"
+      "이 주는 더 이상 핵심 영토가 아니다. 바다의 위협이 %d 아래로 내려가면 '버려진 해안 되찾기'로 다시 사람을 들일 수 있다." % (RECLAIM_MAX_THREAT + 1),
+      "The last inhabitants of [tu_ibe_ero_state.GetName] have left for the interior. We can no longer call the land the sea has taken our own.\n\n"
+      "This state is no longer core territory. Once the sea threat drops below %d, 'Reclaim the Abandoned Coast' can resettle it." % (RECLAIM_MAX_THREAT + 1)),
+     [("바다가 이겼다… 지금은.", "The sea has won... for now.", [], 1)], picture="GFX_report_event_generic_ruins")
+C.d(cat_coast, "reclaim_coast", "[FROM.GetName] 버려진 해안 되찾기", "Reclaim the Abandoned [FROM.GetName] Coast",
+    ["FROM = { set_state_flag = { flag = TU_IBE_reclaiming days = %d value = 1 } }" % (RECLAIM_DAYS + 5)],
+    cost=RECLAIM_COST, once=False, state_target=True, days_remove=RECLAIM_DAYS, modifier={"civilian_factory_use": 1},
+    remove_effect=["""FROM = { clr_state_flag = TU_IBE_reclaiming }
+if = {
+	limit = { FROM = { is_owned_and_controlled_by = ROOT } }
+	FROM = {
+		add_core_of = ROOT
+		clr_state_flag = TU_IBE_abandoned
+	}
+}"""],
+    target=["is_owned_and_controlled_by = ROOT", "has_state_flag = TU_IBE_abandoned"],
+    available=[AT_MOST("threat", RECLAIM_MAX_THREAT), "num_of_civilian_factories_available_for_projects > 0",
+               "FROM = { NOT = { has_state_flag = TU_IBE_reclaiming } }"],
+    desc=("바다에 내준 해안에 다시 사람을 들인다: %d일 동안 민간 공장 1개 사용. 끝나면 이 주가 다시 핵심 영토가 된다.\n바다의 위협이 %d 아래일 때만 시작할 수 있다." % (RECLAIM_DAYS, RECLAIM_MAX_THREAT + 1),
+          "Resettle a coast lost to the sea: 1 civilian factory for %d days. When done, this state becomes core territory again.\nCan only start while the sea threat is below %d." % (RECLAIM_DAYS, RECLAIM_MAX_THREAT + 1)),
+    icon="GFX_decision_generic_construction", ai=4)
+
+# ---------- 심해의 압력과 대해일 (사양서 81)
+# 위협을 낮게 눌러 둘수록 압력이 쌓이고, 100이 되면 대해일이 등대를 한꺼번에 친다
+C.effects.append("""TU_IBE_pressure_monthly = {
+	if = {
+		limit = { has_country_flag = TU_IBE_ishar_route }
+		set_variable = { TU_IBE_pressure = 0 }
+	}
+	else = {
+		if = {
+			limit = { check_variable = { TU_IBE_threat < %(pivot)d } }
+			set_temp_variable = { tu_ibe_pr = %(pivot)d }
+			subtract_from_temp_variable = { tu_ibe_pr = TU_IBE_threat }
+			divide_temp_variable = { tu_ibe_pr = %(div)d }
+			add_to_variable = { TU_IBE_pressure = tu_ibe_pr }
+		}
+		else_if = {
+			limit = { check_variable = { TU_IBE_threat > %(rel_at)s } }
+			add_to_variable = { TU_IBE_pressure = -%(rel)d }
+		}
+		# 교단이 바다를 부른다: 위협과 상관없이 세력 ÷ %(cdiv)d
+		set_temp_variable = { tu_ibe_pc = TU_IBE_cult }
+		divide_temp_variable = { tu_ibe_pc = %(cdiv)d }
+		add_to_variable = { TU_IBE_pressure = tu_ibe_pc }
+		clamp_variable = { var = TU_IBE_pressure min = 0 max = 100 }
+		if = {
+			limit = {
+				check_variable = { TU_IBE_pressure > %(warn)s }
+				NOT = { has_country_flag = TU_IBE_wave_warned }
+			}
+			set_country_flag = TU_IBE_wave_warned
+			country_event = { id = tu_ibe_ev.60 }
+		}
+		# 대해일 없이 압력이 빠지면 경고를 거둔다 (다음에 다시 70을 넘으면 또 경고한다). 해 둔 대비는 다음 대해일까지 남는다
+		if = {
+			limit = {
+				check_variable = { TU_IBE_pressure < 50 }
+				has_country_flag = TU_IBE_wave_warned
+			}
+			clr_country_flag = TU_IBE_wave_warned
+		}
+		if = {
+			limit = { check_variable = { TU_IBE_pressure > 99.99 } }
+			TU_IBE_great_wave = yes
+		}
+	}
+}""" % dict(pivot=PR_PIVOT, div=PR_DIV, rel_at=PR_RELEASE_AT - 0.01, rel=PR_RELEASE, warn=PR_WARN - 0.01, cdiv=PR_CULT_DIV))
+# 대해일 때 이 등대의 손상 확률 -> 임시 변수 tu_ibe_wr (요새·수비대 보정은 평소 손상 확률과 같다)
+C.effects.append("""TU_IBE_lh_wave_risk = {
+	set_temp_variable = { tu_ibe_wr = %d }
+	set_temp_variable = { tu_ibe_f = TU_IBE_lh_fort }
+	multiply_temp_variable = { tu_ibe_f = -0.15 }
+	add_to_temp_variable = { tu_ibe_f = 1 }
+	multiply_temp_variable = { tu_ibe_wr = tu_ibe_f }
+%s
+	if = {
+		limit = { check_variable = { tu_ibe_wr < %d } }
+		set_temp_variable = { tu_ibe_wr = %d }
+	}
+	if = {
+		limit = { ROOT = { has_country_flag = TU_IBE_wave_kindled } }
+		multiply_temp_variable = { tu_ibe_wr = %s }
+	}
+}""" % (WAVE_BASE, "\n".join(
+    "\t%sif = {\n\t\tlimit = { TU_IBE_garrison_%dk = yes }\n\t\tmultiply_temp_variable = { tu_ibe_wr = %s }\n\t}"
+    % ("else_" if i else "", mp // 1000, f) for i, (mp, f) in enumerate(LH_GARRISON)), WAVE_MIN, WAVE_MIN, KINDLE_MULT))
+C.effects.append("""TU_IBE_great_wave = {
+	set_variable = { TU_IBE_pressure = 0 }
+	clr_country_flag = TU_IBE_wave_warned
+	set_variable = { TU_IBE_wave_hit = 0 }
+	set_variable = { TU_IBE_wave_worse = 0 }
+	every_owned_state = {
+		limit = { has_state_flag = TU_IBE_lighthouse }
+		if = {
+			limit = {
+				NOT = { has_state_flag = TU_IBE_lh_damaged }
+				NOT = { has_state_flag = TU_IBE_lh_repairing }
+			}
+			TU_IBE_lh_wave_risk = yes
+			set_temp_variable_to_random = { var = tu_ibe_roll min = 0 max = 100 }
+			if = {
+				limit = { check_variable = { tu_ibe_roll < tu_ibe_wr } }
+				TU_IBE_lh_damage_quiet = yes
+				ROOT = { add_to_variable = { TU_IBE_wave_hit = 1 } }
+			}
+		}
+		else_if = {
+			limit = {
+				has_state_flag = TU_IBE_lh_damaged
+				NOT = { has_state_flag = TU_IBE_lh_severe }
+				NOT = { has_state_flag = TU_IBE_lh_repairing }
+				NOT = { has_state_flag = TU_IBE_lh_purging }
+			}
+			TU_IBE_lh_worsen_quiet = yes
+			ROOT = { add_to_variable = { TU_IBE_wave_worse = 1 } }
+		}
+		if = {
+			limit = {
+				TU_IBE_garrison_10k = yes
+				ROOT = { NOT = { has_country_flag = TU_IBE_wave_evacuated } }
+			}
+			TU_IBE_raid_damage = yes
+		}
+	}
+	add_to_variable = { TU_IBE_threat = %d }
+	clamp_variable = { var = TU_IBE_threat min = 0 max = 100 }
+	if = {
+		limit = { NOT = { has_country_flag = TU_IBE_wave_evacuated } }
+		add_to_variable = { TU_IBE_cult = %d }
+		clamp_variable = { var = TU_IBE_cult min = %d max = 100 }
+	}
+	clr_country_flag = TU_IBE_wave_kindled
+	clr_country_flag = TU_IBE_wave_evacuated
+	country_event = { id = tu_ibe_ev.59 }
+}""" % (WAVE_THREAT, WAVE_CULT, MINV["cult"]))
+C.ev(59, ("대해일", "The Great Tide"),
+     ("오랫동안 잠잠하던 바다가 한밤중에 일어섰다. 검은 물결이 해안을 덮치고, 그 물결 속에서 셀 수 없는 그림자가 기어올랐다.\n\n"
+      "새로 손상된 등대: §R[?TU_IBE_wave_hit|0]§!\n손상 2단계로 악화된 등대: §R[?TU_IBE_wave_worse|0]§!\n"
+      "바다의 위협 §R+%d§!. 해안 대피령을 내리지 않았다면 수비대가 습격을 받고, 겁에 질린 사람들 사이로 심해교단이 퍼진다 (세력 §R+%d§!)." % (WAVE_THREAT, WAVE_CULT),
+      "After a long silence, the sea rose in the night. Black waves swept over the coast, and countless shadows crawled up out of them.\n\n"
+      "Lighthouses newly damaged: §R[?TU_IBE_wave_hit|0]§!\nLighthouses worsened to stage 2: §R[?TU_IBE_wave_worse|0]§!\n"
+      "Sea threat §R+%d§!. Unless the coast was evacuated, garrisons were ambushed and the Deep Sea Cult spread among the terrified people (strength §R+%d§!)." % (WAVE_THREAT, WAVE_CULT)),
+     [("모든 손을 해안으로!", "Every hand to the coast!", [], 1)], picture="GFX_report_event_generic_ruins")
+C.ev(60, ("불길한 고요", "An Ominous Calm"),
+     ("바다가 지나치게 조용하다. 어부들은 물고기가 사라졌다고 하고, 늙은 등대지기들은 이런 고요 뒤에는 늘 무언가가 온다고 말한다.\n\n"
+      "깊은 곳의 압력이 차오르고 있다. 넘치면 대해일이 등대들을 한꺼번에 덮친다. 해안 요새와 수비대를 갖춰 두어라.\n"
+      "해안 디시전에서 §Y등대 불 강화§!와 §Y해안 대피령§!으로 대비할 수 있다.",
+      "The sea is far too quiet. Fishermen say the fish have vanished, and the old lighthouse keepers say something always follows a calm like this.\n\n"
+      "Pressure is building in the deep. When it overflows, a great tide will strike every lighthouse at once. Prepare coastal forts and garrisons.\n"
+      "The coastal decisions §YKindle the Lighthouses§! and §YEvacuate the Coast§! can prepare us."),
+     [("경계를 늦추지 마라.", "Stay on guard.", [], 1)])
+# 압력 표시 (사양서 81 2절): 디시전이 아니라 '해안' 분류 설명 맨 윗줄에 "심해: ○○" 한 줄로 보인다.
+# 스크립트 로컬라이제이션이 구간에 맞는 문구를 고른다. 이샤믈라 루트에서는 빈 줄. 계산식은 화면에 쓰지 않는다
+PR_BANDS = [("storm", "§R폭풍 전야§!", "§RBefore the Storm§!", "check_variable = { TU_IBE_pressure > %s }" % (PR_WARN - 0.01)),
+            ("uneasy", "§Y불길한 고요§!", "§YOminous Calm§!", "check_variable = { TU_IBE_pressure > 39.99 }"),
+            ("calm", "§G잠잠함§!", "§GCalm§!", "always = yes")]
+C.loc("TU_IBE_deep_none", "", "")
+for _b, _ko, _en, _ in PR_BANDS:
+    C.loc("TU_IBE_deep_" + _b, "심해: %s\n\n" % _ko, "The Deep: %s\n\n" % _en)
+DEEP_SLOC = "defined_text = {\n\tname = TU_IBE_GetDeepState\n\ttext = {\n\t\ttrigger = { has_country_flag = TU_IBE_ishar_route }\n\t\tlocalization_key = TU_IBE_deep_none\n\t}\n%s}\n" % "".join(
+    "\ttext = {\n\t\ttrigger = { %s }\n\t\tlocalization_key = TU_IBE_deep_%s\n\t}\n" % (cond, b) for b, _, _, cond in PR_BANDS)
+# 폭풍 전야 대비 (사양서 81 5절): 경고(압력 70)부터 대해일까지만 보인다. 대해일 한 번에 한 번씩, 대해일이 오면 깃발을 지운다
+WAVE_PREP = ["NOT = { %s }" % HAS("ishar_route"), "has_country_flag = TU_IBE_wave_warned"]
+C.loc("TU_IBE_wave_kindled", "등대 불 강화", "Lighthouses Kindled")
+C.loc("TU_IBE_wave_evacuated", "해안 대피령", "Coast Evacuated")
+C.d(cat_coast, "wave_kindle", "등대 불 강화", "Kindle the Lighthouses", ["set_country_flag = TU_IBE_wave_kindled"], cost=KINDLE_COST, once=False,
+    visible=WAVE_PREP, available=["NOT = { has_country_flag = TU_IBE_wave_kindled }"],
+    desc=("등대지기를 늘리고 기름을 쏟아부어 밤새 불을 밝힌다. 다음 대해일 때 등대마다 손상 확률이 §G절반§!이 된다 (최소값도 절반).",
+          "More keepers and barrels of oil keep every light burning all night. At the next Great Tide each lighthouse's damage chance is §Ghalved§! (the minimum too)."),
+    icon="GFX_decision_generic_civil_support", ai=3)
+C.d(cat_coast, "wave_evacuate", "해안 대피령", "Evacuate the Coast", ["set_country_flag = TU_IBE_wave_evacuated", "add_stability = %s" % EVAC_STAB],
+    cost=EVAC_COST, once=False, visible=WAVE_PREP, available=["NOT = { has_country_flag = TU_IBE_wave_evacuated }"],
+    desc=("해안 마을 사람들과 수비대를 내륙으로 물린다 (안정도 %d%%). 다음 대해일 때 수비대가 습격을 받지 않고, 심해교단도 늘지 않는다." % round(EVAC_STAB * 100),
+          "Pull the coastal villagers and garrisons inland (stability %d%%). At the next Great Tide garrisons are not ambushed and the Deep Sea Cult does not grow." % round(EVAC_STAB * 100)),
+    icon="GFX_decision_generic_military", ai=2)
 
 C.ev(50, ("등대 손상", "Lighthouse Damaged"),
      ("[tu_ibe_lh_state.GetName]의 등대가 시테러의 습격으로 손상되었다. 불빛이 꺼진 해안으로 무언가가 기어오르고 있다.\n\n"
@@ -773,7 +1084,7 @@ C.ev(50, ("등대 손상", "Lighthouse Damaged"),
       "The lighthouse at [tu_ibe_lh_state.GetName] has been damaged by a Sea Terror attack. Something is crawling up the darkened shore.\n\n"
       "This is damage stage 1. Unless it is repaired or cleared by a garrison within %d days it worsens to stage 2, and %d days after that it collapses." % (LH_STAGE_DAYS, LH_STAGE_DAYS)),
      [("보수를 서두르라.", "Hurry the repairs.", [], 1)])
-CULT_TRIGGER = ["original_tag = IBE", "NOT = { %s }" % HAS("ishar_route")]
+CULT_TRIGGER = [JOURNAL, "NOT = { %s }" % HAS("ishar_route")]
 C.idea("cult_unrest", "교단 소요", "Cult Unrest", {"stability_factor": -0.05, "political_power_gain": -0.1}, "generic_central_management",
        ("심해교단의 소요가 해안을 뒤흔듭니다.", "Cult unrest is shaking the coast."))
 C.ev(54, ("퍼져 가는 포교", "The Preaching Spreads"),
@@ -848,7 +1159,7 @@ C.d(cat_coast, "coast_sweep", "해안 일제 소탕", "Sweep the Coast", [THR(-1
 C.d(cat_coast, "deep_purge", "심해 대비 작전", "Deep Sea Defence Operation", [THR(-30)], cost=100, once=False, days_re_enable=365,
     visible=["has_completed_focus = TU_IBE_deep_sea_plan"], icon="GFX_decision_generic_operation",
     desc=("심해 대비 계획에 따라 해안 전체를 정리합니다.", "Clears the whole coast under the Deep Sea Defence Plan."))
-C.d(cat_coast, "coastal_patrol", "해안 순찰", "Coastal Patrol", [THR(-4), "army_experience = 5"], cost=25, once=False, days_re_enable=180,
+C.d(cat_coast, "coastal_patrol", "해안 순찰", "Coastal Patrol", [THR(-4), "army_experience = 5"], cost=25, once=False, days_re_enable=120,     # 180 -> 120 (사양서 82)
     icon="GFX_decision_generic_naval")
 C.d(cat_coast, "purification", "정화 작전", "Purification Operation", [THR(-8), "add_stability = -0.02", INQ("0.05")], cost=75, once=False,
     days_re_enable=365, icon="GFX_decision_generic_operation")
@@ -895,11 +1206,13 @@ C.ev(1, ("침묵한 해안", "The Silent Coast"),
       "Every window in the coastal towns is shut. The inquisitors stand with their backs to the sea, watching the people."),
      [("바다를 경계하라.", "Watch the sea.", [THR(-3)], 1)], picture="GFX_report_event_generic_ruins")
 C.ev(20, ("심해의 침식", "Erosion from the Deep"),
-     ("해안 마을 하나가 하룻밤 사이에 텅 비었다. 남은 것은 바다 냄새와 이상한 발자국뿐이다.",
-      "A coastal village emptied overnight. All that remains is the smell of the sea and strange footprints."),
+     ("[tu_ibe_ero_state.GetName]의 해안 마을 하나가 하룻밤 사이에 텅 비었다. 남은 것은 바다 냄새와 이상한 발자국뿐이다.\n\n"
+      "마을의 건물이 부서졌다. 같은 해안이 %d번 침식되면 그 땅은 더 이상 우리의 핵심 영토가 아니게 된다." % ERODE_CORE,
+      "A coastal village in [tu_ibe_ero_state.GetName] emptied overnight. All that remains is the smell of the sea and strange footprints.\n\n"
+      "The village's buildings were wrecked. If the same coast is eroded %d times, it will no longer be our core territory." % ERODE_CORE),
      [("심판관을 보낸다.", "Send inquisitors.", ["add_stability = -0.03", INQ("0.05"), THR(-3)], 50),
       ("마을을 봉쇄한다.", "Seal off the village.", ["add_manpower = -3000", "add_stability = -0.02"], 50)],
-     trigger=["original_tag = IBE", AT_LEAST("threat", 70)], mtth=60, fire_once=False, picture="GFX_report_event_generic_ruins")
+     picture="GFX_report_event_generic_ruins")
 C.ev(21, ("숭배자들의 지하실", "The Cultists' Cellar"),
      ("심판관들이 바다를 숭배하는 비밀 집회 장소를 찾아냈다.", "Inquisitors uncovered a secret meeting place of sea worshippers."),
      [("모두 체포한다.", "Arrest them all.", [INQ("0.05"), "add_stability = 0.02"], 60), ("감시만 한다.", "Only watch them.", [THR(5), "add_political_power = 25"], 40)])
@@ -921,10 +1234,10 @@ C.ev(24, ("라테라노와의 분열", "The Laterano Schism"),
 C.ev(26, ("밀려온 표류물", "Washed Ashore"), ("해변에 정체를 알 수 없는 생물의 사체가 밀려왔다.", "The carcass of an unknown creature washed ashore."),
      [("연구한다.", "Study it.", ["add_tech_bonus = { name = TU_IBE_carcass bonus = 0.5 uses = 1 category = electronics }"], 50),
       ("태워 버린다.", "Burn it.", [THR(-3), "add_stability = 0.02"], 50)],
-     trigger=["original_tag = IBE", AT_LEAST("threat", 40)], mtth=200)
+     trigger=[JOURNAL, AT_LEAST("threat", 40)], mtth=200)
 C.ev(27, ("어부들의 귀환", "The Fishermen Return"), ("위협이 줄자 어부들이 다시 먼바다로 나가기 시작했다.", "With the threat receding, fishermen are sailing out again."),
      [("좋은 징조다.", "A good omen.", ["add_stability = 0.03", "add_political_power = 25"], 1)],
-     trigger=["original_tag = IBE", AT_MOST("threat", 25)], mtth=180)
+     trigger=[JOURNAL, AT_MOST("threat", 25)], mtth=180)
 C.ev(28, ("심판관의 나라", "State of the Inquisitors"), ("심판소가 이베리아의 모든 것을 맡았다.", "The Inquisition has taken charge of everything in Iberia."),
      [("경계를 늦추지 않는다.", "Never lower our guard.", [THR(-5)], 1)])
 C.ev(29, ("왕관의 부활", "The Crown Restored"), ("대관식이 열렸다. 이베리아에 다시 왕이 섰다.", "A coronation was held. Iberia has a king again."),
@@ -972,7 +1285,7 @@ C.d(cat_coast, "hunter_aid", "사냥꾼 지원", "Aid the Hunters", [THR(-6), "a
     days_re_enable=365, visible=[HAS("hunters_met")])
 C.ev(32, ("등대의 불빛", "The Lighthouse Shines"), ("복원된 등대에 불이 들어오자 마을 사람들이 몰려나와 박수를 쳤다.", "When the restored lighthouse was lit, villagers came out and cheered."),
      [("빛이 돌아왔다.", "The light is back.", ["add_stability = 0.03"], 1)],
-     trigger=["original_tag = IBE", AT_LEAST("lighthouses", 3)], mtth=120)
+     trigger=[JOURNAL, AT_LEAST("lighthouses", 3)], mtth=120)
 C.ev(33, ("심판관 아이린", "Inquisitor Irene"), ("젊은 심판관 아이린이 해안 순찰에서 큰 공을 세웠다.", "The young inquisitor Irene distinguished herself on coastal patrol."),
      [("그녀를 승진시킨다.", "Promote her.", ["army_experience = 15", THR(-3)], 1)],
      trigger=["original_tag = IBE", "has_completed_focus = TU_IBE_inquisitor_academy"], mtth=300)
@@ -1128,6 +1441,75 @@ for _f in C.focuses:     # 다른 결말과 서로 배타
     if _f["id"] in ("TU_IBE_inquisitor_state", "TU_IBE_crown_restored", "TU_IBE_sea_reconciliation"):
         _f["me"] += ["TU_IBE_ishar_finale", "TU_IBE_hunter_skadi"]
 
+
+# 해안 갈래 중점의 정치력 (사양서 82 4절). 깨어 있는 해안은 해안 일지를 가진 동안 하루 정치력 보너스를 켠다
+COAST_PP = {"coastal_watch": 75, "watchful_coast": 75, "abyssal_rumours": 50, "coastal_forts": 50}
+COAST_DUTY_PP = 0.15
+C.loc("TU_IBE_coast_duty", "해안 일지: 등대지기의 후원", "Coastal Journal: Keepers' Patronage")
+C.loc("TU_IBE_coast_duty_tt", "해안 일지를 가진 동안 하루 정치력 §G+%.2f§!" % COAST_DUTY_PP,
+      "Daily political power §G+%.2f§! while holding the Coastal Journal" % COAST_DUTY_PP)
+for _d in C.focuses:
+    _name = _d["id"][len("TU_IBE_"):]
+    if _name in COAST_PP:
+        _d["reward"].insert(0, "add_political_power = %d" % COAST_PP[_name])
+    if _name == "watchful_coast":
+        _d["reward"] += ["set_country_flag = TU_IBE_coast_pp", "custom_effect_tooltip = TU_IBE_coast_duty_tt",
+                         "hidden_effect = { add_dynamic_modifier = { modifier = TU_IBE_coast_duty } }"]
+
+# ---------- 합병 승계 (사양서 82 5절): 해안 일지를 가진 나라가 합병되면 합병국(ROOT)이 물려받는다 (FROM = 합병된 나라)
+C.effects.append("""TU_IBE_journal_inherit = {
+	if = {
+		limit = {
+			FROM = { has_country_flag = TU_IBE_journal }
+			NOT = { has_country_flag = TU_IBE_journal }
+		}
+		set_country_flag = TU_IBE_journal
+		set_country_flag = TU_IBE_coast
+		set_variable = { TU_IBE_threat = FROM.TU_IBE_threat }
+		set_variable = { TU_IBE_cult = FROM.TU_IBE_cult }
+		set_variable = { TU_IBE_pressure = FROM.TU_IBE_pressure }
+		set_variable = { TU_IBE_calm_months = 0 }
+%s
+		if = {
+			limit = { has_country_flag = TU_IBE_coast_pp }
+			add_dynamic_modifier = { modifier = TU_IBE_coast_duty }
+		}
+		# 합병된 나라의 진행 중이던 공사·보수·작전은 디시전과 함께 사라졌으니 주 깃발도 걷는다
+		every_state = {
+			limit = {
+				OR = {
+					has_state_flag = TU_IBE_lh_repairing
+					has_state_flag = TU_IBE_lh_fort_building
+					has_state_flag = TU_IBE_lh_building
+					has_state_flag = TU_IBE_lh_purging
+					has_state_flag = TU_IBE_reclaiming
+				}
+			}
+			clr_state_flag = TU_IBE_lh_repairing
+			clr_state_flag = TU_IBE_lh_fort_building
+			clr_state_flag = TU_IBE_lh_building
+			clr_state_flag = TU_IBE_lh_purging
+			clr_state_flag = TU_IBE_reclaiming
+		}
+		TU_IBE_lh_recount = yes
+		TU_IBE_cult_modifiers = yes
+		country_event = { id = tu_ibe_ev.62 }
+	}
+}""" % "\n".join(
+    "\t\tif = {\n\t\t\tlimit = { FROM = { has_country_flag = %s } }\n\t\t\tset_country_flag = %s\n\t\t}" % (fl, fl)
+    for fl in ("TU_IBE_coast_pp", "TU_IBE_wave_warned", "TU_IBE_wave_kindled", "TU_IBE_wave_evacuated")))
+C.on_actions.append("""on_annex = {
+	effect = {
+		TU_IBE_journal_inherit = yes
+	}
+}""")
+C.ev(62, ("바다의 짐", "The Burden of the Sea"),
+     ("이베리아의 해안이 이제 우리 것이다. 그리고 그 해안을 노리는 바다도.\n\n"
+      "등대와 바다의 위협, 심해교단을 다루는 §Y해안§! 디시전 분류를 물려받았다. 방치하면 해안이 침식되고 끝내 핵심 영토를 잃는다.",
+      "Iberia's coast is ours now, and so is the sea that hungers for it.\n\n"
+      "We have inherited the §YCoast§! decision category for lighthouses, the sea threat and the Deep Sea Cult. Neglected, the coast erodes and its core territory is lost."),
+     [("등대를 지켜라.", "Keep the lights burning.", [], 1)])
+
 # 상흔 완화(산업 중점마다 한 단계), 열리는 디시전은 바닐라 표시(unlock_decision_tooltip)로 보여 준다 (사양서 62 6절)
 UNLOCKS = {
     "coastal_watch": ["restore_lighthouse", "lh_fort", "lh_repair", "lh_purge", "coastal_patrol", "purification", "evacuate_town", "cult_inquiry"],
@@ -1144,3 +1526,8 @@ for _d in C.focuses:
 
 if __name__ == "__main__":
     C.write()
+    from content_lib import MOD
+    _sl = MOD / "common" / "scripted_localisation"
+    _sl.mkdir(exist_ok=True)
+    (_sl / "tu_ibe_scripted_localisation.txt").write_text(
+        "# Generated by tools/focusgen/content/ibe.py - do not edit by hand.\n" + DEEP_SLOC, encoding="utf-8", newline="\n")

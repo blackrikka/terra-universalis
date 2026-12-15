@@ -18,17 +18,17 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 NF = HERE.parents[1] / "terra_universalis" / "common" / "national_focus"
-GAP = 4
+GAP = 2
 
 # chain: 뿌리와 겹친 칸 사이에 끼는 중점 (예: 빅토리아의 '대공 회의 소집'). under_chain: 머리가 chain 끝 아래에 붙는 칸의 번호.
 # fixed: 1막처럼 모양이 정해진 중점 {id: (dx, dy)} — dx 는 칸 가운데 기준, dy 는 뿌리 기준. under_chain 칸의 머리는 fixed 의 가장 깊은 줄 아래에 붙는다.
 ORDER = {
     "VIC": dict(root="TU_VIC_crown_focus", center=0, chain=["TU_VIC_dukes_summit"], under_chain=[0], fixed={
-        "TU_VIC_a1_glasgow": (-14, 2), "TU_VIC_a1_royal_guard": (-14, 3),
-        "TU_VIC_a1_mobilize": (-8, 2), "TU_VIC_a1_selfsalv": (0, 2), "TU_VIC_a1_wellington": (8, 2),
-        "TU_VIC_a1_noble_levy": (-10, 3), "TU_VIC_a1_noble_council": (-8, 3), "TU_VIC_a1_noble_army": (-6, 3),
+        "TU_VIC_a1_glasgow": (-11, 2), "TU_VIC_a1_royal_guard": (-11, 3),
+        "TU_VIC_a1_mobilize": (-6, 2), "TU_VIC_a1_selfsalv": (0, 2), "TU_VIC_a1_wellington": (6, 2),
+        "TU_VIC_a1_noble_levy": (-8, 3), "TU_VIC_a1_noble_council": (-6, 3), "TU_VIC_a1_noble_army": (-4, 3),
         "TU_VIC_a1_reform_press": (-2, 3), "TU_VIC_a1_reform_rhodes": (0, 3), "TU_VIC_a1_reform_militia": (2, 3),
-        "TU_VIC_a1_tara_envoy": (6, 3), "TU_VIC_a1_tara_ls": (8, 3), "TU_VIC_a1_tara_junta": (10, 3),
+        "TU_VIC_a1_tara_envoy": (4, 3), "TU_VIC_a1_tara_ls": (6, 3), "TU_VIC_a1_tara_junta": (8, 3),
         "TU_VIC_a1_siege": (0, 4), "TU_VIC_a1_shard_stop": (0, 5), "TU_VIC_a1_end": (0, 6),
     }, slots=[
         ["TU_VIC_duk_route", "TU_VIC_glasgow_return", "TU_VIC_dublinn_uprising", "TU_VIC_par_route", "TU_VIC_kz_head"],

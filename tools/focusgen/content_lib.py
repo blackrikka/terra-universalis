@@ -62,6 +62,7 @@ class Country:
         self.focuses = []
         self.ideas = []
         self.categories = []
+        self.cat_holder = {}     # 분류 id -> 보유국 조건 (나라 태그 대신 이 조건을 가진 나라가 쓴다, 사양서 82)
         self.decisions = {}
         self.events = []
         self.ko, self.en = {}, {}
@@ -111,9 +112,14 @@ class Country:
 
     # ---------- 디시전
     def category(self, sid, ko, en, desc=("", ""), icon="GFX_decision_category_generic_political_actions",
-                 visible=()):
+                 visible=(), holder=None):
+        """holder = 보유국 조건 (예: "has_country_flag = TU_IBE_journal"). 주면 allowed(게임 시작 때만 보는 태그 조건) 대신
+        visible 로 거른다. 합병 등으로 다른 나라가 이 장치를 물려받으면 그 나라에도 분류와 디시전이 보인다 (사양서 82).
+        주 대상 디시전은 target_root_trigger 로 보유국이 아니면 주를 훑지 않는다."""
         cid = "TU_%s_%s_category" % (self.tag, sid)
         self.categories.append((cid, icon, list(visible)))
+        if holder:
+            self.cat_holder[cid] = holder
         self.decisions[cid] = []
         self.loc(cid, ko, en)
         self.loc(cid + "_desc", desc[0], desc[1])
@@ -238,6 +244,7 @@ class Country:
         if self.categories:
             cats = []
             for cid, icon, vis in self.categories:
+                hold = self.cat_holder.get(cid)
                 v = "\n\tvisible = {\n%s\n\t}\n" % ind(vis, 2) if vis else ""
                 g = ""
                 if cid in PANEL_TABS:
@@ -246,16 +253,28 @@ class Country:
                     v = ""
                     for d in self.decisions[cid]:
                         d["visible"] = list(vis) + d["visible"]
-                cats.append("%s = {\n\ticon = %s\n%s\n\tallowed = {\n\t\toriginal_tag = %s\n\t}\n%s\n\tpriority = 100\n}\n"
-                            % (cid, icon, g, t, v))
+                if hold:
+                    # 보유국만 본다: 탭(패널이 있어도)은 보유국 조건으로, 디시전은 보유국 조건을 맨 앞에 붙인다
+                    v = "\n\tvisible = {\n%s\n\t}\n" % ind([hold] + ([] if cid in PANEL_TABS else list(vis)), 2)
+                    for d in self.decisions[cid]:
+                        d["visible"] = [hold] + d["visible"]
+                        d["holder"] = hold
+                allowed = "" if hold else "\n\tallowed = {\n\t\toriginal_tag = %s\n\t}\n" % t
+                cats.append("%s = {\n\ticon = %s\n%s%s%s\n\tpriority = 100\n}\n"
+                            % (cid, icon, g, allowed, v))
             (MOD / ("common/decisions/categories/tu_%s_categories.txt" % low)).write_text("\n".join(cats), encoding="utf-8")
             out = []
             for cid, _, _ in self.categories:
                 out.append("%s = {\n" % cid)
                 for d in self.decisions[cid]:
-                    s = "\t%s = {\n\t\ticon = %s\n\n\t\tallowed = {\n\t\t\toriginal_tag = %s\n\t\t}\n" % (d["id"], d["icon"], t)
+                    hold = d.get("holder")
+                    s = "\t%s = {\n\t\ticon = %s\n" % (d["id"], d["icon"])
+                    if not hold:
+                        s += "\n\t\tallowed = {\n\t\t\toriginal_tag = %s\n\t\t}\n" % t
                     if d["state_target"]:
                         s += "\n\t\tstate_target = yes\n\t\ton_map_mode = %s\n" % ("map_only" if d["map_only"] else "map_and_decisions_view")
+                        if hold:
+                            s += "\n\t\ttarget_root_trigger = {\n\t\t\t%s\n\t\t}\n" % hold
                     if d["highlight"]:
                         s += "\n\t\thighlight_states = {\n\t\t\thighlight_state_targets = { %s }\n\t\t}\n" % " ".join(
                             "state = %d" % x for x in d["highlight"])
