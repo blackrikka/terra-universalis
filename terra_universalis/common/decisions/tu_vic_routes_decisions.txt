@@ -324,3 +324,523 @@ TU_VIC_dissolve_category = {
 	ai_will_do = { base = 1 }
 	}
 }
+
+TU_VIC_acourt_category = {
+	TU_VIC_dec_a_absorb_caster = {
+	icon = GFX_decision_generic_civil_support
+	allowed = { original_tag = VIC }
+	visible = {
+		has_country_flag = TU_VIC_route_asl
+		NOT = { has_country_flag = TU_VIC_absorbed_caster }
+	}
+	available = {
+		check_variable = { TU_VIC_a_auth > 29 }
+		check_variable = { TU_VIC_a_fear < 70 }
+		NOT = { has_country_flag = TU_VIC_a_absorb_cd }
+	}
+	cost = 60
+	fire_only_once = yes
+	complete_effect = {
+		set_country_flag = TU_VIC_absorbed_caster
+		set_country_flag = { flag = TU_VIC_a_absorb_cd days = 60 }
+		add_to_variable = { TU_VIC_a_absorbed = 1 }
+		add_to_variable = { TU_VIC_a_absorbed_plus = 1 }
+		add_to_variable = { TU_VIC_a_auth = -25 }
+		add_to_variable = { TU_VIC_a_fear = 14 }
+		set_variable = { TU_VIC_loyalty_caster = 100 }
+		set_variable = { TU_VIC_influence_caster = 0 }
+		add_to_variable = { TU_VIC_a_ind = 0.0713 }
+		add_to_variable = { TU_VIC_a_conscr = 0.004 }
+		add_manpower = 15000
+		TU_build_civ_factory = yes
+		TU_build_mil_factory = yes
+		if = { limit = { NOT = { has_country_flag = TU_VIC_absorbed_abercorn } } add_to_variable = { TU_VIC_loyalty_abercorn = -6 } }
+	}
+	ai_will_do = { base = 1 }
+	}
+
+	TU_VIC_dec_a_absorb_wellington = {
+	icon = GFX_decision_generic_civil_support
+	allowed = { original_tag = VIC }
+	visible = {
+		has_country_flag = TU_VIC_route_asl
+		NOT = { has_country_flag = TU_VIC_absorbed_wellington }
+	}
+	available = {
+		check_variable = { TU_VIC_a_auth > 29 }
+		check_variable = { TU_VIC_a_fear < 70 }
+		NOT = { has_country_flag = TU_VIC_a_absorb_cd }
+	}
+	cost = 60
+	fire_only_once = yes
+	complete_effect = {
+		set_country_flag = TU_VIC_absorbed_wellington
+		set_country_flag = { flag = TU_VIC_a_absorb_cd days = 60 }
+		add_to_variable = { TU_VIC_a_absorbed = 1 }
+		add_to_variable = { TU_VIC_a_absorbed_plus = 1 }
+		add_to_variable = { TU_VIC_a_auth = -25 }
+		add_to_variable = { TU_VIC_a_fear = 14 }
+		set_variable = { TU_VIC_loyalty_wellington = 100 }
+		set_variable = { TU_VIC_influence_wellington = 0 }
+		add_to_variable = { TU_VIC_a_ind = 0.0285 }
+		add_to_variable = { TU_VIC_a_conscr = 0.004 }
+		add_manpower = 15000
+		TU_build_civ_factory = yes
+		if = { limit = { NOT = { has_country_flag = TU_VIC_absorbed_caster } } add_to_variable = { TU_VIC_loyalty_caster = -6 } }
+		if = { limit = { NOT = { has_country_flag = TU_VIC_absorbed_abercorn } } add_to_variable = { TU_VIC_loyalty_abercorn = -6 } }
+	}
+	ai_will_do = { base = 1 }
+	}
+
+	TU_VIC_dec_a_absorb_windermere = {
+	icon = GFX_decision_generic_civil_support
+	allowed = { original_tag = VIC }
+	visible = {
+		has_country_flag = TU_VIC_route_asl
+		NOT = { has_country_flag = TU_VIC_absorbed_windermere }
+	}
+	available = {
+		check_variable = { TU_VIC_a_auth > 29 }
+		check_variable = { TU_VIC_a_fear < 70 }
+		NOT = { has_country_flag = TU_VIC_a_absorb_cd }
+	}
+	cost = 60
+	fire_only_once = yes
+	complete_effect = {
+		set_country_flag = TU_VIC_absorbed_windermere
+		set_country_flag = { flag = TU_VIC_a_absorb_cd days = 60 }
+		add_to_variable = { TU_VIC_a_absorbed = 1 }
+		add_to_variable = { TU_VIC_a_absorbed_plus = 1 }
+		add_to_variable = { TU_VIC_a_auth = -25 }
+		add_to_variable = { TU_VIC_a_fear = 14 }
+		set_variable = { TU_VIC_loyalty_windermere = 100 }
+		set_variable = { TU_VIC_influence_windermere = 0 }
+		add_to_variable = { TU_VIC_a_ind = 0.0295 }
+		add_to_variable = { TU_VIC_a_conscr = 0.004 }
+		add_manpower = 15000
+		TU_build_civ_factory = yes
+		TU_build_mil_factory = yes
+		if = { limit = { NOT = { has_country_flag = TU_VIC_absorbed_caster } } add_to_variable = { TU_VIC_loyalty_caster = -6 } }
+		if = { limit = { NOT = { has_country_flag = TU_VIC_absorbed_abercorn } } add_to_variable = { TU_VIC_loyalty_abercorn = -6 } }
+	}
+	ai_will_do = { base = 1 }
+	}
+
+	TU_VIC_dec_a_absorb_godolphin = {
+	icon = GFX_decision_generic_civil_support
+	allowed = { original_tag = VIC }
+	visible = {
+		has_country_flag = TU_VIC_route_asl
+		NOT = { has_country_flag = TU_VIC_absorbed_godolphin }
+	}
+	available = {
+		check_variable = { TU_VIC_a_auth > 29 }
+		check_variable = { TU_VIC_a_fear < 70 }
+		NOT = { has_country_flag = TU_VIC_a_absorb_cd }
+	}
+	cost = 60
+	fire_only_once = yes
+	complete_effect = {
+		set_country_flag = TU_VIC_absorbed_godolphin
+		set_country_flag = { flag = TU_VIC_a_absorb_cd days = 60 }
+		add_to_variable = { TU_VIC_a_absorbed = 1 }
+		add_to_variable = { TU_VIC_a_absorbed_plus = 1 }
+		add_to_variable = { TU_VIC_a_auth = -25 }
+		add_to_variable = { TU_VIC_a_fear = 14 }
+		set_variable = { TU_VIC_loyalty_godolphin = 100 }
+		set_variable = { TU_VIC_influence_godolphin = 0 }
+		add_to_variable = { TU_VIC_a_ind = 0.0266 }
+		add_to_variable = { TU_VIC_a_conscr = 0.004 }
+		add_manpower = 15000
+		TU_build_civ_factory = yes
+		if = { limit = { NOT = { has_country_flag = TU_VIC_absorbed_caster } } add_to_variable = { TU_VIC_loyalty_caster = -6 } }
+		if = { limit = { NOT = { has_country_flag = TU_VIC_absorbed_abercorn } } add_to_variable = { TU_VIC_loyalty_abercorn = -6 } }
+	}
+	ai_will_do = { base = 1 }
+	}
+
+	TU_VIC_dec_a_absorb_normandy = {
+	icon = GFX_decision_generic_civil_support
+	allowed = { original_tag = VIC }
+	visible = {
+		has_country_flag = TU_VIC_route_asl
+		NOT = { has_country_flag = TU_VIC_absorbed_normandy }
+	}
+	available = {
+		check_variable = { TU_VIC_a_auth > 29 }
+		check_variable = { TU_VIC_a_fear < 70 }
+		NOT = { has_country_flag = TU_VIC_a_absorb_cd }
+	}
+	cost = 60
+	fire_only_once = yes
+	complete_effect = {
+		set_country_flag = TU_VIC_absorbed_normandy
+		set_country_flag = { flag = TU_VIC_a_absorb_cd days = 60 }
+		add_to_variable = { TU_VIC_a_absorbed = 1 }
+		add_to_variable = { TU_VIC_a_absorbed_plus = 1 }
+		add_to_variable = { TU_VIC_a_auth = -25 }
+		add_to_variable = { TU_VIC_a_fear = 4 }
+		set_variable = { TU_VIC_loyalty_normandy = 100 }
+		set_variable = { TU_VIC_influence_normandy = 0 }
+		add_to_variable = { TU_VIC_a_ind = 0.0220 }
+		add_to_variable = { TU_VIC_a_conscr = 0.004 }
+		add_manpower = 15000
+		TU_build_civ_factory = yes
+	}
+	ai_will_do = { base = 1 }
+	}
+
+	TU_VIC_dec_a_absorb_abercorn = {
+	icon = GFX_decision_generic_civil_support
+	allowed = { original_tag = VIC }
+	visible = {
+		has_country_flag = TU_VIC_route_asl
+		NOT = { has_country_flag = TU_VIC_absorbed_abercorn }
+	}
+	available = {
+		check_variable = { TU_VIC_a_auth > 29 }
+		check_variable = { TU_VIC_a_fear < 70 }
+		NOT = { has_country_flag = TU_VIC_a_absorb_cd }
+	}
+	cost = 60
+	fire_only_once = yes
+	complete_effect = {
+		set_country_flag = TU_VIC_absorbed_abercorn
+		set_country_flag = { flag = TU_VIC_a_absorb_cd days = 60 }
+		add_to_variable = { TU_VIC_a_absorbed = 1 }
+		add_to_variable = { TU_VIC_a_absorbed_plus = 1 }
+		add_to_variable = { TU_VIC_a_auth = -25 }
+		add_to_variable = { TU_VIC_a_fear = 14 }
+		set_variable = { TU_VIC_loyalty_abercorn = 100 }
+		set_variable = { TU_VIC_influence_abercorn = 0 }
+		add_to_variable = { TU_VIC_a_ind = 0.0228 }
+		add_to_variable = { TU_VIC_a_conscr = 0.004 }
+		add_manpower = 15000
+		TU_build_civ_factory = yes
+		if = { limit = { NOT = { has_country_flag = TU_VIC_absorbed_caster } } add_to_variable = { TU_VIC_loyalty_caster = -6 } }
+	}
+	ai_will_do = { base = 1 }
+	}
+
+	TU_VIC_dec_a_absorb_stafford = {
+	icon = GFX_decision_generic_civil_support
+	allowed = { original_tag = VIC }
+	visible = {
+		has_country_flag = TU_VIC_route_asl
+		NOT = { has_country_flag = TU_VIC_absorbed_stafford }
+	}
+	available = {
+		check_variable = { TU_VIC_a_auth > 29 }
+		check_variable = { TU_VIC_a_fear < 70 }
+		NOT = { has_country_flag = TU_VIC_a_absorb_cd }
+	}
+	cost = 60
+	fire_only_once = yes
+	complete_effect = {
+		set_country_flag = TU_VIC_absorbed_stafford
+		set_country_flag = { flag = TU_VIC_a_absorb_cd days = 60 }
+		add_to_variable = { TU_VIC_a_absorbed = 1 }
+		add_to_variable = { TU_VIC_a_absorbed_plus = 1 }
+		add_to_variable = { TU_VIC_a_auth = -25 }
+		add_to_variable = { TU_VIC_a_fear = 14 }
+		set_variable = { TU_VIC_loyalty_stafford = 100 }
+		set_variable = { TU_VIC_influence_stafford = 0 }
+		add_to_variable = { TU_VIC_a_ind = 0.0181 }
+		add_to_variable = { TU_VIC_a_conscr = 0.004 }
+		add_manpower = 15000
+		TU_build_civ_factory = yes
+		if = { limit = { NOT = { has_country_flag = TU_VIC_absorbed_caster } } add_to_variable = { TU_VIC_loyalty_caster = -6 } }
+		if = { limit = { NOT = { has_country_flag = TU_VIC_absorbed_abercorn } } add_to_variable = { TU_VIC_loyalty_abercorn = -6 } }
+	}
+	ai_will_do = { base = 1 }
+	}
+
+	TU_VIC_dec_a_absorb_fife = {
+	icon = GFX_decision_generic_civil_support
+	allowed = { original_tag = VIC }
+	visible = {
+		has_country_flag = TU_VIC_route_asl
+		NOT = { has_country_flag = TU_VIC_absorbed_fife }
+	}
+	available = {
+		check_variable = { TU_VIC_a_auth > 29 }
+		check_variable = { TU_VIC_a_fear < 70 }
+		NOT = { has_country_flag = TU_VIC_a_absorb_cd }
+	}
+	cost = 60
+	fire_only_once = yes
+	complete_effect = {
+		set_country_flag = TU_VIC_absorbed_fife
+		set_country_flag = { flag = TU_VIC_a_absorb_cd days = 60 }
+		add_to_variable = { TU_VIC_a_absorbed = 1 }
+		add_to_variable = { TU_VIC_a_absorbed_plus = 1 }
+		add_to_variable = { TU_VIC_a_auth = -25 }
+		add_to_variable = { TU_VIC_a_fear = 4 }
+		set_variable = { TU_VIC_loyalty_fife = 100 }
+		set_variable = { TU_VIC_influence_fife = 0 }
+		add_to_variable = { TU_VIC_a_ind = 0.0311 }
+		add_to_variable = { TU_VIC_a_conscr = 0.004 }
+		add_manpower = 15000
+		TU_build_civ_factory = yes
+		TU_build_mil_factory = yes
+	}
+	ai_will_do = { base = 1 }
+	}
+
+	TU_VIC_dec_a_exemplars = {
+	icon = GFX_decision_generic_military
+	allowed = { original_tag = VIC }
+	visible = { has_country_flag = TU_VIC_route_asl has_country_flag = TU_VIC_exemplars_unlocked }
+	available = {
+		check_variable = { TU_VIC_a_auth > 9 }
+		check_variable = { TU_VIC_a_exem < TU_VIC_a_absorbed_plus }
+	}
+	cost = 80
+	days_re_enable = 60
+	fire_only_once = no
+	complete_effect = {
+		add_to_variable = { TU_VIC_a_auth = -10 }
+		add_to_variable = { TU_VIC_a_exem = 1 }
+		set_division_template_lock = { division_template = "TU_VIC_exemplars" is_locked = no }
+		capital_scope = { create_unit = { division = "division_template = \"TU_VIC_exemplars\" start_experience_factor = 0.6 start_equipment_factor = 1" owner = VIC count = 1 } }
+	}
+	ai_will_do = { base = 1 }
+	}
+
+	TU_VIC_dec_a_court_ball = {
+	icon = GFX_decision_generic_political_discourse
+	allowed = { original_tag = VIC }
+	visible = { has_country_flag = TU_VIC_route_asl }
+	cost = 50
+	days_re_enable = 45
+	fire_only_once = no
+	complete_effect = { add_to_variable = { TU_VIC_a_fear = -10 } add_to_variable = { TU_VIC_a_auth = 6 } }
+	ai_will_do = { base = 2 }
+	}
+
+	TU_VIC_dec_a_progress = {
+	icon = GFX_decision_generic_political_discourse
+	allowed = { original_tag = VIC }
+	visible = { has_country_flag = TU_VIC_route_asl }
+	cost = 60
+	days_re_enable = 90
+	fire_only_once = no
+	complete_effect = { add_to_variable = { TU_VIC_a_auth = 10 } add_stability = 0.01 }
+	ai_will_do = { base = 2 }
+	}
+}
+
+TU_VIC_flame_category = {
+	TU_VIC_dec_c_purge_caster = {
+	icon = GFX_decision_generic_civil_support
+	allowed = { original_tag = VIC }
+	visible = {
+		has_country_flag = TU_VIC_route_drc
+		NOT = { has_country_flag = TU_VIC_purged_caster }
+	}
+	available = {
+		check_variable = { TU_VIC_c_fervor > 39 }
+		NOT = { has_country_flag = TU_VIC_c_purge_cd }
+	}
+	cost = 60
+	fire_only_once = yes
+	complete_effect = {
+		set_country_flag = TU_VIC_purged_caster
+		set_country_flag = { flag = TU_VIC_c_purge_cd days = 60 }
+		add_to_variable = { TU_VIC_c_purged = 1 }
+		add_to_variable = { TU_VIC_c_fervor = -10 }
+		set_variable = { TU_VIC_loyalty_caster = 100 }
+		set_variable = { TU_VIC_influence_caster = 0 }
+		add_to_variable = { TU_VIC_c_ind = 0.0570 }
+		add_to_variable = { TU_VIC_c_conscr = 0.005 }
+		add_manpower = 25000
+		army_experience = 25
+		add_stability = -0.02
+		TU_build_mil_factory = yes
+	}
+	ai_will_do = { base = 1 }
+	}
+
+	TU_VIC_dec_c_purge_godolphin = {
+	icon = GFX_decision_generic_civil_support
+	allowed = { original_tag = VIC }
+	visible = {
+		has_country_flag = TU_VIC_route_drc
+		NOT = { has_country_flag = TU_VIC_purged_godolphin }
+	}
+	available = {
+		check_variable = { TU_VIC_c_fervor > 39 }
+		NOT = { has_country_flag = TU_VIC_c_purge_cd }
+	}
+	cost = 60
+	fire_only_once = yes
+	complete_effect = {
+		set_country_flag = TU_VIC_purged_godolphin
+		set_country_flag = { flag = TU_VIC_c_purge_cd days = 60 }
+		add_to_variable = { TU_VIC_c_purged = 1 }
+		add_to_variable = { TU_VIC_c_fervor = -10 }
+		set_variable = { TU_VIC_loyalty_godolphin = 100 }
+		set_variable = { TU_VIC_influence_godolphin = 0 }
+		add_to_variable = { TU_VIC_c_ind = 0.0213 }
+		add_to_variable = { TU_VIC_c_conscr = 0.005 }
+		add_manpower = 25000
+		army_experience = 25
+		add_stability = -0.02
+		TU_build_mil_factory = yes
+	}
+	ai_will_do = { base = 1 }
+	}
+
+	TU_VIC_dec_c_purge_normandy = {
+	icon = GFX_decision_generic_civil_support
+	allowed = { original_tag = VIC }
+	visible = {
+		has_country_flag = TU_VIC_route_drc
+		NOT = { has_country_flag = TU_VIC_purged_normandy }
+	}
+	available = {
+		check_variable = { TU_VIC_c_fervor > 39 }
+		NOT = { has_country_flag = TU_VIC_c_purge_cd }
+	}
+	cost = 60
+	fire_only_once = yes
+	complete_effect = {
+		set_country_flag = TU_VIC_purged_normandy
+		set_country_flag = { flag = TU_VIC_c_purge_cd days = 60 }
+		add_to_variable = { TU_VIC_c_purged = 1 }
+		add_to_variable = { TU_VIC_c_fervor = -10 }
+		set_variable = { TU_VIC_loyalty_normandy = 100 }
+		set_variable = { TU_VIC_influence_normandy = 0 }
+		add_to_variable = { TU_VIC_c_ind = 0.0176 }
+		add_to_variable = { TU_VIC_c_conscr = 0.005 }
+		add_manpower = 25000
+		army_experience = 25
+		add_stability = -0.02
+		TU_build_mil_factory = yes
+	}
+	ai_will_do = { base = 1 }
+	}
+
+	TU_VIC_dec_c_purge_abercorn = {
+	icon = GFX_decision_generic_civil_support
+	allowed = { original_tag = VIC }
+	visible = {
+		has_country_flag = TU_VIC_route_drc
+		NOT = { has_country_flag = TU_VIC_purged_abercorn }
+	}
+	available = {
+		check_variable = { TU_VIC_c_fervor > 39 }
+		NOT = { has_country_flag = TU_VIC_c_purge_cd }
+	}
+	cost = 60
+	fire_only_once = yes
+	complete_effect = {
+		set_country_flag = TU_VIC_purged_abercorn
+		set_country_flag = { flag = TU_VIC_c_purge_cd days = 60 }
+		add_to_variable = { TU_VIC_c_purged = 1 }
+		add_to_variable = { TU_VIC_c_fervor = -10 }
+		set_variable = { TU_VIC_loyalty_abercorn = 100 }
+		set_variable = { TU_VIC_influence_abercorn = 0 }
+		add_to_variable = { TU_VIC_c_ind = 0.0182 }
+		add_to_variable = { TU_VIC_c_conscr = 0.005 }
+		add_manpower = 25000
+		army_experience = 25
+		add_stability = -0.02
+		TU_build_mil_factory = yes
+	}
+	ai_will_do = { base = 1 }
+	}
+
+	TU_VIC_dec_c_purge_stafford = {
+	icon = GFX_decision_generic_civil_support
+	allowed = { original_tag = VIC }
+	visible = {
+		has_country_flag = TU_VIC_route_drc
+		NOT = { has_country_flag = TU_VIC_purged_stafford }
+	}
+	available = {
+		check_variable = { TU_VIC_c_fervor > 39 }
+		NOT = { has_country_flag = TU_VIC_c_purge_cd }
+	}
+	cost = 60
+	fire_only_once = yes
+	complete_effect = {
+		set_country_flag = TU_VIC_purged_stafford
+		set_country_flag = { flag = TU_VIC_c_purge_cd days = 60 }
+		add_to_variable = { TU_VIC_c_purged = 1 }
+		add_to_variable = { TU_VIC_c_fervor = -10 }
+		set_variable = { TU_VIC_loyalty_stafford = 100 }
+		set_variable = { TU_VIC_influence_stafford = 0 }
+		add_to_variable = { TU_VIC_c_ind = 0.0145 }
+		add_to_variable = { TU_VIC_c_conscr = 0.005 }
+		add_manpower = 25000
+		army_experience = 25
+		add_stability = -0.02
+		TU_build_mil_factory = yes
+	}
+	ai_will_do = { base = 1 }
+	}
+
+	TU_VIC_dec_c_purge_fife = {
+	icon = GFX_decision_generic_civil_support
+	allowed = { original_tag = VIC }
+	visible = {
+		has_country_flag = TU_VIC_route_drc
+		NOT = { has_country_flag = TU_VIC_purged_fife }
+	}
+	available = {
+		check_variable = { TU_VIC_c_fervor > 39 }
+		NOT = { has_country_flag = TU_VIC_c_purge_cd }
+	}
+	cost = 60
+	fire_only_once = yes
+	complete_effect = {
+		set_country_flag = TU_VIC_purged_fife
+		set_country_flag = { flag = TU_VIC_c_purge_cd days = 60 }
+		add_to_variable = { TU_VIC_c_purged = 1 }
+		add_to_variable = { TU_VIC_c_fervor = -10 }
+		set_variable = { TU_VIC_loyalty_fife = 100 }
+		set_variable = { TU_VIC_influence_fife = 0 }
+		add_to_variable = { TU_VIC_c_ind = 0.0249 }
+		add_to_variable = { TU_VIC_c_conscr = 0.005 }
+		add_manpower = 25000
+		army_experience = 25
+		add_stability = -0.02
+		TU_build_mil_factory = yes
+	}
+	ai_will_do = { base = 1 }
+	}
+
+	TU_VIC_dec_c_flame_rite = {
+	icon = GFX_decision_generic_political_discourse
+	allowed = { original_tag = VIC }
+	visible = { has_country_flag = TU_VIC_route_drc }
+	cost = 40
+	days_re_enable = 45
+	fire_only_once = no
+	complete_effect = { add_to_variable = { TU_VIC_c_fervor = 8 } add_war_support = 0.02 }
+	ai_will_do = { base = 2 }
+	}
+
+	TU_VIC_dec_c_requisition = {
+	icon = GFX_decision_generic_political_discourse
+	allowed = { original_tag = VIC }
+	visible = { has_country_flag = TU_VIC_route_drc }
+	cost = 50
+	days_re_enable = 90
+	fire_only_once = no
+	complete_effect = { add_manpower = 20000 add_to_variable = { TU_VIC_c_fervor = 4 } }
+	ai_will_do = { base = 1 }
+	}
+
+	TU_VIC_dec_c_martial_law = {
+	icon = GFX_decision_generic_political_discourse
+	allowed = { original_tag = VIC }
+	visible = { has_country_flag = TU_VIC_route_drc }
+	cost = 40
+	days_re_enable = 120
+	fire_only_once = no
+	complete_effect = { add_to_variable = { TU_VIC_c_fervor = -15 } add_stability = 0.03 }
+	ai_will_do = { base = 1 }
+	}
+}

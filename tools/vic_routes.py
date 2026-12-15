@@ -312,17 +312,246 @@ TU_VIC_route_monthly_par = {
              "Status of the Corps dissolving the ducal estates. Dissolving one needs fervor of §Y25§!+, and a reaction above §Y70§! sparks a counter-revolution. Dissolve all eight to found the Civic Republic.", "par", 95)
 
 
+# =====================================================================  A. 아슬란의 새벽 — 왕권
+def build_a(est):
+    EFFECTS.append("""# 아슬란의 새벽: 처음 한 번
+TU_VIC_route_init_asl = {
+	set_variable = { TU_VIC_a_auth = 20 }
+	set_variable = { TU_VIC_a_absorbed = 0 }
+	set_variable = { TU_VIC_a_fear = 0 }
+	set_variable = { TU_VIC_a_exem = 0 }
+	set_variable = { TU_VIC_a_absorbed_plus = 1 }
+	set_variable = { TU_VIC_a_ind = 0 }
+	set_variable = { TU_VIC_a_conscr = 0 }
+	add_dynamic_modifier = { modifier = TU_VIC_crown_lands }
+}
+
+# 매달: 왕권은 꾸준히 오르고(접수한 공작령이 많을수록 더), 귀족의 불안은 가라앉는다. 불안이 70을 넘으면 귀족의 음모
+TU_VIC_route_monthly_asl = {
+	add_to_variable = { TU_VIC_a_auth = 1 }
+	if = { limit = { check_variable = { TU_VIC_a_absorbed > 2 } } add_to_variable = { TU_VIC_a_auth = 1 } }
+	if = { limit = { check_variable = { TU_VIC_a_absorbed > 5 } } add_to_variable = { TU_VIC_a_auth = 1 } }
+	add_to_variable = { TU_VIC_a_fear = -2 }
+	clamp_variable = { var = TU_VIC_a_auth min = 0 max = 100 }
+	clamp_variable = { var = TU_VIC_a_fear min = 0 max = 100 }
+	clamp_variable = { var = TU_VIC_a_absorbed min = 0 max = 8 }
+	if = {
+		limit = { check_variable = { TU_VIC_a_fear > 69 } NOT = { has_country_flag = TU_VIC_a_plot_cd } }
+		set_country_flag = { flag = TU_VIC_a_plot_cd days = 120 }
+		country_event = { id = tu_vic_a.1 }
+	}
+	if = {
+		limit = { check_variable = { TU_VIC_a_absorbed > 5 } NOT = { has_idea = TU_VIC_a_t2 } NOT = { has_country_flag = TU_VIC_a_absolutism } }
+		remove_ideas = TU_VIC_a_t1
+		add_ideas = TU_VIC_a_t2
+	}
+	else_if = {
+		limit = { check_variable = { TU_VIC_a_absorbed > 2 } NOT = { has_idea = TU_VIC_a_t1 } NOT = { has_idea = TU_VIC_a_t2 } NOT = { has_country_flag = TU_VIC_a_absolutism } }
+		add_ideas = TU_VIC_a_t1
+	}
+	# 후반 대폭발: 여섯 곳 이상 접수하고 왕권 60 이상
+	if = {
+		limit = { check_variable = { TU_VIC_a_absorbed > 5 } check_variable = { TU_VIC_a_auth > 59 } NOT = { has_country_flag = TU_VIC_a_absolutism } }
+		set_country_flag = TU_VIC_a_absolutism
+		country_event = { id = tu_vic_a.20 }
+	}
+}
+""")
+    ONMONTH.append("\tif = {\n\t\tlimit = { has_country_flag = TU_VIC_route_asl has_completed_focus = TU_VIC_a1_end }\n"
+                   "\t\tif = { limit = { NOT = { has_country_flag = TU_VIC_rt_init_asl } } set_country_flag = TU_VIC_rt_init_asl TU_VIC_route_init_asl = yes }\n"
+                   "\t\tTU_VIC_route_monthly_asl = yes\n\t}")
+    DYN.append("""TU_VIC_crown_lands = {
+	icon = GFX_modifiers_generic_military_plans
+	enable = { check_variable = { TU_VIC_a_ind > 0.0001 } }
+
+	industrial_capacity_factory = TU_VIC_a_ind
+	conscription = TU_VIC_a_conscr
+}
+""")
+    big = sorted(DUKES, key=lambda d: -est[d][1])[:3]
+    for d in DUKES:
+        royal = d in ("normandy", "fife")
+        ind = round(est[d][1] * 0.25, 4)
+        body = ("\tvisible = {\n\t\thas_country_flag = TU_VIC_route_asl\n\t\tNOT = { has_country_flag = TU_VIC_absorbed_%s }\n\t}\n"
+                "\tavailable = {\n\t\tcheck_variable = { TU_VIC_a_auth > 29 }\n\t\tcheck_variable = { TU_VIC_a_fear < 70 }\n\t\tNOT = { has_country_flag = TU_VIC_a_absorb_cd }\n\t}\n"
+                "\tcost = 60\n\tfire_only_once = yes\n\tcomplete_effect = {\n\t\tset_country_flag = TU_VIC_absorbed_%s\n\t\tset_country_flag = { flag = TU_VIC_a_absorb_cd days = 60 }\n"
+                "\t\tadd_to_variable = { TU_VIC_a_absorbed = 1 }\n\t\tadd_to_variable = { TU_VIC_a_absorbed_plus = 1 }\n\t\tadd_to_variable = { TU_VIC_a_auth = -25 }\n\t\tadd_to_variable = { TU_VIC_a_fear = %d }\n"
+                "\t\tset_variable = { TU_VIC_loyalty_%s = 100 }\n\t\tset_variable = { TU_VIC_influence_%s = 0 }\n"
+                "\t\tadd_to_variable = { TU_VIC_a_ind = %.4f }\n\t\tadd_to_variable = { TU_VIC_a_conscr = 0.004 }\n\t\tadd_manpower = 15000\n"
+                "\t\tTU_build_civ_factory = yes\n%s%s\t}\n\tai_will_do = { base = 1 }") % (
+            d, d, 4 if royal else 14, d, d, ind, "\t\tTU_build_mil_factory = yes\n" if d in big else "",
+            "".join("\t\tif = { limit = { NOT = { has_country_flag = TU_VIC_absorbed_%s } } %s }\n" % (n, loy(n, -6)) for n in ("caster", "abercorn") if n != d and not royal))
+        decision("TU_VIC_dec_a_absorb_%s" % d, "공작령 접수: %s" % KO[d], "Take the Estate of %s" % EN[d],
+                 "%s 공작령을 왕령으로 접수한다. 왕권 §Y30§! 이상, 귀족 불안 §Y70§! 미만, 정치력 60. 왕권 -25, %s 공장 출력과 징집이 영구히 오르고 민간 공장이 선다. 60일에 한 곳." % (
+                     KO[d], "왕당 공작은 불안이 조금만 오른다." if royal else "귀족 불안 +14, 귀족 공작의 충성도가 떨어진다."),
+                 "Take the estate of %s into the crown lands. Needs authority §Y30§!+, noble unease under §Y70§!, 60 PP. Authority -25; permanently raises factory output and conscription and builds a civilian factory. %s One per 60 days." % (
+                     EN[d], "Royalist dukes cause little unease." if royal else "Unease +14; noble dukes lose loyalty."),
+                 body, "GFX_decision_generic_civil_support")
+    decision("TU_VIC_dec_a_exemplars", "모범군 편성", "Muster an Exemplar Division", "모범군 사단 한 개를 수도에 세운다. 편성한 수는 접수한 공작령 수 + 1을 넘을 수 없다. 왕권 10, 정치력 80, 60일마다.",
+             "Raise one Exemplar division at the capital. The total cannot exceed the number of estates taken + 1. Authority 10, 80 PP, every 60 days.",
+             "\tvisible = { has_country_flag = TU_VIC_route_asl has_country_flag = TU_VIC_exemplars_unlocked }\n\tavailable = {\n\t\tcheck_variable = { TU_VIC_a_auth > 9 }\n"
+             "\t\tcheck_variable = { TU_VIC_a_exem < TU_VIC_a_absorbed_plus }\n\t}\n\tcost = 80\n\tdays_re_enable = 60\n\tfire_only_once = no\n\tcomplete_effect = {\n"
+             "\t\tadd_to_variable = { TU_VIC_a_auth = -10 }\n\t\tadd_to_variable = { TU_VIC_a_exem = 1 }\n\t\tset_division_template_lock = { division_template = \"TU_VIC_exemplars\" is_locked = no }\n"
+             "\t\tcapital_scope = { create_unit = { division = \"division_template = \\\"TU_VIC_exemplars\\\" start_experience_factor = 0.6 start_equipment_factor = 1\" owner = VIC count = 1 } }\n\t}\n\tai_will_do = { base = 1 }",
+             "GFX_decision_generic_military")
+    decision("TU_VIC_dec_a_court_ball", "궁정 연회", "Court Banquet", "귀족을 불러 연회를 연다. 귀족 불안 -10, 왕권 +6. 정치력 50, 45일마다.", "Invite the nobles to a banquet. Unease -10, authority +6. 50 PP, every 45 days.",
+             "\tvisible = { has_country_flag = TU_VIC_route_asl }\n\tcost = 50\n\tdays_re_enable = 45\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_a_fear = -10 } add_to_variable = { TU_VIC_a_auth = 6 } }\n\tai_will_do = { base = 2 }")
+    decision("TU_VIC_dec_a_progress", "왕령 순행", "Royal Progress", "왕이 영지를 순행한다. 왕권 +10, 안정도 +1%. 정치력 60, 90일마다.", "The king tours the estates. Authority +10, stability +1%. 60 PP, every 90 days.",
+             "\tvisible = { has_country_flag = TU_VIC_route_asl }\n\tcost = 60\n\tdays_re_enable = 90\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_a_auth = 10 } add_stability = 0.01 }\n\tai_will_do = { base = 2 }")
+    event("tu_vic_a.1", "귀족의 음모", "A Noble Plot", "공작령을 잇달아 접수하자 귀족들이 글래스고 밖에서 모의를 시작했다.", "Dukes have begun to plot outside Glasgow as estate after estate is taken.", [
+        ("a", "음모를 짓밟는다.", "Crush the plot.", ["add_to_variable = { TU_VIC_a_fear = -25 }", "add_to_variable = { TU_VIC_a_auth = -10 }", "add_stability = -0.03", "army_experience = 30"], "", 10),
+        ("b", "귀족을 회유한다.", "Placate the nobles.", ["add_to_variable = { TU_VIC_a_fear = -35 }", "add_political_power = -60"] + [
+            "if = { limit = { NOT = { has_country_flag = TU_VIC_absorbed_%s } } %s }" % (d, loy(d, 8)) for d in ("caster", "abercorn")], "", 10)])
+    event("tu_vic_a.20", "절대 왕정", "Absolute Monarchy", "여섯 곳이 넘는 공작령이 왕령이 되었다. 아슬란의 이름 아래 왕권은 의심할 수 없다. 남은 공작들은 신하의 예를 올린다. 모범군이 전국에서 모여든다.",
+          "More than six estates are now crown lands. Under Aslan's name the royal authority is beyond doubt. The remaining dukes kneel as vassals. The Exemplars gather from every corner of the realm.", [
+              ("a", "왕이 곧 나라다.", "The king is the realm.", [
+                  "remove_ideas = TU_VIC_a_t1", "remove_ideas = TU_VIC_a_t2", "add_ideas = TU_VIC_absolutism",
+                  "TU_build_mil_factory = yes", "TU_build_mil_factory = yes", "TU_build_mil_factory = yes", "TU_build_civ_factory = yes", "TU_build_civ_factory = yes", "TU_build_civ_factory = yes",
+                  "add_manpower = 100000", "army_experience = 150", "add_political_power = 250", "add_stability = 0.12", "set_country_flag = TU_VIC_exemplars_unlocked",
+                  "set_division_template_lock = { division_template = \"TU_VIC_exemplars\" is_locked = no }",
+                  "capital_scope = { create_unit = { division = \"division_template = \\\"TU_VIC_exemplars\\\" start_experience_factor = 0.7 start_equipment_factor = 1\" owner = VIC count = 4 } }"] + [loy(d, 20) for d in DUKES], "", 10)])
+    idea("TU_VIC_a_t1", "왕령의 확대 (초기)", "Growing Crown Lands (Early)", "세 곳 이상이 왕령이 됐다. 정치력 +8%, 징집 +1%, 전쟁 지지 +3%.", "Three or more estates are crown lands. Political power +8%, conscription +1%, war support +3%.",
+         ["political_power_gain = 0.08", "conscription = 0.01", "war_support_factor = 0.03"])
+    idea("TU_VIC_a_t2", "왕령의 확대 (확산)", "Growing Crown Lands (Spreading)", "여섯 곳 가까이가 왕령이다. 정치력 +12%, 징집 +2%, 전쟁 지지 +6%, 공격력 +5%.", "Nearly six estates are crown lands. Political power +12%, conscription +2%, war support +6%, attack +5%.",
+         ["political_power_gain = 0.12", "conscription = 0.02", "war_support_factor = 0.06", "army_attack_factor = 0.05"])
+    idea("TU_VIC_absolutism", "절대 왕정", "Absolute Monarchy", "왕이 곧 나라다. 징집 +5%, 전쟁 지지 +15%, 공격·방어력 +15%, 공장 출력 +15%, 경험치 +30%, 정치력 +20%, 안정도 +12%.",
+         "The king is the realm. Conscription +5%, war support +15%, attack and defence +15%, factory output +15%, experience +30%, political power +20%, stability +12%.",
+         ["conscription = 0.05", "war_support_factor = 0.15", "army_attack_factor = 0.15", "army_defence_factor = 0.15", "industrial_capacity_factory = 0.15",
+          "experience_gain_army_factor = 0.30", "political_power_gain = 0.20", "stability_factor = 0.12"])
+    category("TU_VIC_acourt_category", "왕권과 왕령", "Crown and Crown Lands",
+             "아슬란의 왕권과 왕령의 현황입니다. 왕권 §Y30§! 이상이어야 공작령을 접수할 수 있고, 귀족 불안이 §Y70§!을 넘으면 음모가 터집니다. 여섯 곳을 접수하고 왕권 §Y60§!이면 절대 왕정이 섭니다.",
+             "Status of Aslan's authority and the crown lands. Taking an estate needs authority §Y30§!+, and noble unease above §Y70§! sparks a plot. Take six and hold authority §Y60§! for Absolute Monarchy.", "asl", 94)
+
+
+# =====================================================================  C. 자줏빛 불꽃 — 격앙
+def build_c(est):
+    EFFECTS.append("""# 자줏빛 불꽃: 처음 한 번
+TU_VIC_route_init_drc = {
+	set_variable = { TU_VIC_c_fervor = 20 }
+	set_variable = { TU_VIC_c_purged = 0 }
+	set_variable = { TU_VIC_c_att = 0 }
+	set_variable = { TU_VIC_c_exp = 0 }
+	set_variable = { TU_VIC_c_stab = 0 }
+	set_variable = { TU_VIC_c_ind = 0 }
+	set_variable = { TU_VIC_c_conscr = 0 }
+	add_dynamic_modifier = { modifier = TU_VIC_flame_fervor }
+}
+
+# 매달: 전쟁 중이면 격앙도가 오르고 평화로우면 식는다. 격앙도가 모디파이어(공격력, 경험치, 안정도)로 바뀐다
+TU_VIC_route_monthly_drc = {
+	if = { limit = { has_war = yes } add_to_variable = { TU_VIC_c_fervor = 3 } }
+	else = { add_to_variable = { TU_VIC_c_fervor = -2 } }
+	if = { limit = { has_character = TU_VIC_reed_leader } add_to_variable = { TU_VIC_c_fervor = 1 } }
+	clamp_variable = { var = TU_VIC_c_fervor min = 0 max = 100 }
+	clamp_variable = { var = TU_VIC_c_purged min = 0 max = 6 }
+	set_variable = { TU_VIC_c_att = TU_VIC_c_fervor }
+	multiply_variable = { TU_VIC_c_att = 0.0015 }
+	set_variable = { TU_VIC_c_exp = TU_VIC_c_fervor }
+	multiply_variable = { TU_VIC_c_exp = 0.002 }
+	set_variable = { TU_VIC_c_stab = 0 }
+	if = {
+		limit = { check_variable = { TU_VIC_c_fervor > 60 } }
+		set_variable = { TU_VIC_c_stab = TU_VIC_c_fervor }
+		subtract_from_variable = { TU_VIC_c_stab = 60 }
+		multiply_variable = { TU_VIC_c_stab = -0.002 }
+	}
+	# 군부의 압박: 격앙도가 90을 넘으면
+	if = {
+		limit = { check_variable = { TU_VIC_c_fervor > 89 } NOT = { has_country_flag = TU_VIC_c_pressure_cd } }
+		set_country_flag = { flag = TU_VIC_c_pressure_cd days = 150 }
+		country_event = { id = tu_vic_c.1 }
+	}
+	if = {
+		limit = { check_variable = { TU_VIC_c_purged > 3 } NOT = { has_idea = TU_VIC_c_t2 } NOT = { has_country_flag = TU_VIC_c_dawn } }
+		remove_ideas = TU_VIC_c_t1
+		add_ideas = TU_VIC_c_t2
+	}
+	else_if = {
+		limit = { check_variable = { TU_VIC_c_purged > 1 } NOT = { has_idea = TU_VIC_c_t1 } NOT = { has_idea = TU_VIC_c_t2 } NOT = { has_country_flag = TU_VIC_c_dawn } }
+		add_ideas = TU_VIC_c_t1
+	}
+	# 후반 대폭발: 숙청 4건 이상 + 격앙도 70 이상
+	if = {
+		limit = { check_variable = { TU_VIC_c_purged > 3 } check_variable = { TU_VIC_c_fervor > 69 } NOT = { has_country_flag = TU_VIC_c_dawn } }
+		set_country_flag = TU_VIC_c_dawn
+		country_event = { id = tu_vic_c.20 }
+	}
+}
+""")
+    ONMONTH.append("\tif = {\n\t\tlimit = { has_country_flag = TU_VIC_route_drc has_completed_focus = TU_VIC_a1_end }\n"
+                   "\t\tif = { limit = { NOT = { has_country_flag = TU_VIC_rt_init_drc } } set_country_flag = TU_VIC_rt_init_drc TU_VIC_route_init_drc = yes }\n"
+                   "\t\tTU_VIC_route_monthly_drc = yes\n\t}")
+    DYN.append("""TU_VIC_flame_fervor = {
+	icon = GFX_modifiers_generic_military_plans
+	enable = { check_variable = { TU_VIC_c_fervor > 0.5 } }
+
+	army_attack_factor = TU_VIC_c_att
+	experience_gain_army_factor = TU_VIC_c_exp
+	stability_factor = TU_VIC_c_stab
+	industrial_capacity_factory = TU_VIC_c_ind
+	conscription = TU_VIC_c_conscr
+}
+""")
+    purgeable = [d for d in DUKES if d not in ("wellington", "windermere")]
+    for d in purgeable:
+        ind = round(est[d][1] * 0.20, 4)
+        body = ("\tvisible = {\n\t\thas_country_flag = TU_VIC_route_drc\n\t\tNOT = { has_country_flag = TU_VIC_purged_%s }\n\t}\n"
+                "\tavailable = {\n\t\tcheck_variable = { TU_VIC_c_fervor > 39 }\n\t\tNOT = { has_country_flag = TU_VIC_c_purge_cd }\n\t}\n"
+                "\tcost = 60\n\tfire_only_once = yes\n\tcomplete_effect = {\n\t\tset_country_flag = TU_VIC_purged_%s\n\t\tset_country_flag = { flag = TU_VIC_c_purge_cd days = 60 }\n"
+                "\t\tadd_to_variable = { TU_VIC_c_purged = 1 }\n\t\tadd_to_variable = { TU_VIC_c_fervor = -10 }\n"
+                "\t\tset_variable = { TU_VIC_loyalty_%s = 100 }\n\t\tset_variable = { TU_VIC_influence_%s = 0 }\n"
+                "\t\tadd_to_variable = { TU_VIC_c_ind = %.4f }\n\t\tadd_to_variable = { TU_VIC_c_conscr = 0.005 }\n"
+                "\t\tadd_manpower = 25000\n\t\tarmy_experience = 25\n\t\tadd_stability = -0.02\n\t\tTU_build_mil_factory = yes\n\t}\n\tai_will_do = { base = 1 }") % (d, d, d, d, ind)
+        decision("TU_VIC_dec_c_purge_%s" % d, "공작 숙청: %s" % KO[d], "Purge Duke %s" % EN[d],
+                 "%s 공작의 영지를 군정 구역으로 바꾼다. 격앙도 §Y40§! 이상, 정치력 60. 영지 공장은 군수 중심이 되어 영구히 출력이 오르고 징집이 늘며 군수 공장이 선다. 격앙도 -10, 안정도 -2%%. 60일에 한 곳. (웰링턴·윈더미어는 군부라 대상이 아니다.)" % KO[d],
+                 "Turn the estate of Duke %s into a martial district. Needs fervor §Y40§!+, 60 PP. The estate's factories shift to munitions, permanently raising output and conscription and building a military factory. Fervor -10, stability -2%%. One per 60 days. (Wellington and Windermere are the army and cannot be purged.)" % EN[d],
+                 body, "GFX_decision_generic_civil_support")
+    decision("TU_VIC_dec_c_flame_rite", "불꽃 의식", "Flame Rite", "불꽃 의식을 연다. 격앙도 +8, 전쟁 지지 +2%. 정치력 40, 45일마다.", "Hold a flame rite. Fervor +8, war support +2%. 40 PP, every 45 days.",
+             "\tvisible = { has_country_flag = TU_VIC_route_drc }\n\tcost = 40\n\tdays_re_enable = 45\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_c_fervor = 8 } add_war_support = 0.02 }\n\tai_will_do = { base = 2 }")
+    decision("TU_VIC_dec_c_requisition", "타라 징발", "Tara Requisition", "타라에서 장정을 징발한다. 인력 20000, 격앙도 +4. 정치력 50, 90일마다.", "Requisition men from Tara. 20000 manpower, fervor +4. 50 PP, every 90 days.",
+             "\tvisible = { has_country_flag = TU_VIC_route_drc }\n\tcost = 50\n\tdays_re_enable = 90\n\tfire_only_once = no\n\tcomplete_effect = { add_manpower = 20000 add_to_variable = { TU_VIC_c_fervor = 4 } }\n\tai_will_do = { base = 1 }")
+    decision("TU_VIC_dec_c_martial_law", "군정 포고", "Martial Decree", "불꽃을 잠시 가라앉힌다. 격앙도 -15, 안정도 +3%. 정치력 40, 120일마다.", "Cool the flame for a while. Fervor -15, stability +3%. 40 PP, every 120 days.",
+             "\tvisible = { has_country_flag = TU_VIC_route_drc }\n\tcost = 40\n\tdays_re_enable = 120\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_c_fervor = -15 } add_stability = 0.03 }\n\tai_will_do = { base = 1 }")
+    event("tu_vic_c.1", "군부의 압박", "Pressure from the Army", "격앙이 가라앉지 않는다. 군부는 더 큰 전쟁을 요구하고, 영지에서는 징발에 지친 목소리가 나온다.",
+          "The fervor will not subside. The army demands a larger war while the estates grow weary of requisitions.", [
+              ("a", "불꽃을 키운다.", "Fan the flame.", ["add_war_support = 0.08", "army_experience = 40", "add_stability = -0.04", "add_to_variable = { TU_VIC_c_fervor = 3 }"], "", 10),
+              ("b", "열기를 식힌다.", "Cool it down.", ["add_to_variable = { TU_VIC_c_fervor = -25 }", "add_stability = 0.03", "add_political_power = -50"], "", 10)])
+    event("tu_vic_c.20", "자줏빛 새벽", "The Purple Dawn", "공작들의 영지는 군정 아래 통합되었고 불꽃은 정점에 이르렀다. 자줏빛 새벽이 밝는다. 타라의 불꽃이 전선 전체를 달군다.",
+          "The estates are united under martial law and the flame is at its peak. The purple dawn breaks. Tara's fire heats the entire front.", [
+              ("a", "불꽃이 새벽을 밝힌다.", "The flame lights the dawn.", [
+                  "remove_ideas = TU_VIC_c_t1", "remove_ideas = TU_VIC_c_t2", "add_ideas = TU_VIC_purple_dawn",
+                  "TU_build_mil_factory = yes", "TU_build_mil_factory = yes", "TU_build_mil_factory = yes", "TU_build_mil_factory = yes", "TU_build_civ_factory = yes", "TU_build_civ_factory = yes",
+                  "add_manpower = 120000", "army_experience = 150", "add_political_power = 200", "add_war_support = 0.15",
+                  "if = { limit = { has_character = TU_VIC_reed_leader } army_experience = 100 add_war_support = 0.10 add_stability = 0.05 }",
+                  "capital_scope = { create_unit = { division = \"division_template = \\\"TU_VIC_windermere_bc\\\" start_experience_factor = 0.7 start_equipment_factor = 1\" owner = VIC count = 4 } }",
+                  "capital_scope = { create_unit = { division = \"division_template = \\\"TU_VIC_wellington_ls\\\" start_experience_factor = 0.7 start_equipment_factor = 1\" owner = VIC count = 2 } }",
+                  "set_country_flag = TU_VIC_dread_ready", loy("wellington", 20), loy("windermere", 20)], "", 10)])
+    idea("TU_VIC_c_t1", "불꽃의 군정 (초기)", "Flame Martial Rule (Early)", "두 곳 이상이 군정 구역이 됐다. 징집 +1%, 공격력 +3%.", "Two or more estates are martial districts. Conscription +1%, attack +3%.",
+         ["conscription = 0.01", "army_attack_factor = 0.03"])
+    idea("TU_VIC_c_t2", "불꽃의 군정 (확산)", "Flame Martial Rule (Spreading)", "네 곳 가까이가 군정 구역이다. 징집 +2%, 공격력 +6%, 경험치 +10%.", "Nearly four estates are martial districts. Conscription +2%, attack +6%, experience +10%.",
+         ["conscription = 0.02", "army_attack_factor = 0.06", "experience_gain_army_factor = 0.10"])
+    idea("TU_VIC_purple_dawn", "자줏빛 새벽", "The Purple Dawn", "불꽃이 전선을 달군다. 공격력 +25%, 방어력 +15%, 경험치 +40%, 징집 +6%, 공장 출력 +15%, 전쟁 지지 +20%, 건설 속도 +15%.",
+         "Flame heats the front. Attack +25%, defence +15%, experience +40%, conscription +6%, factory output +15%, war support +20%, construction +15%.",
+         ["army_attack_factor = 0.25", "army_defence_factor = 0.15", "experience_gain_army_factor = 0.40", "conscription = 0.06", "industrial_capacity_factory = 0.15",
+          "war_support_factor = 0.20", "production_speed_buildings_factor = 0.15"])
+    category("TU_VIC_flame_category", "불꽃의 격앙", "Fervor of the Flame",
+             "자줏빛 불꽃의 격앙도 현황입니다. 전쟁 중에는 매달 오르고 평화로우면 식습니다. 격앙도에 따라 공격력과 경험치가 오르고, §Y60§!을 넘으면 안정도가 깎입니다. 공작 네 명을 숙청하고 격앙도 §Y70§!이면 자줏빛 새벽이 밝습니다.",
+             "Status of the purple flame's fervor. It rises monthly in war and fades in peace. Fervor raises attack and experience, and above §Y60§! it costs stability. Purge four dukes and hold fervor §Y70§! for the Purple Dawn.", "drc", 93)
+
+
 def main():
     est = vic_dukes.estates()
     build_b()
     build_d(est)
+    build_a(est)
+    build_c(est)
     (MOD / "common" / "scripted_effects" / "tu_vic_routes_effects.txt").write_text("# generated by tools/vic_routes.py\n" + "\n".join(EFFECTS), encoding="utf-8")
     (MOD / "common" / "on_actions" / "tu_vic_routes_on_actions.txt").write_text(
         "# generated by tools/vic_routes.py\non_actions = {\n\ton_monthly = {\n\t\teffect = {\n\t\t\tif = {\n\t\t\t\tlimit = { original_tag = VIC }\n"
         + "\n".join("\t\t" + l.replace("\n", "\n\t\t") for l in ONMONTH) + "\n\t\t\t}\n\t\t}\n\t}\n}\n", encoding="utf-8")
     (MOD / "common" / "decisions" / "categories" / "tu_vic_routes_categories.txt").write_text("# generated by tools/vic_routes.py\n" + "\n".join(CATS), encoding="utf-8")
     (MOD / "common" / "decisions" / "tu_vic_routes_decisions.txt").write_text("# generated by tools/vic_routes.py\n" + _group_decisions(), encoding="utf-8")
-    (MOD / "events" / "tu_vic_routes_events.txt").write_text("# generated by tools/vic_routes.py\nadd_namespace = tu_vic_b\nadd_namespace = tu_vic_d\n\n" + "\n".join(EVENTS), encoding="utf-8")
+    (MOD / "events" / "tu_vic_routes_events.txt").write_text("# generated by tools/vic_routes.py\nadd_namespace = tu_vic_b\nadd_namespace = tu_vic_d\nadd_namespace = tu_vic_a\nadd_namespace = tu_vic_c\n\n" + "\n".join(EVENTS), encoding="utf-8")
     (MOD / "common" / "ideas" / "tu_vic_routes_ideas.txt").write_text("# generated by tools/vic_routes.py\nideas = {\n\tcountry = {\n" + "\n".join(IDEAS) + "\n\t}\n}\n", encoding="utf-8")
     (MOD / "common" / "dynamic_modifiers" / "tu_vic_routes_dynamic_modifiers.txt").write_text("# generated by tools/vic_routes.py\n" + "\n".join(DYN), encoding="utf-8")
     (MOD / "localisation" / "korean" / "tu_vic_routes_l_korean.yml").write_bytes(("l_korean:\n # generated by tools/vic_routes.py\n" + "\n".join(LOC_KO) + "\n").encode("utf-8-sig"))
@@ -331,7 +560,7 @@ def main():
     return 0
 
 
-GROUPS = {"TU_VIC_bcouncil_category": ("_b_",), "TU_VIC_dissolve_category": ("_d_",)}
+GROUPS = {"TU_VIC_bcouncil_category": ("_dec_b_",), "TU_VIC_dissolve_category": ("_dec_d_",), "TU_VIC_acourt_category": ("_dec_a_",), "TU_VIC_flame_category": ("_dec_c_",)}
 
 
 def _group_decisions():

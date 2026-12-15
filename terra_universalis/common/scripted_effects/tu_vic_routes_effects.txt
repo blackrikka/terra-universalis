@@ -109,3 +109,99 @@ TU_VIC_route_monthly_par = {
 		country_event = { id = tu_vic_d.20 }
 	}
 }
+
+# 아슬란의 새벽: 처음 한 번
+TU_VIC_route_init_asl = {
+	set_variable = { TU_VIC_a_auth = 20 }
+	set_variable = { TU_VIC_a_absorbed = 0 }
+	set_variable = { TU_VIC_a_fear = 0 }
+	set_variable = { TU_VIC_a_exem = 0 }
+	set_variable = { TU_VIC_a_absorbed_plus = 1 }
+	set_variable = { TU_VIC_a_ind = 0 }
+	set_variable = { TU_VIC_a_conscr = 0 }
+	add_dynamic_modifier = { modifier = TU_VIC_crown_lands }
+}
+
+# 매달: 왕권은 꾸준히 오르고(접수한 공작령이 많을수록 더), 귀족의 불안은 가라앉는다. 불안이 70을 넘으면 귀족의 음모
+TU_VIC_route_monthly_asl = {
+	add_to_variable = { TU_VIC_a_auth = 1 }
+	if = { limit = { check_variable = { TU_VIC_a_absorbed > 2 } } add_to_variable = { TU_VIC_a_auth = 1 } }
+	if = { limit = { check_variable = { TU_VIC_a_absorbed > 5 } } add_to_variable = { TU_VIC_a_auth = 1 } }
+	add_to_variable = { TU_VIC_a_fear = -2 }
+	clamp_variable = { var = TU_VIC_a_auth min = 0 max = 100 }
+	clamp_variable = { var = TU_VIC_a_fear min = 0 max = 100 }
+	clamp_variable = { var = TU_VIC_a_absorbed min = 0 max = 8 }
+	if = {
+		limit = { check_variable = { TU_VIC_a_fear > 69 } NOT = { has_country_flag = TU_VIC_a_plot_cd } }
+		set_country_flag = { flag = TU_VIC_a_plot_cd days = 120 }
+		country_event = { id = tu_vic_a.1 }
+	}
+	if = {
+		limit = { check_variable = { TU_VIC_a_absorbed > 5 } NOT = { has_idea = TU_VIC_a_t2 } NOT = { has_country_flag = TU_VIC_a_absolutism } }
+		remove_ideas = TU_VIC_a_t1
+		add_ideas = TU_VIC_a_t2
+	}
+	else_if = {
+		limit = { check_variable = { TU_VIC_a_absorbed > 2 } NOT = { has_idea = TU_VIC_a_t1 } NOT = { has_idea = TU_VIC_a_t2 } NOT = { has_country_flag = TU_VIC_a_absolutism } }
+		add_ideas = TU_VIC_a_t1
+	}
+	# 후반 대폭발: 여섯 곳 이상 접수하고 왕권 60 이상
+	if = {
+		limit = { check_variable = { TU_VIC_a_absorbed > 5 } check_variable = { TU_VIC_a_auth > 59 } NOT = { has_country_flag = TU_VIC_a_absolutism } }
+		set_country_flag = TU_VIC_a_absolutism
+		country_event = { id = tu_vic_a.20 }
+	}
+}
+
+# 자줏빛 불꽃: 처음 한 번
+TU_VIC_route_init_drc = {
+	set_variable = { TU_VIC_c_fervor = 20 }
+	set_variable = { TU_VIC_c_purged = 0 }
+	set_variable = { TU_VIC_c_att = 0 }
+	set_variable = { TU_VIC_c_exp = 0 }
+	set_variable = { TU_VIC_c_stab = 0 }
+	set_variable = { TU_VIC_c_ind = 0 }
+	set_variable = { TU_VIC_c_conscr = 0 }
+	add_dynamic_modifier = { modifier = TU_VIC_flame_fervor }
+}
+
+# 매달: 전쟁 중이면 격앙도가 오르고 평화로우면 식는다. 격앙도가 모디파이어(공격력, 경험치, 안정도)로 바뀐다
+TU_VIC_route_monthly_drc = {
+	if = { limit = { has_war = yes } add_to_variable = { TU_VIC_c_fervor = 3 } }
+	else = { add_to_variable = { TU_VIC_c_fervor = -2 } }
+	if = { limit = { has_character = TU_VIC_reed_leader } add_to_variable = { TU_VIC_c_fervor = 1 } }
+	clamp_variable = { var = TU_VIC_c_fervor min = 0 max = 100 }
+	clamp_variable = { var = TU_VIC_c_purged min = 0 max = 6 }
+	set_variable = { TU_VIC_c_att = TU_VIC_c_fervor }
+	multiply_variable = { TU_VIC_c_att = 0.0015 }
+	set_variable = { TU_VIC_c_exp = TU_VIC_c_fervor }
+	multiply_variable = { TU_VIC_c_exp = 0.002 }
+	set_variable = { TU_VIC_c_stab = 0 }
+	if = {
+		limit = { check_variable = { TU_VIC_c_fervor > 60 } }
+		set_variable = { TU_VIC_c_stab = TU_VIC_c_fervor }
+		subtract_from_variable = { TU_VIC_c_stab = 60 }
+		multiply_variable = { TU_VIC_c_stab = -0.002 }
+	}
+	# 군부의 압박: 격앙도가 90을 넘으면
+	if = {
+		limit = { check_variable = { TU_VIC_c_fervor > 89 } NOT = { has_country_flag = TU_VIC_c_pressure_cd } }
+		set_country_flag = { flag = TU_VIC_c_pressure_cd days = 150 }
+		country_event = { id = tu_vic_c.1 }
+	}
+	if = {
+		limit = { check_variable = { TU_VIC_c_purged > 3 } NOT = { has_idea = TU_VIC_c_t2 } NOT = { has_country_flag = TU_VIC_c_dawn } }
+		remove_ideas = TU_VIC_c_t1
+		add_ideas = TU_VIC_c_t2
+	}
+	else_if = {
+		limit = { check_variable = { TU_VIC_c_purged > 1 } NOT = { has_idea = TU_VIC_c_t1 } NOT = { has_idea = TU_VIC_c_t2 } NOT = { has_country_flag = TU_VIC_c_dawn } }
+		add_ideas = TU_VIC_c_t1
+	}
+	# 후반 대폭발: 숙청 4건 이상 + 격앙도 70 이상
+	if = {
+		limit = { check_variable = { TU_VIC_c_purged > 3 } check_variable = { TU_VIC_c_fervor > 69 } NOT = { has_country_flag = TU_VIC_c_dawn } }
+		set_country_flag = TU_VIC_c_dawn
+		country_event = { id = tu_vic_c.20 }
+	}
+}

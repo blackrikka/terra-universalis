@@ -14,6 +14,16 @@ on_actions = {
 				if = { limit = { NOT = { has_country_flag = TU_VIC_rt_init_par } } set_country_flag = TU_VIC_rt_init_par TU_VIC_route_init_par = yes }
 				TU_VIC_route_monthly_par = yes
 			}
+			if = {
+				limit = { has_country_flag = TU_VIC_route_asl has_completed_focus = TU_VIC_a1_end }
+				if = { limit = { NOT = { has_country_flag = TU_VIC_rt_init_asl } } set_country_flag = TU_VIC_rt_init_asl TU_VIC_route_init_asl = yes }
+				TU_VIC_route_monthly_asl = yes
+			}
+			if = {
+				limit = { has_country_flag = TU_VIC_route_drc has_completed_focus = TU_VIC_a1_end }
+				if = { limit = { NOT = { has_country_flag = TU_VIC_rt_init_drc } } set_country_flag = TU_VIC_rt_init_drc TU_VIC_route_init_drc = yes }
+				TU_VIC_route_monthly_drc = yes
+			}
 			}
 		}
 	}

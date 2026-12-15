@@ -8943,6 +8943,710 @@ guiTypes = {
 
 	}
 	containerWindowType = {
+		name = "TU_VIC_acourt_status_window"
+		position = { x = 0 y = 0 }
+		size = { width = 100% height = 130 }
+
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_bg"
+			spriteType = "GFX_tu_status_row_full"
+			position = { x = 18 y = 0 }
+		}
+		instantTextBoxType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_label"
+			position = { x = 26 y = 4 }
+			font = "hoi_16mbs"
+			maxWidth = 350
+			maxHeight = 18
+			text = "TU_STATUS_TU_VIC_a_auth_label"
+			format = left
+			fixedsize = yes
+		}
+		instantTextBoxType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_value"
+			position = { x = 380 y = 4 }
+			font = "hoi_16mbs"
+			maxWidth = 100
+			maxHeight = 18
+			text = "TU_STATUS_TU_VIC_a_auth_value"
+			format = right
+			fixedsize = yes
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_e01"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 26 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_f01"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 26 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_e02"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 48 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_f02"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 48 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_e03"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 70 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_f03"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 70 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_e04"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 92 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_f04"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 92 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_e05"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 114 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_f05"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 114 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_e06"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 136 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_f06"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 136 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_e07"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 158 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_f07"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 158 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_e08"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 180 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_f08"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 180 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_e09"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 202 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_f09"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 202 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_e10"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 224 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_f10"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 224 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_e11"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 246 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_f11"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 246 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_e12"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 268 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_f12"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 268 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_e13"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 290 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_f13"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 290 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_e14"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 312 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_f14"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 312 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_e15"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 334 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_f15"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 334 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_e16"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 356 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_f16"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 356 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_e17"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 378 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_f17"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 378 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_e18"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 400 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_f18"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 400 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_e19"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 422 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_f19"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 422 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_e20"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 444 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_f20"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 444 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_t10"
+			spriteType = "GFX_tu_status_tick"
+			position = { x = 69 y = 20 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_t30"
+			spriteType = "GFX_tu_status_tick"
+			position = { x = 156 y = 20 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_t60"
+			spriteType = "GFX_tu_status_tick"
+			position = { x = 288 y = 20 }
+		}
+		instantTextBoxType = {
+			name = "tu_st_vic_acourt_tu_vic_a_auth_tip"
+			position = { x = 18 y = 0 }
+			maxWidth = 470
+			maxHeight = 38
+			text = ""
+			pdx_tooltip = TU_STATUS_TU_VIC_a_auth_tt
+		}
+
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_absorbed_bg"
+			spriteType = "GFX_tu_status_row_half"
+			position = { x = 18 y = 84 }
+		}
+		instantTextBoxType = {
+			name = "tu_st_vic_acourt_tu_vic_a_absorbed_label"
+			position = { x = 26 y = 88 }
+			font = "hoi_16mbs"
+			maxWidth = 146
+			maxHeight = 18
+			text = "TU_STATUS_TU_VIC_a_absorbed_label"
+			format = left
+			fixedsize = yes
+		}
+		instantTextBoxType = {
+			name = "tu_st_vic_acourt_tu_vic_a_absorbed_value"
+			position = { x = 176 y = 88 }
+			font = "hoi_16mbs"
+			maxWidth = 64
+			maxHeight = 18
+			text = "TU_STATUS_TU_VIC_a_absorbed_value"
+			format = right
+			fixedsize = yes
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_absorbed_e01"
+			spriteType = "GFX_tu_status_seg_25"
+			frame = 1
+			position = { x = 26 y = 107 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_absorbed_f01"
+			spriteType = "GFX_tu_status_seg_25"
+			frame = 5
+			position = { x = 26 y = 107 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_absorbed_e02"
+			spriteType = "GFX_tu_status_seg_25"
+			frame = 1
+			position = { x = 53 y = 107 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_absorbed_f02"
+			spriteType = "GFX_tu_status_seg_25"
+			frame = 5
+			position = { x = 53 y = 107 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_absorbed_e03"
+			spriteType = "GFX_tu_status_seg_25"
+			frame = 1
+			position = { x = 80 y = 107 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_absorbed_f03"
+			spriteType = "GFX_tu_status_seg_25"
+			frame = 5
+			position = { x = 80 y = 107 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_absorbed_e04"
+			spriteType = "GFX_tu_status_seg_25"
+			frame = 1
+			position = { x = 107 y = 107 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_absorbed_f04"
+			spriteType = "GFX_tu_status_seg_25"
+			frame = 5
+			position = { x = 107 y = 107 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_absorbed_e05"
+			spriteType = "GFX_tu_status_seg_25"
+			frame = 1
+			position = { x = 134 y = 107 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_absorbed_f05"
+			spriteType = "GFX_tu_status_seg_25"
+			frame = 5
+			position = { x = 134 y = 107 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_absorbed_e06"
+			spriteType = "GFX_tu_status_seg_25"
+			frame = 1
+			position = { x = 161 y = 107 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_absorbed_f06"
+			spriteType = "GFX_tu_status_seg_25"
+			frame = 5
+			position = { x = 161 y = 107 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_absorbed_e07"
+			spriteType = "GFX_tu_status_seg_25"
+			frame = 1
+			position = { x = 188 y = 107 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_absorbed_f07"
+			spriteType = "GFX_tu_status_seg_25"
+			frame = 5
+			position = { x = 188 y = 107 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_absorbed_e08"
+			spriteType = "GFX_tu_status_seg_25"
+			frame = 1
+			position = { x = 215 y = 107 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_absorbed_f08"
+			spriteType = "GFX_tu_status_seg_25"
+			frame = 5
+			position = { x = 215 y = 107 }
+		}
+		instantTextBoxType = {
+			name = "tu_st_vic_acourt_tu_vic_a_absorbed_tip"
+			position = { x = 18 y = 84 }
+			maxWidth = 230
+			maxHeight = 38
+			text = ""
+			pdx_tooltip = TU_STATUS_TU_VIC_a_absorbed_tt
+		}
+
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_bg"
+			spriteType = "GFX_tu_status_row_full"
+			position = { x = 18 y = 42 }
+		}
+		instantTextBoxType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_label"
+			position = { x = 26 y = 46 }
+			font = "hoi_16mbs"
+			maxWidth = 350
+			maxHeight = 18
+			text = "TU_STATUS_TU_VIC_a_fear_label"
+			format = left
+			fixedsize = yes
+		}
+		instantTextBoxType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_value"
+			position = { x = 380 y = 46 }
+			font = "hoi_16mbs"
+			maxWidth = 100
+			maxHeight = 18
+			text = "TU_STATUS_TU_VIC_a_fear_value"
+			format = right
+			fixedsize = yes
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_e01"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 26 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_f01"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 26 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_e02"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 48 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_f02"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 48 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_e03"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 70 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_f03"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 70 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_e04"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 92 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_f04"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 92 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_e05"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 114 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_f05"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 114 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_e06"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 136 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_f06"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 136 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_e07"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 158 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_f07"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 158 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_e08"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 180 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_f08"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 180 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_e09"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 202 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_f09"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 202 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_e10"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 224 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_f10"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 224 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_e11"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 246 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_f11"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 246 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_e12"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 268 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_f12"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 268 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_e13"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 290 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_f13"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 290 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_e14"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 312 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_f14"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 312 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_e15"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 334 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_f15"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 334 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_e16"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 356 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_f16"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 356 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_e17"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 378 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_f17"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 378 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_e18"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 400 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_f18"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 400 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_e19"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 422 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_f19"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 422 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_e20"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 444 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_f20"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 444 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_t70"
+			spriteType = "GFX_tu_status_tick"
+			position = { x = 332 y = 62 }
+		}
+		instantTextBoxType = {
+			name = "tu_st_vic_acourt_tu_vic_a_fear_tip"
+			position = { x = 18 y = 42 }
+			maxWidth = 470
+			maxHeight = 38
+			text = ""
+			pdx_tooltip = TU_STATUS_TU_VIC_a_fear_tt
+		}
+
+	}
+	containerWindowType = {
 		name = "TU_VIC_bcouncil_status_window"
 		position = { x = 0 y = 0 }
 		size = { width = 100% height = 88 }
@@ -14687,6 +15391,412 @@ guiTypes = {
 			maxHeight = 38
 			text = ""
 			pdx_tooltip = TU_STATUS_TU_VIC_influence_fife_tt
+		}
+
+	}
+	containerWindowType = {
+		name = "TU_VIC_flame_status_window"
+		position = { x = 0 y = 0 }
+		size = { width = 100% height = 88 }
+
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_bg"
+			spriteType = "GFX_tu_status_row_full"
+			position = { x = 18 y = 0 }
+		}
+		instantTextBoxType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_label"
+			position = { x = 26 y = 4 }
+			font = "hoi_16mbs"
+			maxWidth = 350
+			maxHeight = 18
+			text = "TU_STATUS_TU_VIC_c_fervor_label"
+			format = left
+			fixedsize = yes
+		}
+		instantTextBoxType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_value"
+			position = { x = 380 y = 4 }
+			font = "hoi_16mbs"
+			maxWidth = 100
+			maxHeight = 18
+			text = "TU_STATUS_TU_VIC_c_fervor_value"
+			format = right
+			fixedsize = yes
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_e01"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 26 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_f01"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 6
+			position = { x = 26 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_e02"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 48 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_f02"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 6
+			position = { x = 48 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_e03"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 70 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_f03"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 6
+			position = { x = 70 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_e04"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 92 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_f04"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 6
+			position = { x = 92 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_e05"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 114 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_f05"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 6
+			position = { x = 114 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_e06"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 136 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_f06"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 6
+			position = { x = 136 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_e07"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 158 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_f07"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 6
+			position = { x = 158 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_e08"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 180 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_f08"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 6
+			position = { x = 180 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_e09"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 202 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_f09"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 6
+			position = { x = 202 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_e10"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 224 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_f10"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 6
+			position = { x = 224 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_e11"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 246 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_f11"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 6
+			position = { x = 246 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_e12"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 268 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_f12"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 6
+			position = { x = 268 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_e13"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 290 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_f13"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 6
+			position = { x = 290 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_e14"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 312 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_f14"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 6
+			position = { x = 312 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_e15"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 334 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_f15"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 6
+			position = { x = 334 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_e16"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 356 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_f16"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 6
+			position = { x = 356 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_e17"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 378 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_f17"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 6
+			position = { x = 378 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_e18"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 400 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_f18"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 6
+			position = { x = 400 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_e19"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 422 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_f19"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 6
+			position = { x = 422 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_e20"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 444 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_f20"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 6
+			position = { x = 444 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_t40"
+			spriteType = "GFX_tu_status_tick"
+			position = { x = 200 y = 20 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_t60"
+			spriteType = "GFX_tu_status_tick"
+			position = { x = 288 y = 20 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_t70"
+			spriteType = "GFX_tu_status_tick"
+			position = { x = 332 y = 20 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_t90"
+			spriteType = "GFX_tu_status_tick"
+			position = { x = 419 y = 20 }
+		}
+		instantTextBoxType = {
+			name = "tu_st_vic_flame_tu_vic_c_fervor_tip"
+			position = { x = 18 y = 0 }
+			maxWidth = 470
+			maxHeight = 38
+			text = ""
+			pdx_tooltip = TU_STATUS_TU_VIC_c_fervor_tt
+		}
+
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_purged_bg"
+			spriteType = "GFX_tu_status_row_half"
+			position = { x = 18 y = 42 }
+		}
+		instantTextBoxType = {
+			name = "tu_st_vic_flame_tu_vic_c_purged_label"
+			position = { x = 26 y = 46 }
+			font = "hoi_16mbs"
+			maxWidth = 146
+			maxHeight = 18
+			text = "TU_STATUS_TU_VIC_c_purged_label"
+			format = left
+			fixedsize = yes
+		}
+		instantTextBoxType = {
+			name = "tu_st_vic_flame_tu_vic_c_purged_value"
+			position = { x = 176 y = 46 }
+			font = "hoi_16mbs"
+			maxWidth = 64
+			maxHeight = 18
+			text = "TU_STATUS_TU_VIC_c_purged_value"
+			format = right
+			fixedsize = yes
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_purged_e01"
+			spriteType = "GFX_tu_status_seg_34"
+			frame = 1
+			position = { x = 26 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_purged_f01"
+			spriteType = "GFX_tu_status_seg_34"
+			frame = 5
+			position = { x = 26 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_purged_e02"
+			spriteType = "GFX_tu_status_seg_34"
+			frame = 1
+			position = { x = 62 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_purged_f02"
+			spriteType = "GFX_tu_status_seg_34"
+			frame = 5
+			position = { x = 62 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_purged_e03"
+			spriteType = "GFX_tu_status_seg_34"
+			frame = 1
+			position = { x = 98 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_purged_f03"
+			spriteType = "GFX_tu_status_seg_34"
+			frame = 5
+			position = { x = 98 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_purged_e04"
+			spriteType = "GFX_tu_status_seg_34"
+			frame = 1
+			position = { x = 134 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_purged_f04"
+			spriteType = "GFX_tu_status_seg_34"
+			frame = 5
+			position = { x = 134 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_purged_e05"
+			spriteType = "GFX_tu_status_seg_34"
+			frame = 1
+			position = { x = 170 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_purged_f05"
+			spriteType = "GFX_tu_status_seg_34"
+			frame = 5
+			position = { x = 170 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_purged_e06"
+			spriteType = "GFX_tu_status_seg_34"
+			frame = 1
+			position = { x = 206 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_flame_tu_vic_c_purged_f06"
+			spriteType = "GFX_tu_status_seg_34"
+			frame = 5
+			position = { x = 206 y = 65 }
+		}
+		instantTextBoxType = {
+			name = "tu_st_vic_flame_tu_vic_c_purged_tip"
+			position = { x = 18 y = 42 }
+			maxWidth = 230
+			maxHeight = 38
+			text = ""
+			pdx_tooltip = TU_STATUS_TU_VIC_c_purged_tt
 		}
 
 	}
