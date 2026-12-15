@@ -730,6 +730,106 @@ scripted_gui = {
 			tu_st_sir_families_tu_sir_saluzzo_f20_visible = { check_variable = { TU_SIR_saluzzo > 97.5 } }
 		}
 	}
+	TU_VIC_bcouncil_status_ui = {
+		context_type = decision_category
+		window_name = "TU_VIC_bcouncil_status_window"
+		triggers = {
+			tu_st_vic_bcouncil_tu_vic_b_stance_f01_visible = { check_variable = { TU_VIC_b_stance > 2.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_stance_f02_visible = { check_variable = { TU_VIC_b_stance > 7.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_stance_f03_visible = { check_variable = { TU_VIC_b_stance > 12.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_stance_f04_visible = { check_variable = { TU_VIC_b_stance > 17.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_stance_f05_visible = { check_variable = { TU_VIC_b_stance > 22.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_stance_f06_visible = { check_variable = { TU_VIC_b_stance > 27.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_stance_f07_visible = { check_variable = { TU_VIC_b_stance > 32.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_stance_f08_visible = { check_variable = { TU_VIC_b_stance > 37.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_stance_f09_visible = { check_variable = { TU_VIC_b_stance > 42.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_stance_f10_visible = { check_variable = { TU_VIC_b_stance > 47.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_stance_f11_visible = { check_variable = { TU_VIC_b_stance > 52.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_stance_f12_visible = { check_variable = { TU_VIC_b_stance > 57.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_stance_f13_visible = { check_variable = { TU_VIC_b_stance > 62.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_stance_f14_visible = { check_variable = { TU_VIC_b_stance > 67.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_stance_f15_visible = { check_variable = { TU_VIC_b_stance > 72.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_stance_f16_visible = { check_variable = { TU_VIC_b_stance > 77.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_stance_f17_visible = { check_variable = { TU_VIC_b_stance > 82.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_stance_f18_visible = { check_variable = { TU_VIC_b_stance > 87.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_stance_f19_visible = { check_variable = { TU_VIC_b_stance > 92.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_stance_f20_visible = { check_variable = { TU_VIC_b_stance > 97.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_laws_f01_visible = { check_variable = { TU_VIC_b_laws > 0.3 } }
+			tu_st_vic_bcouncil_tu_vic_b_laws_f02_visible = { check_variable = { TU_VIC_b_laws > 0.9 } }
+			tu_st_vic_bcouncil_tu_vic_b_laws_f03_visible = { check_variable = { TU_VIC_b_laws > 1.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_laws_f04_visible = { check_variable = { TU_VIC_b_laws > 2.1 } }
+			tu_st_vic_bcouncil_tu_vic_b_laws_f05_visible = { check_variable = { TU_VIC_b_laws > 2.7 } }
+			tu_st_vic_bcouncil_tu_vic_b_laws_f06_visible = { check_variable = { TU_VIC_b_laws > 3.3 } }
+			tu_st_vic_bcouncil_tu_vic_b_laws_f07_visible = { check_variable = { TU_VIC_b_laws > 3.9 } }
+			tu_st_vic_bcouncil_tu_vic_b_laws_f08_visible = { check_variable = { TU_VIC_b_laws > 4.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_laws_f09_visible = { check_variable = { TU_VIC_b_laws > 5.1 } }
+			tu_st_vic_bcouncil_tu_vic_b_laws_f10_visible = { check_variable = { TU_VIC_b_laws > 5.7 } }
+			tu_st_vic_bcouncil_tu_vic_b_laws_f11_visible = { check_variable = { TU_VIC_b_laws > 6.3 } }
+			tu_st_vic_bcouncil_tu_vic_b_laws_f12_visible = { check_variable = { TU_VIC_b_laws > 6.9 } }
+			tu_st_vic_bcouncil_tu_vic_b_laws_f13_visible = { check_variable = { TU_VIC_b_laws > 7.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_laws_f14_visible = { check_variable = { TU_VIC_b_laws > 8.1 } }
+			tu_st_vic_bcouncil_tu_vic_b_laws_f15_visible = { check_variable = { TU_VIC_b_laws > 8.7 } }
+			tu_st_vic_bcouncil_tu_vic_b_laws_f16_visible = { check_variable = { TU_VIC_b_laws > 9.3 } }
+			tu_st_vic_bcouncil_tu_vic_b_laws_f17_visible = { check_variable = { TU_VIC_b_laws > 9.9 } }
+			tu_st_vic_bcouncil_tu_vic_b_laws_f18_visible = { check_variable = { TU_VIC_b_laws > 10.5 } }
+			tu_st_vic_bcouncil_tu_vic_b_laws_f19_visible = { check_variable = { TU_VIC_b_laws > 11.1 } }
+			tu_st_vic_bcouncil_tu_vic_b_laws_f20_visible = { check_variable = { TU_VIC_b_laws > 11.7 } }
+		}
+	}
+	TU_VIC_dissolve_status_ui = {
+		context_type = decision_category
+		window_name = "TU_VIC_dissolve_status_window"
+		triggers = {
+			tu_st_vic_dissolve_tu_vic_d_fervor_f01_visible = { check_variable = { TU_VIC_d_fervor > 2.5 } }
+			tu_st_vic_dissolve_tu_vic_d_fervor_f02_visible = { check_variable = { TU_VIC_d_fervor > 7.5 } }
+			tu_st_vic_dissolve_tu_vic_d_fervor_f03_visible = { check_variable = { TU_VIC_d_fervor > 12.5 } }
+			tu_st_vic_dissolve_tu_vic_d_fervor_f04_visible = { check_variable = { TU_VIC_d_fervor > 17.5 } }
+			tu_st_vic_dissolve_tu_vic_d_fervor_f05_visible = { check_variable = { TU_VIC_d_fervor > 22.5 } }
+			tu_st_vic_dissolve_tu_vic_d_fervor_f06_visible = { check_variable = { TU_VIC_d_fervor > 27.5 } }
+			tu_st_vic_dissolve_tu_vic_d_fervor_f07_visible = { check_variable = { TU_VIC_d_fervor > 32.5 } }
+			tu_st_vic_dissolve_tu_vic_d_fervor_f08_visible = { check_variable = { TU_VIC_d_fervor > 37.5 } }
+			tu_st_vic_dissolve_tu_vic_d_fervor_f09_visible = { check_variable = { TU_VIC_d_fervor > 42.5 } }
+			tu_st_vic_dissolve_tu_vic_d_fervor_f10_visible = { check_variable = { TU_VIC_d_fervor > 47.5 } }
+			tu_st_vic_dissolve_tu_vic_d_fervor_f11_visible = { check_variable = { TU_VIC_d_fervor > 52.5 } }
+			tu_st_vic_dissolve_tu_vic_d_fervor_f12_visible = { check_variable = { TU_VIC_d_fervor > 57.5 } }
+			tu_st_vic_dissolve_tu_vic_d_fervor_f13_visible = { check_variable = { TU_VIC_d_fervor > 62.5 } }
+			tu_st_vic_dissolve_tu_vic_d_fervor_f14_visible = { check_variable = { TU_VIC_d_fervor > 67.5 } }
+			tu_st_vic_dissolve_tu_vic_d_fervor_f15_visible = { check_variable = { TU_VIC_d_fervor > 72.5 } }
+			tu_st_vic_dissolve_tu_vic_d_fervor_f16_visible = { check_variable = { TU_VIC_d_fervor > 77.5 } }
+			tu_st_vic_dissolve_tu_vic_d_fervor_f17_visible = { check_variable = { TU_VIC_d_fervor > 82.5 } }
+			tu_st_vic_dissolve_tu_vic_d_fervor_f18_visible = { check_variable = { TU_VIC_d_fervor > 87.5 } }
+			tu_st_vic_dissolve_tu_vic_d_fervor_f19_visible = { check_variable = { TU_VIC_d_fervor > 92.5 } }
+			tu_st_vic_dissolve_tu_vic_d_fervor_f20_visible = { check_variable = { TU_VIC_d_fervor > 97.5 } }
+			tu_st_vic_dissolve_tu_vic_d_dissolved_f01_visible = { check_variable = { TU_VIC_d_dissolved > 0.5 } }
+			tu_st_vic_dissolve_tu_vic_d_dissolved_f02_visible = { check_variable = { TU_VIC_d_dissolved > 1.5 } }
+			tu_st_vic_dissolve_tu_vic_d_dissolved_f03_visible = { check_variable = { TU_VIC_d_dissolved > 2.5 } }
+			tu_st_vic_dissolve_tu_vic_d_dissolved_f04_visible = { check_variable = { TU_VIC_d_dissolved > 3.5 } }
+			tu_st_vic_dissolve_tu_vic_d_dissolved_f05_visible = { check_variable = { TU_VIC_d_dissolved > 4.5 } }
+			tu_st_vic_dissolve_tu_vic_d_dissolved_f06_visible = { check_variable = { TU_VIC_d_dissolved > 5.5 } }
+			tu_st_vic_dissolve_tu_vic_d_dissolved_f07_visible = { check_variable = { TU_VIC_d_dissolved > 6.5 } }
+			tu_st_vic_dissolve_tu_vic_d_dissolved_f08_visible = { check_variable = { TU_VIC_d_dissolved > 7.5 } }
+			tu_st_vic_dissolve_tu_vic_d_reaction_f01_visible = { check_variable = { TU_VIC_d_reaction > 2.5 } }
+			tu_st_vic_dissolve_tu_vic_d_reaction_f02_visible = { check_variable = { TU_VIC_d_reaction > 7.5 } }
+			tu_st_vic_dissolve_tu_vic_d_reaction_f03_visible = { check_variable = { TU_VIC_d_reaction > 12.5 } }
+			tu_st_vic_dissolve_tu_vic_d_reaction_f04_visible = { check_variable = { TU_VIC_d_reaction > 17.5 } }
+			tu_st_vic_dissolve_tu_vic_d_reaction_f05_visible = { check_variable = { TU_VIC_d_reaction > 22.5 } }
+			tu_st_vic_dissolve_tu_vic_d_reaction_f06_visible = { check_variable = { TU_VIC_d_reaction > 27.5 } }
+			tu_st_vic_dissolve_tu_vic_d_reaction_f07_visible = { check_variable = { TU_VIC_d_reaction > 32.5 } }
+			tu_st_vic_dissolve_tu_vic_d_reaction_f08_visible = { check_variable = { TU_VIC_d_reaction > 37.5 } }
+			tu_st_vic_dissolve_tu_vic_d_reaction_f09_visible = { check_variable = { TU_VIC_d_reaction > 42.5 } }
+			tu_st_vic_dissolve_tu_vic_d_reaction_f10_visible = { check_variable = { TU_VIC_d_reaction > 47.5 } }
+			tu_st_vic_dissolve_tu_vic_d_reaction_f11_visible = { check_variable = { TU_VIC_d_reaction > 52.5 } }
+			tu_st_vic_dissolve_tu_vic_d_reaction_f12_visible = { check_variable = { TU_VIC_d_reaction > 57.5 } }
+			tu_st_vic_dissolve_tu_vic_d_reaction_f13_visible = { check_variable = { TU_VIC_d_reaction > 62.5 } }
+			tu_st_vic_dissolve_tu_vic_d_reaction_f14_visible = { check_variable = { TU_VIC_d_reaction > 67.5 } }
+			tu_st_vic_dissolve_tu_vic_d_reaction_f15_visible = { check_variable = { TU_VIC_d_reaction > 72.5 } }
+			tu_st_vic_dissolve_tu_vic_d_reaction_f16_visible = { check_variable = { TU_VIC_d_reaction > 77.5 } }
+			tu_st_vic_dissolve_tu_vic_d_reaction_f17_visible = { check_variable = { TU_VIC_d_reaction > 82.5 } }
+			tu_st_vic_dissolve_tu_vic_d_reaction_f18_visible = { check_variable = { TU_VIC_d_reaction > 87.5 } }
+			tu_st_vic_dissolve_tu_vic_d_reaction_f19_visible = { check_variable = { TU_VIC_d_reaction > 92.5 } }
+			tu_st_vic_dissolve_tu_vic_d_reaction_f20_visible = { check_variable = { TU_VIC_d_reaction > 97.5 } }
+		}
+	}
 	TU_VIC_dukes_status_ui = {
 		context_type = decision_category
 		window_name = "TU_VIC_dukes_status_window"

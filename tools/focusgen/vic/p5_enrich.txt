@@ -26,6 +26,7 @@
 			add_to_variable = { TU_VIC_loyalty_stafford = 4 }
 			add_to_variable = { TU_VIC_loyalty_fife = 4 }
 			add_ideas = TU_VIC_iron_blood_oath
+			add_to_variable = { TU_VIC_b_stance = 10 }
 		}
 	}
 	focus = {
@@ -74,6 +75,7 @@
 			add_to_variable = { TU_VIC_influence_wellington = 8 }
 			add_to_variable = { TU_VIC_loyalty_caster = -4 }
 			army_experience = 30
+			add_to_variable = { TU_VIC_b_stance = 4 }
 		}
 	}
 	focus = {
@@ -151,6 +153,7 @@
 			add_to_variable = { TU_VIC_loyalty_stafford = 3 }
 			add_to_variable = { TU_VIC_loyalty_fife = 3 }
 			add_political_power = 50
+			add_to_variable = { TU_VIC_b_stance = 6 }
 		}
 	}
 	focus = {
@@ -176,6 +179,7 @@
 			add_to_variable = { TU_VIC_influence_abercorn = 10 }
 			add_political_power = 100
 			add_stability = 0.03
+			add_to_variable = { TU_VIC_b_stance = 8 }
 		}
 	}
 	focus = {
@@ -603,6 +607,7 @@
 			add_to_variable = { TU_VIC_influence_godolphin = 10 }
 			add_command_power = 10
 			add_ideas = TU_VIC_corps_revolution
+			add_to_variable = { TU_VIC_d_fervor = 10 }
 		}
 	}
 	focus = {
@@ -626,6 +631,7 @@
 			add_tech_bonus = { name = TU_VIC_par_rhodes_pact bonus = 0.5 uses = 1 category = tu_oripathy_tech }
 			if = { limit = { country_exists = RHO NOT = { has_war_with = RHO } } RHO = { add_opinion_modifier = { target = VIC modifier = TU_dip_trade } } }
 			add_political_power = 40
+			add_to_variable = { TU_VIC_d_fervor = 8 }
 		}
 	}
 	focus = {
@@ -674,6 +680,7 @@
 			add_to_variable = { TU_VIC_influence_caster = -6 }
 			add_to_variable = { TU_VIC_loyalty_caster = -3 }
 			add_political_power = 50
+			add_to_variable = { TU_VIC_d_fervor = 10 }
 		}
 	}
 	focus = {
@@ -698,6 +705,7 @@
 			add_stability = 0.05
 			add_political_power = 75
 			add_to_variable = { TU_VIC_loyalty_stafford = 8 }
+			add_to_variable = { TU_VIC_d_fervor = 6 }
 		}
 	}
 	focus = {
@@ -744,6 +752,7 @@
 			add_tech_bonus = { name = TU_VIC_par_shard_dismantle bonus = 1.0 uses = 1 category = tu_originium_tech category = tu_oripathy_tech }
 			add_stability = 0.03
 			add_to_variable = { TU_VIC_influence_godolphin = 8 }
+			add_to_variable = { TU_VIC_d_fervor = 6 }
 		}
 	}
 	focus = {

@@ -3,6 +3,7 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_support_caster = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = VIC }
+		visible = { NOT = { has_country_flag = TU_VIC_dissolved_caster } }
 		cost = 40
 		days_re_enable = 90
 		fire_only_once = no
@@ -13,7 +14,7 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_appease_caster = {
 		icon = GFX_decision_generic_fundraising
 		allowed = { original_tag = VIC }
-		visible = { check_variable = { TU_VIC_loyalty_caster < 55 } }
+		visible = { check_variable = { TU_VIC_loyalty_caster < 55 } NOT = { has_country_flag = TU_VIC_dissolved_caster } }
 		cost = 25
 		days_re_enable = 60
 		fire_only_once = no
@@ -24,6 +25,7 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_support_wellington = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = VIC }
+		visible = { NOT = { has_country_flag = TU_VIC_dissolved_wellington } }
 		cost = 40
 		days_re_enable = 90
 		fire_only_once = no
@@ -34,7 +36,7 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_appease_wellington = {
 		icon = GFX_decision_generic_fundraising
 		allowed = { original_tag = VIC }
-		visible = { check_variable = { TU_VIC_loyalty_wellington < 55 } }
+		visible = { check_variable = { TU_VIC_loyalty_wellington < 55 } NOT = { has_country_flag = TU_VIC_dissolved_wellington } }
 		cost = 25
 		days_re_enable = 60
 		fire_only_once = no
@@ -45,6 +47,7 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_support_windermere = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = VIC }
+		visible = { NOT = { has_country_flag = TU_VIC_dissolved_windermere } }
 		cost = 40
 		days_re_enable = 90
 		fire_only_once = no
@@ -55,7 +58,7 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_appease_windermere = {
 		icon = GFX_decision_generic_fundraising
 		allowed = { original_tag = VIC }
-		visible = { check_variable = { TU_VIC_loyalty_windermere < 55 } }
+		visible = { check_variable = { TU_VIC_loyalty_windermere < 55 } NOT = { has_country_flag = TU_VIC_dissolved_windermere } }
 		cost = 25
 		days_re_enable = 60
 		fire_only_once = no
@@ -66,6 +69,7 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_support_godolphin = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = VIC }
+		visible = { NOT = { has_country_flag = TU_VIC_dissolved_godolphin } }
 		cost = 40
 		days_re_enable = 90
 		fire_only_once = no
@@ -76,7 +80,7 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_appease_godolphin = {
 		icon = GFX_decision_generic_fundraising
 		allowed = { original_tag = VIC }
-		visible = { check_variable = { TU_VIC_loyalty_godolphin < 55 } }
+		visible = { check_variable = { TU_VIC_loyalty_godolphin < 55 } NOT = { has_country_flag = TU_VIC_dissolved_godolphin } }
 		cost = 25
 		days_re_enable = 60
 		fire_only_once = no
@@ -87,6 +91,7 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_support_normandy = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = VIC }
+		visible = { NOT = { has_country_flag = TU_VIC_dissolved_normandy } }
 		cost = 40
 		days_re_enable = 90
 		fire_only_once = no
@@ -97,7 +102,7 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_appease_normandy = {
 		icon = GFX_decision_generic_fundraising
 		allowed = { original_tag = VIC }
-		visible = { check_variable = { TU_VIC_loyalty_normandy < 55 } }
+		visible = { check_variable = { TU_VIC_loyalty_normandy < 55 } NOT = { has_country_flag = TU_VIC_dissolved_normandy } }
 		cost = 25
 		days_re_enable = 60
 		fire_only_once = no
@@ -108,6 +113,7 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_support_abercorn = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = VIC }
+		visible = { NOT = { has_country_flag = TU_VIC_dissolved_abercorn } }
 		cost = 40
 		days_re_enable = 90
 		fire_only_once = no
@@ -118,7 +124,7 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_appease_abercorn = {
 		icon = GFX_decision_generic_fundraising
 		allowed = { original_tag = VIC }
-		visible = { check_variable = { TU_VIC_loyalty_abercorn < 55 } }
+		visible = { check_variable = { TU_VIC_loyalty_abercorn < 55 } NOT = { has_country_flag = TU_VIC_dissolved_abercorn } }
 		cost = 25
 		days_re_enable = 60
 		fire_only_once = no
@@ -129,6 +135,7 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_support_stafford = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = VIC }
+		visible = { NOT = { has_country_flag = TU_VIC_dissolved_stafford } }
 		cost = 40
 		days_re_enable = 90
 		fire_only_once = no
@@ -139,7 +146,7 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_appease_stafford = {
 		icon = GFX_decision_generic_fundraising
 		allowed = { original_tag = VIC }
-		visible = { check_variable = { TU_VIC_loyalty_stafford < 55 } }
+		visible = { check_variable = { TU_VIC_loyalty_stafford < 55 } NOT = { has_country_flag = TU_VIC_dissolved_stafford } }
 		cost = 25
 		days_re_enable = 60
 		fire_only_once = no
@@ -150,6 +157,7 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_support_fife = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = VIC }
+		visible = { NOT = { has_country_flag = TU_VIC_dissolved_fife } }
 		cost = 40
 		days_re_enable = 90
 		fire_only_once = no
@@ -160,7 +168,7 @@ TU_VIC_dukes_category = {
 	TU_VIC_dec_appease_fife = {
 		icon = GFX_decision_generic_fundraising
 		allowed = { original_tag = VIC }
-		visible = { check_variable = { TU_VIC_loyalty_fife < 55 } }
+		visible = { check_variable = { TU_VIC_loyalty_fife < 55 } NOT = { has_country_flag = TU_VIC_dissolved_fife } }
 		cost = 25
 		days_re_enable = 60
 		fire_only_once = no

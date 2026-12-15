@@ -186,6 +186,7 @@ TU_VIC_shard_category = {
         out.append("""	TU_VIC_dec_support_%(d)s = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = VIC }
+		visible = { NOT = { has_country_flag = TU_VIC_dissolved_%(d)s } }
 		cost = 40
 		days_re_enable = 90
 		fire_only_once = no
@@ -196,7 +197,7 @@ TU_VIC_shard_category = {
 	TU_VIC_dec_appease_%(d)s = {
 		icon = GFX_decision_generic_fundraising
 		allowed = { original_tag = VIC }
-		visible = { check_variable = { TU_VIC_loyalty_%(d)s < 55 } }
+		visible = { check_variable = { TU_VIC_loyalty_%(d)s < 55 } NOT = { has_country_flag = TU_VIC_dissolved_%(d)s } }
 		cost = 25
 		days_re_enable = 60
 		fire_only_once = no
