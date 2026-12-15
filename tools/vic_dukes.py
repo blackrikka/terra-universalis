@@ -113,7 +113,7 @@ def effects(est):
         m += ["\tclamp_variable = { var = TU_VIC_loyalty_%s min = 0 max = 100 }" % d,
               "\tclamp_variable = { var = TU_VIC_influence_%s min = 0 max = 100 }" % d,
               "\t# 파편이 절반을 넘으면 공작들은 흔들린다",
-              "\tif = { limit = { NOT = { controls_state = 117 } check_variable = { TU_VIC_shard > 49 } } add_to_variable = { TU_VIC_loyalty_%s = -1 } }" % d,
+              "\tif = { limit = { NOT = { TU_VIC_londinium_free = yes } check_variable = { TU_VIC_shard > 49 } } add_to_variable = { TU_VIC_loyalty_%s = -1 } }" % d,
               "\tif = {", "\t\tlimit = { check_variable = { TU_VIC_loyalty_%s < %d } }" % (d, LOYAL_MIN),
               "\t\tadd_to_variable = { TU_VIC_duke_ind = %.4f }" % (-0.5 * est[d][1]),
               "\t\tadd_to_variable = { TU_VIC_duke_stab = -0.02 }",
@@ -126,7 +126,7 @@ def effects(est):
               "\t\tset_division_template_lock = { division_template = \"%s\" is_locked = yes }" % tpl, "\t}",
               "\telse = {", "\t\tset_division_template_lock = { division_template = \"%s\" is_locked = no }" % tpl, "\t}"]
     m += ["\t# 파편 (론디니움을 되찾으면 멈춘다)",
-          "\tif = {", "\t\tlimit = { NOT = { controls_state = %d } NOT = { has_country_flag = TU_VIC_shard_fired } NOT = { has_completed_focus = TU_VIC_a1_end } }" % LONDINIUM,
+          "\tif = {", "\t\tlimit = { NOT = { TU_VIC_londinium_free = yes } NOT = { has_country_flag = TU_VIC_shard_fired } NOT = { has_completed_focus = TU_VIC_a1_end } }",
           "\t\tadd_to_variable = { TU_VIC_shard = %d }" % SHARD_MONTHLY,
           "\t\tclamp_variable = { var = TU_VIC_shard min = 0 max = 100 }", "\t}", "}"]
     L.append("\n".join(m))
@@ -145,7 +145,7 @@ TU_VIC_appease_%(d)s = {
 	# 파편 활성도를 N% 늦추고 미션 시간을 6일 x N 만큼 늘린다 (600일 = 100%)
 	if = {
 		limit = {
-			NOT = { controls_state = 117 }
+			NOT = { TU_VIC_londinium_free = yes }
 			NOT = { has_country_flag = TU_VIC_shard_fired }
 			NOT = { has_completed_focus = TU_VIC_a1_end }
 		}
@@ -252,7 +252,7 @@ TU_VIC_shard_category = {
 		days_mission_timeout = %(days)d
 		is_good = no
 		fire_only_once = yes
-		cancel_trigger = { OR = { controls_state = %(lon)d has_completed_focus = TU_VIC_a1_end } }
+		cancel_trigger = { OR = { TU_VIC_londinium_free = yes has_completed_focus = TU_VIC_a1_end } }
 		timeout_effect = { TU_VIC_shard_fire = yes }
 		ai_will_do = { base = 0 }
 	}
@@ -260,7 +260,7 @@ TU_VIC_shard_category = {
 	TU_VIC_dec_shard_corps = {
 		icon = GFX_decision_generic_intelligence_operation
 		allowed = { original_tag = VIC }
-		visible = { NOT = { controls_state = %(lon)d } NOT = { has_country_flag = TU_VIC_shard_fired } NOT = { has_completed_focus = TU_VIC_a1_end } }
+		visible = { NOT = { TU_VIC_londinium_free = yes } NOT = { has_country_flag = TU_VIC_shard_fired } NOT = { has_completed_focus = TU_VIC_a1_end } }
 		available = {
 			command_power > 19
 			has_equipment = { infantry_equipment > 999 }
@@ -279,7 +279,7 @@ TU_VIC_shard_category = {
 	TU_VIC_dec_shard_rhodes = {
 		icon = GFX_decision_generic_operation
 		allowed = { original_tag = VIC }
-		visible = { NOT = { controls_state = %(lon)d } NOT = { has_country_flag = TU_VIC_shard_fired } NOT = { has_completed_focus = TU_VIC_a1_end } country_exists = RHO }
+		visible = { NOT = { TU_VIC_londinium_free = yes } NOT = { has_country_flag = TU_VIC_shard_fired } NOT = { has_completed_focus = TU_VIC_a1_end } country_exists = RHO }
 		available = {
 			country_exists = RHO
 			NOT = { has_war_with = RHO }
@@ -300,7 +300,7 @@ TU_VIC_shard_category = {
 	TU_VIC_dec_shard_sabotage = {
 		icon = GFX_decision_generic_police_action
 		allowed = { original_tag = VIC }
-		visible = { NOT = { controls_state = %(lon)d } NOT = { has_country_flag = TU_VIC_shard_fired } NOT = { has_completed_focus = TU_VIC_a1_end } }
+		visible = { NOT = { TU_VIC_londinium_free = yes } NOT = { has_country_flag = TU_VIC_shard_fired } NOT = { has_completed_focus = TU_VIC_a1_end } }
 		available = { command_power > 39 check_variable = { TU_VIC_shard > 39 } }
 		cost = 50
 		days_re_enable = 180

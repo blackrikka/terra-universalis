@@ -83,14 +83,14 @@ ACT1 = [
      "Raise forts and supply lines around Londinium. Open to whichever emphasis you chose.", 10,
      [["a1_noble_council", "a1_reform_rhodes", "a1_tara_envoy"]], [], ["TU_build_forts_2 = yes", "army_experience = 25", "add_command_power = 10"],
      "GFX_goal_generic_construct_infrastructure", []),
-    ("a1_shard_stop", "파편 저지 작전", "Operation: Halt the Shard", "론디니움 탈환 작전을 연다. 카즈델을 상대로 파편을 늦춘다. 카즈델이 론디니움을 점거 중이고 아직 전쟁 중이 아니면 론디니움 탈환 전쟁 목표를 얻는다.",
+    ("a1_shard_stop", "파편 저지 작전", "Operation: Halt the Shard", "론디니움 탈환 작전을 연다. 카즈델을 상대로 파편을 늦춘다. 카즈델이 론디니움을 점거 중이고 아직 전쟁 중이 아니면 론디니움 탈환 전쟁 목표를 얻는다. 전쟁을 원하지 않으면 파편 디시전 분류의 \"론디니움 봉기 지원\" 또는 \"론디니움 반환 협상\"으로 되찾을 수 있다.",
      "Launch the operation to retake Londinium. Slow the Shard and gain a war goal for Londinium if Kazdel still controls the city and is at peace with Victoria.", 10, ["a1_siege"], [],
      [SLOW, SLOW, "army_experience = 25", "if = { limit = { 117 = { is_controlled_by = KZD } NOT = { has_war_with = KZD } } create_wargoal = { type = take_state_focus target = KZD generator = { 117 } } }"],
      "GFX_goal_generic_major_war", []),
-    ("a1_end", "사변의 종결", "End of the Londinium Incident", "론디니움을 되찾았거나 파편이 발동한 뒤에 찍을 수 있다. 파편이 발동했다면 살카즈의 용광로가 열린다. 수도를 지켜 냈다면 공작 세력의 영향력에 따라 다음 정부를 정한다.",
-     "Available once Londinium is retaken or the Shard has fired. The Sarkaz Crucible opens if the Shard fired. Otherwise, the ducal factions decide the next government.", 5, ["a1_shard_stop"], [],
+    ("a1_end", "사변의 종결", "End of the Londinium Incident", "론디니움을 되찾았거나(전쟁뿐 아니라 파편 디시전 분류의 봉기 지원·반환 협상으로도 가능) 파편이 발동한 뒤에 찍을 수 있다. 파편이 발동했다면 살카즈의 용광로가 열린다. 수도를 지켜 냈다면 공작 세력의 영향력에 따라 다음 정부를 정한다.",
+     "Available once Londinium is retaken (by war, or peacefully through the uprising and negotiation decisions in the Shard category) or the Shard has fired. The Sarkaz Crucible opens if the Shard fired. Otherwise, the ducal factions decide the next government.", 5, ["a1_shard_stop"], [],
      ["remove_ideas = TU_VIC_red_fog", "if = { limit = { NOT = { has_country_flag = TU_VIC_shard_fired } } set_variable = { TU_VIC_shard = 0 } }", "country_event = { id = tu_vic_ev.41 }"], "GFX_goal_generic_neutrality_focus",
-     ["OR = { controls_state = 117 has_country_flag = TU_VIC_shard_fired }"]),
+     ["OR = { TU_VIC_londinium_free = yes has_country_flag = TU_VIC_shard_fired }"]),
 ]
 
 # 카즈델 강탈 루트 (배드엔딩 분기에서 되살아나는 길)

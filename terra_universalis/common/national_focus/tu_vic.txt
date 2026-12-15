@@ -358,7 +358,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		available = {
-			OR = { controls_state = 117 has_country_flag = TU_VIC_shard_fired }
+			OR = { TU_VIC_londinium_free = yes has_country_flag = TU_VIC_shard_fired }
 		}
 
 		ai_will_do = {
@@ -445,7 +445,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		available = {
-			controls_state = 117
+			TU_VIC_londinium_free = yes
 		}
 
 		completion_reward = {
@@ -2432,7 +2432,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		available = { controls_state = 117 }
+		available = { TU_VIC_londinium_free = yes }
 
 		completion_reward = {
 			country_event = { id = tu_vic_ev.10 }
@@ -2474,7 +2474,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
-		available = { controls_state = 117 }
+		available = { TU_VIC_londinium_free = yes }
 
 		completion_reward = {
 			add_ideas = TU_VIC_exp_londinium_vow

@@ -250,7 +250,7 @@ TU_VIC_shard_category = {
 		days_mission_timeout = 600
 		is_good = no
 		fire_only_once = yes
-		cancel_trigger = { OR = { controls_state = 117 has_completed_focus = TU_VIC_a1_end } }
+		cancel_trigger = { OR = { TU_VIC_londinium_free = yes has_completed_focus = TU_VIC_a1_end } }
 		timeout_effect = { TU_VIC_shard_fire = yes }
 		ai_will_do = { base = 0 }
 	}
@@ -258,7 +258,7 @@ TU_VIC_shard_category = {
 	TU_VIC_dec_shard_corps = {
 		icon = GFX_decision_generic_intelligence_operation
 		allowed = { original_tag = VIC }
-		visible = { NOT = { controls_state = 117 } NOT = { has_country_flag = TU_VIC_shard_fired } NOT = { has_completed_focus = TU_VIC_a1_end } }
+		visible = { NOT = { TU_VIC_londinium_free = yes } NOT = { has_country_flag = TU_VIC_shard_fired } NOT = { has_completed_focus = TU_VIC_a1_end } }
 		available = {
 			command_power > 19
 			has_equipment = { infantry_equipment > 999 }
@@ -277,7 +277,7 @@ TU_VIC_shard_category = {
 	TU_VIC_dec_shard_rhodes = {
 		icon = GFX_decision_generic_operation
 		allowed = { original_tag = VIC }
-		visible = { NOT = { controls_state = 117 } NOT = { has_country_flag = TU_VIC_shard_fired } NOT = { has_completed_focus = TU_VIC_a1_end } country_exists = RHO }
+		visible = { NOT = { TU_VIC_londinium_free = yes } NOT = { has_country_flag = TU_VIC_shard_fired } NOT = { has_completed_focus = TU_VIC_a1_end } country_exists = RHO }
 		available = {
 			country_exists = RHO
 			NOT = { has_war_with = RHO }
@@ -298,7 +298,7 @@ TU_VIC_shard_category = {
 	TU_VIC_dec_shard_sabotage = {
 		icon = GFX_decision_generic_police_action
 		allowed = { original_tag = VIC }
-		visible = { NOT = { controls_state = 117 } NOT = { has_country_flag = TU_VIC_shard_fired } NOT = { has_completed_focus = TU_VIC_a1_end } }
+		visible = { NOT = { TU_VIC_londinium_free = yes } NOT = { has_country_flag = TU_VIC_shard_fired } NOT = { has_completed_focus = TU_VIC_a1_end } }
 		available = { command_power > 39 check_variable = { TU_VIC_shard > 39 } }
 		cost = 50
 		days_re_enable = 180

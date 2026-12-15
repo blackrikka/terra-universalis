@@ -101,7 +101,7 @@ TU_VIC_dukes_monthly = {
 	clamp_variable = { var = TU_VIC_loyalty_caster min = 0 max = 100 }
 	clamp_variable = { var = TU_VIC_influence_caster min = 0 max = 100 }
 	# 파편이 절반을 넘으면 공작들은 흔들린다
-	if = { limit = { NOT = { controls_state = 117 } check_variable = { TU_VIC_shard > 49 } } add_to_variable = { TU_VIC_loyalty_caster = -1 } }
+	if = { limit = { NOT = { TU_VIC_londinium_free = yes } check_variable = { TU_VIC_shard > 49 } } add_to_variable = { TU_VIC_loyalty_caster = -1 } }
 	if = {
 		limit = { check_variable = { TU_VIC_loyalty_caster < 40 } }
 		add_to_variable = { TU_VIC_duke_ind = -0.1426 }
@@ -112,7 +112,7 @@ TU_VIC_dukes_monthly = {
 	clamp_variable = { var = TU_VIC_loyalty_wellington min = 0 max = 100 }
 	clamp_variable = { var = TU_VIC_influence_wellington min = 0 max = 100 }
 	# 파편이 절반을 넘으면 공작들은 흔들린다
-	if = { limit = { NOT = { controls_state = 117 } check_variable = { TU_VIC_shard > 49 } } add_to_variable = { TU_VIC_loyalty_wellington = -1 } }
+	if = { limit = { NOT = { TU_VIC_londinium_free = yes } check_variable = { TU_VIC_shard > 49 } } add_to_variable = { TU_VIC_loyalty_wellington = -1 } }
 	if = {
 		limit = { check_variable = { TU_VIC_loyalty_wellington < 40 } }
 		add_to_variable = { TU_VIC_duke_ind = -0.0570 }
@@ -123,7 +123,7 @@ TU_VIC_dukes_monthly = {
 	clamp_variable = { var = TU_VIC_loyalty_windermere min = 0 max = 100 }
 	clamp_variable = { var = TU_VIC_influence_windermere min = 0 max = 100 }
 	# 파편이 절반을 넘으면 공작들은 흔들린다
-	if = { limit = { NOT = { controls_state = 117 } check_variable = { TU_VIC_shard > 49 } } add_to_variable = { TU_VIC_loyalty_windermere = -1 } }
+	if = { limit = { NOT = { TU_VIC_londinium_free = yes } check_variable = { TU_VIC_shard > 49 } } add_to_variable = { TU_VIC_loyalty_windermere = -1 } }
 	if = {
 		limit = { check_variable = { TU_VIC_loyalty_windermere < 40 } }
 		add_to_variable = { TU_VIC_duke_ind = -0.0591 }
@@ -134,7 +134,7 @@ TU_VIC_dukes_monthly = {
 	clamp_variable = { var = TU_VIC_loyalty_godolphin min = 0 max = 100 }
 	clamp_variable = { var = TU_VIC_influence_godolphin min = 0 max = 100 }
 	# 파편이 절반을 넘으면 공작들은 흔들린다
-	if = { limit = { NOT = { controls_state = 117 } check_variable = { TU_VIC_shard > 49 } } add_to_variable = { TU_VIC_loyalty_godolphin = -1 } }
+	if = { limit = { NOT = { TU_VIC_londinium_free = yes } check_variable = { TU_VIC_shard > 49 } } add_to_variable = { TU_VIC_loyalty_godolphin = -1 } }
 	if = {
 		limit = { check_variable = { TU_VIC_loyalty_godolphin < 40 } }
 		add_to_variable = { TU_VIC_duke_ind = -0.0531 }
@@ -145,7 +145,7 @@ TU_VIC_dukes_monthly = {
 	clamp_variable = { var = TU_VIC_loyalty_normandy min = 0 max = 100 }
 	clamp_variable = { var = TU_VIC_influence_normandy min = 0 max = 100 }
 	# 파편이 절반을 넘으면 공작들은 흔들린다
-	if = { limit = { NOT = { controls_state = 117 } check_variable = { TU_VIC_shard > 49 } } add_to_variable = { TU_VIC_loyalty_normandy = -1 } }
+	if = { limit = { NOT = { TU_VIC_londinium_free = yes } check_variable = { TU_VIC_shard > 49 } } add_to_variable = { TU_VIC_loyalty_normandy = -1 } }
 	if = {
 		limit = { check_variable = { TU_VIC_loyalty_normandy < 40 } }
 		add_to_variable = { TU_VIC_duke_ind = -0.0441 }
@@ -156,7 +156,7 @@ TU_VIC_dukes_monthly = {
 	clamp_variable = { var = TU_VIC_loyalty_abercorn min = 0 max = 100 }
 	clamp_variable = { var = TU_VIC_influence_abercorn min = 0 max = 100 }
 	# 파편이 절반을 넘으면 공작들은 흔들린다
-	if = { limit = { NOT = { controls_state = 117 } check_variable = { TU_VIC_shard > 49 } } add_to_variable = { TU_VIC_loyalty_abercorn = -1 } }
+	if = { limit = { NOT = { TU_VIC_londinium_free = yes } check_variable = { TU_VIC_shard > 49 } } add_to_variable = { TU_VIC_loyalty_abercorn = -1 } }
 	if = {
 		limit = { check_variable = { TU_VIC_loyalty_abercorn < 40 } }
 		add_to_variable = { TU_VIC_duke_ind = -0.0456 }
@@ -167,7 +167,7 @@ TU_VIC_dukes_monthly = {
 	clamp_variable = { var = TU_VIC_loyalty_stafford min = 0 max = 100 }
 	clamp_variable = { var = TU_VIC_influence_stafford min = 0 max = 100 }
 	# 파편이 절반을 넘으면 공작들은 흔들린다
-	if = { limit = { NOT = { controls_state = 117 } check_variable = { TU_VIC_shard > 49 } } add_to_variable = { TU_VIC_loyalty_stafford = -1 } }
+	if = { limit = { NOT = { TU_VIC_londinium_free = yes } check_variable = { TU_VIC_shard > 49 } } add_to_variable = { TU_VIC_loyalty_stafford = -1 } }
 	if = {
 		limit = { check_variable = { TU_VIC_loyalty_stafford < 40 } }
 		add_to_variable = { TU_VIC_duke_ind = -0.0363 }
@@ -178,7 +178,7 @@ TU_VIC_dukes_monthly = {
 	clamp_variable = { var = TU_VIC_loyalty_fife min = 0 max = 100 }
 	clamp_variable = { var = TU_VIC_influence_fife min = 0 max = 100 }
 	# 파편이 절반을 넘으면 공작들은 흔들린다
-	if = { limit = { NOT = { controls_state = 117 } check_variable = { TU_VIC_shard > 49 } } add_to_variable = { TU_VIC_loyalty_fife = -1 } }
+	if = { limit = { NOT = { TU_VIC_londinium_free = yes } check_variable = { TU_VIC_shard > 49 } } add_to_variable = { TU_VIC_loyalty_fife = -1 } }
 	if = {
 		limit = { check_variable = { TU_VIC_loyalty_fife < 40 } }
 		add_to_variable = { TU_VIC_duke_ind = -0.0622 }
@@ -204,7 +204,7 @@ TU_VIC_dukes_monthly = {
 	}
 	# 파편 (론디니움을 되찾으면 멈춘다)
 	if = {
-		limit = { NOT = { controls_state = 117 } NOT = { has_country_flag = TU_VIC_shard_fired } NOT = { has_completed_focus = TU_VIC_a1_end } }
+		limit = { NOT = { TU_VIC_londinium_free = yes } NOT = { has_country_flag = TU_VIC_shard_fired } NOT = { has_completed_focus = TU_VIC_a1_end } }
 		add_to_variable = { TU_VIC_shard = 5 }
 		clamp_variable = { var = TU_VIC_shard min = 0 max = 100 }
 	}
@@ -294,7 +294,7 @@ TU_VIC_shard_slow = {
 	# 파편 활성도를 N% 늦추고 미션 시간을 6일 x N 만큼 늘린다 (600일 = 100%)
 	if = {
 		limit = {
-			NOT = { controls_state = 117 }
+			NOT = { TU_VIC_londinium_free = yes }
 			NOT = { has_country_flag = TU_VIC_shard_fired }
 			NOT = { has_completed_focus = TU_VIC_a1_end }
 		}
