@@ -297,7 +297,7 @@ def game_files():
                 dec += ["\t\tavailable = { %s }" % extra]
             if pp:
                 dec += ["\t\tcost = %d" % pp]
-            dec += ["\t\tdays_re_enable = %d" % days, "\t\tfire_only_once = no", "\t\tcomplete_effect = {"] + ["\t\t\t%s" % e for e in eff] + ["\t\t}", "\t\tai_will_do = { base = 1 }", "\t}", ""]
+            dec += ["\t\tdays_re_enable = %d" % days, "\t\tfire_only_once = no", "\t\tcomplete_effect = {"] + ["\t\t\t%s" % e for e in eff] + ["\t\t}", "\t\tai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }", "\t}", ""]
         dec += ["}", ""]
     (MOD / "common" / "decisions" / "tu_vic_route_decisions.txt").write_text("\n".join(dec), encoding="utf-8")
     old = MOD / "common" / "decisions" / "categories" / "tu_vic_route_categories.txt"

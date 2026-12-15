@@ -11,7 +11,7 @@ TU_VIC_bcouncil_category = {
 			add_manpower = 15000
 			add_to_variable = { TU_VIC_influence_abercorn = 4 }
 		}
-		ai_will_do = { base = 1 }
+		ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_duk_audit_estates = {
@@ -31,7 +31,7 @@ TU_VIC_bcouncil_category = {
 			add_to_variable = { TU_VIC_loyalty_stafford = 3 }
 			add_to_variable = { TU_VIC_loyalty_fife = 3 }
 		}
-		ai_will_do = { base = 1 }
+		ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 }
@@ -49,7 +49,7 @@ TU_VIC_acourt_category = {
 			add_to_variable = { TU_VIC_influence_normandy = 4 }
 			add_to_variable = { TU_VIC_influence_fife = 4 }
 		}
-		ai_will_do = { base = 1 }
+		ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_asl_exemplar_drill = {
@@ -63,7 +63,7 @@ TU_VIC_acourt_category = {
 		complete_effect = {
 			army_experience = 25
 		}
-		ai_will_do = { base = 1 }
+		ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 }
@@ -79,7 +79,7 @@ TU_VIC_crucible_category = {
 		complete_effect = {
 			add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = VIC }
 		}
-		ai_will_do = { base = 1 }
+		ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 }

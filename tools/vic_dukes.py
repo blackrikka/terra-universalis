@@ -191,7 +191,11 @@ TU_VIC_shard_category = {
 		days_re_enable = 90
 		fire_only_once = no
 		complete_effect = { TU_VIC_support_%(d)s = yes }
-		ai_will_do = { base = 1 }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 political_power < 120 }
+			modifier = { factor = 0 check_variable = { TU_VIC_loyalty_%(d)s > 59 } }
+		}
 	}
 
 	TU_VIC_dec_appease_%(d)s = {

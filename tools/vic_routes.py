@@ -197,11 +197,11 @@ TU_VIC_route_monthly_duk = {
              "Status of the council's votes. A bill passes only with consensus of §Y45§! or more; dukes under loyalty §Y%d§! skip their seats. Ten laws and an average loyalty of §Y60§! complete the Iron Charter." % LOYAL_MIN, "duk", 96)
     decision("TU_VIC_dec_b_buy_seats", "의석 매수", "Buy Seats", "의석을 사서 합의도를 §Y8§! 올린다. 정치력 60, 60일마다.",
              "Buy seats to raise consensus by §Y8§!. 60 PP, every 60 days.",
-             "\tvisible = { has_country_flag = TU_VIC_route_duk }\n\tcost = 60\n\tdays_re_enable = 60\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_b_stance = 8 } }\n\tai_will_do = { base = 1 }")
+             "\tvisible = { has_country_flag = TU_VIC_route_duk }\n\tcost = 60\n\tdays_re_enable = 60\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_b_stance = 8 } }\n\tai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }")
     decision("TU_VIC_dec_b_grand_session", "대공 대회의", "Grand Session", "모든 공작을 불러 서약을 새로 한다. 모든 공작의 충성도 +4, 합의도 +5. 정치력 100, 180일마다.",
              "Summon every duke and renew the oaths. Every duke's loyalty +4, consensus +5. 100 PP, every 180 days.",
              "\tvisible = { has_country_flag = TU_VIC_route_duk }\n\tcost = 100\n\tdays_re_enable = 180\n\tfire_only_once = no\n\tcomplete_effect = {\n"
-             + "".join("\t\t%s\n" % loy(d, 4) for d in DUKES) + "\t\tadd_to_variable = { TU_VIC_b_stance = 5 }\n\t}\n\tai_will_do = { base = 1 }")
+             + "".join("\t\t%s\n" % loy(d, 4) for d in DUKES) + "\t\tadd_to_variable = { TU_VIC_b_stance = 5 }\n\t}\n\tai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }")
 
 
 # =====================================================================  D. 자구군 혁명 — 해체
@@ -271,7 +271,7 @@ TU_VIC_route_monthly_par = {
                 "\t\tadd_to_variable = { TU_VIC_d_dissolved = 1 }\n\t\tadd_to_variable = { TU_VIC_d_fervor = -20 }\n\t\tadd_to_variable = { TU_VIC_d_reaction = 18 }\n"
                 "\t\tset_variable = { TU_VIC_loyalty_%s = 100 }\n\t\tset_variable = { TU_VIC_influence_%s = 0 }\n"
                 "\t\tadd_to_variable = { TU_VIC_d_ind = %.4f }\n\t\tadd_to_variable = { TU_VIC_d_stab = 0.015 }\n\t\tadd_to_variable = { TU_VIC_d_res = 0.012 }\n"
-                "\t\tTU_build_civ_factory = yes\n%s%s\t}\n\tai_will_do = { base = 1 }") % (
+                "\t\tTU_build_civ_factory = yes\n%s%s\t}\n\tai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }") % (
             d, d, d, d, ind, "\t\tTU_build_civ_factory = yes\n" if d in big else "",
             "".join("\t\tif = { limit = { NOT = { has_country_flag = TU_VIC_dissolved_%s } } %s }\n" % (n, loy(n, -6)) for n in ("caster", "abercorn") if n != d))
         decision("TU_VIC_dec_d_dissolve_%s" % d, "공작령 해체: %s" % KO[d], "Dissolve the Estate of %s" % EN[d],
@@ -279,11 +279,11 @@ TU_VIC_route_monthly_par = {
                  "Hand the estate of %s to civic self-rule. Needs fervor §Y25§!+, reaction under §Y70§!, 50 PP. Permanently raises factory output, stability and research, and builds a civilian factory. Fervor -20, reaction +18. Noble dukes lose loyalty. One per 60 days." % EN[d],
                  body, "GFX_decision_generic_civil_support")
     decision("TU_VIC_dec_d_rally", "시민 대집회", "Great Rally", "시민 대집회를 연다. 혁명 열기 +10. 정치력 40, 45일마다.", "Hold a great rally. Fervor +10. 40 PP, every 45 days.",
-             "\tvisible = { has_country_flag = TU_VIC_route_par }\n\tcost = 40\n\tdays_re_enable = 45\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_d_fervor = 10 } }\n\tai_will_do = { base = 2 }")
+             "\tvisible = { has_country_flag = TU_VIC_route_par }\n\tcost = 40\n\tdays_re_enable = 45\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_d_fervor = 10 } }\n\tai_will_do = { base = 2 modifier = { factor = 0 political_power < 90 } }")
     decision("TU_VIC_dec_d_broadcast", "지하 방송", "Underground Broadcast", "지하 방송으로 귀족의 선전에 맞선다. 열기 +6, 반발 -8. 정치력 30, 30일마다.", "Counter noble propaganda by underground broadcast. Fervor +6, reaction -8. 30 PP, every 30 days.",
-             "\tvisible = { has_country_flag = TU_VIC_route_par }\n\tcost = 30\n\tdays_re_enable = 30\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_d_fervor = 6 } add_to_variable = { TU_VIC_d_reaction = -8 } }\n\tai_will_do = { base = 2 }")
+             "\tvisible = { has_country_flag = TU_VIC_route_par }\n\tcost = 30\n\tdays_re_enable = 30\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_d_fervor = 6 } add_to_variable = { TU_VIC_d_reaction = -8 } }\n\tai_will_do = { base = 2 modifier = { factor = 0 political_power < 90 } }")
     decision("TU_VIC_dec_d_rhodes_aid", "로도스의 지원", "Aid from Rhodes Island", "로도스 아일랜드가 혁명을 돕는다. 열기 +12. 로도스가 있어야 한다. 정치력 60, 120일마다.", "Rhodes Island aids the revolution. Fervor +12. Rhodes must exist. 60 PP, every 120 days.",
-             "\tvisible = { has_country_flag = TU_VIC_route_par country_exists = RHO }\n\tcost = 60\n\tdays_re_enable = 120\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_d_fervor = 12 } }\n\tai_will_do = { base = 1 }")
+             "\tvisible = { has_country_flag = TU_VIC_route_par country_exists = RHO }\n\tcost = 60\n\tdays_re_enable = 120\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_d_fervor = 12 } }\n\tai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }")
     event("tu_vic_d.1", "반혁명", "Counter-Revolution", "공작령 해체에 맞서 귀족들이 무기를 들었다. 영지마다 소요가 번진다.",
           "The nobles have taken up arms against the dissolutions. Unrest spreads across the estates.", [
               ("a", "진압한다.", "Crush them.", ["add_to_variable = { TU_VIC_d_fervor = -15 }", "add_to_variable = { TU_VIC_d_reaction = -25 }", "add_stability = -0.03", "army_experience = 30"], "", 10),
@@ -378,7 +378,7 @@ TU_VIC_route_monthly_asl = {
                 "\t\tadd_to_variable = { TU_VIC_a_absorbed = 1 }\n\t\tadd_to_variable = { TU_VIC_a_absorbed_plus = 1 }\n\t\tadd_to_variable = { TU_VIC_a_auth = -25 }\n\t\tadd_to_variable = { TU_VIC_a_fear = %d }\n"
                 "\t\tset_variable = { TU_VIC_loyalty_%s = 100 }\n\t\tset_variable = { TU_VIC_influence_%s = 0 }\n"
                 "\t\tadd_to_variable = { TU_VIC_a_ind = %.4f }\n\t\tadd_to_variable = { TU_VIC_a_conscr = 0.004 }\n\t\tadd_manpower = 15000\n"
-                "\t\tTU_build_civ_factory = yes\n%s%s\t}\n\tai_will_do = { base = 1 }") % (
+                "\t\tTU_build_civ_factory = yes\n%s%s\t}\n\tai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }") % (
             d, d, 4 if royal else 14, d, d, ind, "\t\tTU_build_mil_factory = yes\n" if d in big else "",
             "".join("\t\tif = { limit = { NOT = { has_country_flag = TU_VIC_absorbed_%s } } %s }\n" % (n, loy(n, -6)) for n in ("caster", "abercorn") if n != d and not royal))
         decision("TU_VIC_dec_a_absorb_%s" % d, "공작령 접수: %s" % KO[d], "Take the Estate of %s" % EN[d],
@@ -392,12 +392,12 @@ TU_VIC_route_monthly_asl = {
              "\tvisible = { has_country_flag = TU_VIC_route_asl has_country_flag = TU_VIC_exemplars_unlocked }\n\tavailable = {\n\t\tcheck_variable = { TU_VIC_a_auth > 9 }\n"
              "\t\tcheck_variable = { TU_VIC_a_exem < TU_VIC_a_absorbed_plus }\n\t}\n\tcost = 80\n\tdays_re_enable = 60\n\tfire_only_once = no\n\tcomplete_effect = {\n"
              "\t\tadd_to_variable = { TU_VIC_a_auth = -10 }\n\t\tadd_to_variable = { TU_VIC_a_exem = 1 }\n\t\tset_division_template_lock = { division_template = \"TU_VIC_exemplars\" is_locked = no }\n"
-             "\t\tcapital_scope = { create_unit = { division = \"division_template = \\\"TU_VIC_exemplars\\\" start_experience_factor = 0.6 start_equipment_factor = 1\" owner = VIC count = 1 } }\n\t}\n\tai_will_do = { base = 1 }",
+             "\t\tcapital_scope = { create_unit = { division = \"division_template = \\\"TU_VIC_exemplars\\\" start_experience_factor = 0.6 start_equipment_factor = 1\" owner = VIC count = 1 } }\n\t}\n\tai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }",
              "GFX_decision_generic_military")
     decision("TU_VIC_dec_a_court_ball", "궁정 연회", "Court Banquet", "귀족을 불러 연회를 연다. 귀족 불안 -10, 왕권 +6. 정치력 50, 45일마다.", "Invite the nobles to a banquet. Unease -10, authority +6. 50 PP, every 45 days.",
-             "\tvisible = { has_country_flag = TU_VIC_route_asl }\n\tcost = 50\n\tdays_re_enable = 45\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_a_fear = -10 } add_to_variable = { TU_VIC_a_auth = 6 } }\n\tai_will_do = { base = 2 }")
+             "\tvisible = { has_country_flag = TU_VIC_route_asl }\n\tcost = 50\n\tdays_re_enable = 45\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_a_fear = -10 } add_to_variable = { TU_VIC_a_auth = 6 } }\n\tai_will_do = { base = 2 modifier = { factor = 0 political_power < 90 } }")
     decision("TU_VIC_dec_a_progress", "왕령 순행", "Royal Progress", "왕이 영지를 순행한다. 왕권 +10, 안정도 +1%. 정치력 60, 90일마다.", "The king tours the estates. Authority +10, stability +1%. 60 PP, every 90 days.",
-             "\tvisible = { has_country_flag = TU_VIC_route_asl }\n\tcost = 60\n\tdays_re_enable = 90\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_a_auth = 10 } add_stability = 0.01 }\n\tai_will_do = { base = 2 }")
+             "\tvisible = { has_country_flag = TU_VIC_route_asl }\n\tcost = 60\n\tdays_re_enable = 90\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_a_auth = 10 } add_stability = 0.01 }\n\tai_will_do = { base = 2 modifier = { factor = 0 political_power < 90 } }")
     event("tu_vic_a.1", "귀족의 음모", "A Noble Plot", "공작령을 잇달아 접수하자 귀족들이 글래스고 밖에서 모의를 시작했다.", "Dukes have begun to plot outside Glasgow as estate after estate is taken.", [
         ("a", "음모를 짓밟는다.", "Crush the plot.", ["add_to_variable = { TU_VIC_a_fear = -25 }", "add_to_variable = { TU_VIC_a_auth = -10 }", "add_stability = -0.03", "army_experience = 30"], "", 10),
         ("b", "귀족을 회유한다.", "Placate the nobles.", ["add_to_variable = { TU_VIC_a_fear = -35 }", "add_political_power = -60"] + [
@@ -501,17 +501,17 @@ TU_VIC_route_monthly_drc = {
                 "\t\tadd_to_variable = { TU_VIC_c_purged = 1 }\n\t\tadd_to_variable = { TU_VIC_c_fervor = -10 }\n"
                 "\t\tset_variable = { TU_VIC_loyalty_%s = 100 }\n\t\tset_variable = { TU_VIC_influence_%s = 0 }\n"
                 "\t\tadd_to_variable = { TU_VIC_c_ind = %.4f }\n\t\tadd_to_variable = { TU_VIC_c_conscr = 0.005 }\n"
-                "\t\tadd_manpower = 25000\n\t\tarmy_experience = 25\n\t\tadd_stability = -0.02\n\t\tTU_build_mil_factory = yes\n\t}\n\tai_will_do = { base = 1 }") % (d, d, d, d, ind)
+                "\t\tadd_manpower = 25000\n\t\tarmy_experience = 25\n\t\tadd_stability = -0.02\n\t\tTU_build_mil_factory = yes\n\t}\n\tai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }") % (d, d, d, d, ind)
         decision("TU_VIC_dec_c_purge_%s" % d, "공작 숙청: %s" % KO[d], "Purge Duke %s" % EN[d],
                  "%s 공작의 영지를 군정 구역으로 바꾼다. 격앙도 §Y40§! 이상, 정치력 60. 영지 공장은 군수 중심이 되어 영구히 출력이 오르고 징집이 늘며 군수 공장이 선다. 격앙도 -10, 안정도 -2%%. 60일에 한 곳. (웰링턴·윈더미어는 군부라 대상이 아니다.)" % KO[d],
                  "Turn the estate of Duke %s into a martial district. Needs fervor §Y40§!+, 60 PP. The estate's factories shift to munitions, permanently raising output and conscription and building a military factory. Fervor -10, stability -2%%. One per 60 days. (Wellington and Windermere are the army and cannot be purged.)" % EN[d],
                  body, "GFX_decision_generic_civil_support")
     decision("TU_VIC_dec_c_flame_rite", "불꽃 의식", "Flame Rite", "불꽃 의식을 연다. 격앙도 +8, 전쟁 지지 +2%. 정치력 40, 45일마다.", "Hold a flame rite. Fervor +8, war support +2%. 40 PP, every 45 days.",
-             "\tvisible = { has_country_flag = TU_VIC_route_drc }\n\tcost = 40\n\tdays_re_enable = 45\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_c_fervor = 8 } add_war_support = 0.02 }\n\tai_will_do = { base = 2 }")
+             "\tvisible = { has_country_flag = TU_VIC_route_drc }\n\tcost = 40\n\tdays_re_enable = 45\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_c_fervor = 8 } add_war_support = 0.02 }\n\tai_will_do = { base = 2 modifier = { factor = 0 political_power < 90 } }")
     decision("TU_VIC_dec_c_requisition", "타라 징발", "Tara Requisition", "타라에서 장정을 징발한다. 인력 20000, 격앙도 +4. 정치력 50, 90일마다.", "Requisition men from Tara. 20000 manpower, fervor +4. 50 PP, every 90 days.",
-             "\tvisible = { has_country_flag = TU_VIC_route_drc }\n\tcost = 50\n\tdays_re_enable = 90\n\tfire_only_once = no\n\tcomplete_effect = { add_manpower = 20000 add_to_variable = { TU_VIC_c_fervor = 4 } }\n\tai_will_do = { base = 1 }")
+             "\tvisible = { has_country_flag = TU_VIC_route_drc }\n\tcost = 50\n\tdays_re_enable = 90\n\tfire_only_once = no\n\tcomplete_effect = { add_manpower = 20000 add_to_variable = { TU_VIC_c_fervor = 4 } }\n\tai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }")
     decision("TU_VIC_dec_c_martial_law", "군정 포고", "Martial Decree", "불꽃을 잠시 가라앉힌다. 격앙도 -15, 안정도 +3%. 정치력 40, 120일마다.", "Cool the flame for a while. Fervor -15, stability +3%. 40 PP, every 120 days.",
-             "\tvisible = { has_country_flag = TU_VIC_route_drc }\n\tcost = 40\n\tdays_re_enable = 120\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_c_fervor = -15 } add_stability = 0.03 }\n\tai_will_do = { base = 1 }")
+             "\tvisible = { has_country_flag = TU_VIC_route_drc }\n\tcost = 40\n\tdays_re_enable = 120\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_c_fervor = -15 } add_stability = 0.03 }\n\tai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }")
     event("tu_vic_c.1", "군부의 압박", "Pressure from the Army", "격앙이 가라앉지 않는다. 군부는 더 큰 전쟁을 요구하고, 영지에서는 징발에 지친 목소리가 나온다.",
           "The fervor will not subside. The army demands a larger war while the estates grow weary of requisitions.", [
               ("a", "불꽃을 키운다.", "Fan the flame.", ["add_war_support = 0.08", "army_experience = 40", "add_stability = -0.04", "add_to_variable = { TU_VIC_c_fervor = 3 }"], "", 10),
@@ -607,16 +607,16 @@ TU_VIC_route_monthly_kzd = {
     decision("TU_VIC_dec_e_pay", "공납 납부", "Pay the Tribute", "밀린 공납을 바친다. 밀린 공납 -30, 저항 +4, 모든 공작의 충성도 +2(몫을 나눠 갖는다). 정치력 40, 30일마다.",
              "Pay the overdue tribute. Overdue tribute -30, resistance +4, every duke's loyalty +2 (they share the spoils). 40 PP, every 30 days.",
              vis + "\tcost = 40\n\tdays_re_enable = 30\n\tfire_only_once = no\n\tcomplete_effect = {\n\t\tadd_to_variable = { TU_VIC_e_debt = -30 }\n\t\tadd_to_variable = { TU_VIC_e_resist = 4 }\n"
-             + "".join("\t\t%s\n" % loy(d, 2) for d in DUKES) + "\t}\n\tai_will_do = { base = 3 }")
+             + "".join("\t\t%s\n" % loy(d, 2) for d in DUKES) + "\t}\n\tai_will_do = { base = 3 modifier = { factor = 0 political_power < 90 } }")
     decision("TU_VIC_dec_e_bribe", "총독부 뇌물", "Bribe the Governorate", "총독부 관리에게 뇌물을 바친다. 밀린 공납 -15, 저항 -3. 정치력 60, 60일마다.",
              "Bribe governorate officials. Overdue tribute -15, resistance -3. 60 PP, every 60 days.",
-             vis + "\tcost = 60\n\tdays_re_enable = 60\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_e_debt = -15 } add_to_variable = { TU_VIC_e_resist = -3 } }\n\tai_will_do = { base = 1 }")
+             vis + "\tcost = 60\n\tdays_re_enable = 60\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_e_debt = -15 } add_to_variable = { TU_VIC_e_resist = -3 } }\n\tai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }")
     decision("TU_VIC_dec_e_network", "지하 저항망 확장", "Expand the Underground Network", "저항망을 넓힌다. 저항 +10, 밀린 공납 +6(카즈델의 의심). 정치력 50, 60일마다.",
              "Widen the underground network. Resistance +10, overdue tribute +6 (Kazdel grows suspicious). 50 PP, every 60 days.",
-             vis + "\tcost = 50\n\tdays_re_enable = 60\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_e_resist = 10 } add_to_variable = { TU_VIC_e_debt = 6 } }\n\tai_will_do = { base = 2 }")
+             vis + "\tcost = 50\n\tdays_re_enable = 60\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_e_resist = 10 } add_to_variable = { TU_VIC_e_debt = 6 } }\n\tai_will_do = { base = 2 modifier = { factor = 0 political_power < 90 } }")
     decision("TU_VIC_dec_e_sabotage", "용광로 태업", "Sabotage the Crucible", "용광로 가동을 일부러 늦춘다. 밀린 공납 +12, 저항 +8, 안정도 -1%. 120일마다.",
              "Deliberately slow the crucible. Overdue tribute +12, resistance +8, stability -1%. Every 120 days.",
-             vis + "\tavailable = { check_variable = { TU_VIC_e_resist > 29 } }\n\tdays_re_enable = 120\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_e_debt = 12 } add_to_variable = { TU_VIC_e_resist = 8 } add_stability = -0.01 }\n\tai_will_do = { base = 1 }")
+             vis + "\tavailable = { check_variable = { TU_VIC_e_resist > 29 } }\n\tdays_re_enable = 120\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_e_debt = 12 } add_to_variable = { TU_VIC_e_resist = 8 } add_stability = -0.01 }\n\tai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }")
     event("tu_vic_e.1", "카즈델의 징벌", "Kazdel's Punishment", "공납이 너무 오래 밀렸다. 카즈델의 징수관이 공장에 들이닥쳤다.",
           "The tribute has gone unpaid too long. Kazdel's collectors have descended on the factories.", [
               ("a", "즉시 바친다.", "Pay at once.", ["add_to_variable = { TU_VIC_e_debt = -40 }", "add_political_power = -60"], "", 15),

@@ -18,6 +18,8 @@
 		completion_reward = {
 			TU_build_civ_factory = yes
 			add_tech_bonus = { name = TU_VIC_eco_industry_charter bonus = 0.5 uses = 1 category = industry category = construction_tech }
+			# vic_tie
+			add_to_variable = { TU_VIC_influence_stafford = 4 }
 		}
 	}
 
@@ -38,6 +40,8 @@
 		completion_reward = {
 			TU_build_civ_factory = yes
 			add_tech_bonus = { name = TU_VIC_eco_london_foundries bonus = 0.75 uses = 1 category = industry category = construction_tech }
+			# vic_tie
+			add_to_variable = { TU_VIC_influence_caster = 4 }
 		}
 	}
 
@@ -58,6 +62,9 @@
 		completion_reward = {
 			TU_build_civ_factory = yes
 			add_tech_bonus = { name = TU_VIC_eco_coal_fields bonus = 0.75 uses = 1 category = excavation_tech }
+			# vic_tie
+			add_to_variable = { TU_VIC_influence_stafford = 3 }
+			add_to_variable = { TU_VIC_loyalty_stafford = 2 }
 		}
 	}
 
@@ -81,6 +88,9 @@
 			add_tech_bonus = { name = TU_VIC_eco_rail_network bonus = 0.75 uses = 1 category = train_tech category = construction_tech }
 			TU_build_mil_factory = yes
 			add_tech_bonus = { name = TU_VIC_eco_rail_network bonus = 0.75 uses = 1 category = industry category = construction_tech }
+			# vic_tie
+			add_to_variable = { TU_VIC_influence_caster = 3 }
+			add_to_variable = { TU_VIC_influence_abercorn = 3 }
 		}
 	}
 
@@ -104,6 +114,8 @@
 			army_experience = 25
 			TU_build_civ_factory = yes
 			add_tech_bonus = { name = TU_VIC_eco_steel_mills bonus = 0.75 uses = 1 category = industry category = construction_tech }
+			# vic_tie
+			add_to_variable = { TU_VIC_influence_windermere = 4 }
 		}
 	}
 
@@ -126,6 +138,8 @@
 			TU_build_civ_factory = yes
 			add_political_power = 60
 			add_tech_bonus = { name = TU_VIC_eco_dock_city bonus = 0.75 uses = 1 category = industry }
+			# vic_tie
+			add_to_variable = { TU_VIC_influence_normandy = 5 }
 		}
 	}
 
@@ -149,6 +163,9 @@
 			add_ideas = TU_VIC_eco_titan_ascent
 			TU_build_civ_factory = yes
 			add_tech_bonus = { name = TU_VIC_eco_industrial_summit bonus = 1.0 uses = 1 category = industry category = construction_tech }
+			# vic_tie
+			add_to_variable = { TU_VIC_loyalty_stafford = 3 }
+			add_to_variable = { TU_VIC_loyalty_caster = 3 }
 		}
 	}
 
@@ -341,6 +358,8 @@
 			add_tech_bonus = { name = TU_VIC_eco_steam_boilers bonus = 0.75 uses = 1 category = electronics category = tu_originium_tech }
 			TU_build_mil_factory = yes
 			add_tech_bonus = { name = TU_VIC_eco_steam_boilers bonus = 0.75 uses = 1 category = industry category = construction_tech }
+			# vic_tie
+			add_to_variable = { TU_VIC_influence_wellington = 4 }
 		}
 	}
 
@@ -364,6 +383,9 @@
 			add_doctrine_cost_reduction = { name = TU_VIC_eco_armour_doctrine cost_reduction = 0.4 uses = 1 category = land_doctrine }
 			army_experience = 25
 			add_tech_bonus = { name = TU_VIC_eco_armour_doctrine bonus = 0.75 uses = 1 category = electronics category = tu_originium_tech }
+			# vic_tie
+			add_to_variable = { TU_VIC_influence_wellington = 4 }
+			add_to_variable = { TU_VIC_loyalty_wellington = 2 }
 		}
 	}
 
@@ -413,6 +435,8 @@
 			TU_build_mil_factory = yes
 			add_tech_bonus = { name = TU_VIC_eco_steam_heart bonus = 0.75 uses = 1 category = infantry_weapons }
 			army_experience = 25
+			# vic_tie
+			add_to_variable = { TU_VIC_influence_windermere = 4 }
 		}
 	}
 
@@ -459,6 +483,9 @@
 			army_experience = 40
 			add_political_power = 60
 			add_stability = 0.03
+			# vic_tie
+			add_to_variable = { TU_VIC_influence_wellington = 5 }
+			add_to_variable = { TU_VIC_loyalty_windermere = 3 }
 		}
 	}
 
@@ -502,6 +529,8 @@
 			TU_build_civ_factory = yes
 			add_political_power = 60
 			add_stability = 0.03
+			# vic_tie
+			add_to_variable = { TU_VIC_influence_normandy = 4 }
 		}
 	}
 
@@ -522,6 +551,9 @@
 		completion_reward = {
 			TU_build_infrastructure = yes
 			TU_build_coastal_forts_2 = yes
+			# vic_tie
+			add_to_variable = { TU_VIC_loyalty_normandy = 4 }
+			add_to_variable = { TU_VIC_influence_fife = 3 }
 		}
 	}
 
@@ -547,6 +579,8 @@
 			add_tech_bonus = { name = TU_VIC_eco_air_ministry bonus = 0.5 uses = 1 category = light_fighter category = tactical_bomber }
 			add_doctrine_cost_reduction = { name = TU_VIC_eco_air_ministry cost_reduction = 0.25 uses = 1 category = air_doctrine }
 			air_experience = 15
+			# vic_tie
+			add_to_variable = { TU_VIC_influence_fife = 4 }
 		}
 	}
 
@@ -616,6 +650,8 @@
 			add_doctrine_cost_reduction = { name = TU_VIC_eco_airship_fleet cost_reduction = 0.4 uses = 1 category = air_doctrine }
 			air_experience = 25
 			TU_build_civ_factory = yes
+			# vic_tie
+			add_to_variable = { TU_VIC_influence_godolphin = 4 }
 		}
 	}
 
@@ -727,6 +763,9 @@
 			add_doctrine_cost_reduction = { name = TU_VIC_eco_royal_academy cost_reduction = 0.25 uses = 1 category = land_doctrine }
 			army_experience = 15
 			add_tech_bonus = { name = TU_VIC_eco_royal_academy bonus = 0.75 uses = 1 category = electronics category = tu_originium_tech }
+			# vic_tie
+			add_to_variable = { TU_VIC_influence_godolphin = 4 }
+			add_to_variable = { TU_VIC_loyalty_godolphin = 2 }
 		}
 	}
 
@@ -808,6 +847,9 @@
 
 		completion_reward = {
 			add_tech_bonus = { name = TU_VIC_eco_university_expansion bonus = 0.75 uses = 1 category = electronics category = tu_originium_tech }
+			# vic_tie
+			add_to_variable = { TU_VIC_influence_stafford = 3 }
+			add_to_variable = { TU_VIC_influence_godolphin = 3 }
 		}
 	}
 
@@ -831,5 +873,7 @@
 			add_ideas = TU_VIC_eco_knowledge_hall
 			add_tech_bonus = { name = TU_VIC_eco_research_hall bonus = 1.0 uses = 1 category = electronics category = tu_originium_tech }
 			add_tech_bonus = { name = TU_VIC_eco_research_hall bonus = 0.75 uses = 1 category = tu_oripathy_tech }
+			# vic_tie
+			add_to_variable = { TU_VIC_loyalty_godolphin = 4 }
 		}
 	}

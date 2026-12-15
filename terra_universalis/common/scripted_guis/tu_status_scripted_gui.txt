@@ -1288,6 +1288,32 @@ scripted_gui = {
 			tu_st_vic_flame_tu_vic_c_purged_f06_visible = { check_variable = { TU_VIC_c_purged > 5.5 } }
 		}
 	}
+	TU_VIC_scar_status_ui = {
+		context_type = decision_category
+		window_name = "TU_VIC_scar_status_window"
+		triggers = {
+			tu_st_vic_scar_tu_vic_scar_f01_visible = { check_variable = { TU_VIC_scar > 2.5 } }
+			tu_st_vic_scar_tu_vic_scar_f02_visible = { check_variable = { TU_VIC_scar > 7.5 } }
+			tu_st_vic_scar_tu_vic_scar_f03_visible = { check_variable = { TU_VIC_scar > 12.5 } }
+			tu_st_vic_scar_tu_vic_scar_f04_visible = { check_variable = { TU_VIC_scar > 17.5 } }
+			tu_st_vic_scar_tu_vic_scar_f05_visible = { check_variable = { TU_VIC_scar > 22.5 } }
+			tu_st_vic_scar_tu_vic_scar_f06_visible = { check_variable = { TU_VIC_scar > 27.5 } }
+			tu_st_vic_scar_tu_vic_scar_f07_visible = { check_variable = { TU_VIC_scar > 32.5 } }
+			tu_st_vic_scar_tu_vic_scar_f08_visible = { check_variable = { TU_VIC_scar > 37.5 } }
+			tu_st_vic_scar_tu_vic_scar_f09_visible = { check_variable = { TU_VIC_scar > 42.5 } }
+			tu_st_vic_scar_tu_vic_scar_f10_visible = { check_variable = { TU_VIC_scar > 47.5 } }
+			tu_st_vic_scar_tu_vic_scar_f11_visible = { check_variable = { TU_VIC_scar > 52.5 } }
+			tu_st_vic_scar_tu_vic_scar_f12_visible = { check_variable = { TU_VIC_scar > 57.5 } }
+			tu_st_vic_scar_tu_vic_scar_f13_visible = { check_variable = { TU_VIC_scar > 62.5 } }
+			tu_st_vic_scar_tu_vic_scar_f14_visible = { check_variable = { TU_VIC_scar > 67.5 } }
+			tu_st_vic_scar_tu_vic_scar_f15_visible = { check_variable = { TU_VIC_scar > 72.5 } }
+			tu_st_vic_scar_tu_vic_scar_f16_visible = { check_variable = { TU_VIC_scar > 77.5 } }
+			tu_st_vic_scar_tu_vic_scar_f17_visible = { check_variable = { TU_VIC_scar > 82.5 } }
+			tu_st_vic_scar_tu_vic_scar_f18_visible = { check_variable = { TU_VIC_scar > 87.5 } }
+			tu_st_vic_scar_tu_vic_scar_f19_visible = { check_variable = { TU_VIC_scar > 92.5 } }
+			tu_st_vic_scar_tu_vic_scar_f20_visible = { check_variable = { TU_VIC_scar > 97.5 } }
+		}
+	}
 	TU_VIC_shard_status_ui = {
 		context_type = decision_category
 		window_name = "TU_VIC_shard_status_window"

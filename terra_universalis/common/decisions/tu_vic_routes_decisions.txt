@@ -8,7 +8,7 @@ TU_VIC_bcouncil_category = {
 	days_re_enable = 60
 	fire_only_once = no
 	complete_effect = { add_to_variable = { TU_VIC_b_stance = 8 } }
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_b_grand_session = {
@@ -29,7 +29,7 @@ TU_VIC_bcouncil_category = {
 		add_to_variable = { TU_VIC_loyalty_fife = 4 }
 		add_to_variable = { TU_VIC_b_stance = 5 }
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 }
 
@@ -63,7 +63,7 @@ TU_VIC_dissolve_category = {
 		TU_build_civ_factory = yes
 		if = { limit = { NOT = { has_country_flag = TU_VIC_dissolved_abercorn } } add_to_variable = { TU_VIC_loyalty_abercorn = -6 } }
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_d_dissolve_wellington = {
@@ -95,7 +95,7 @@ TU_VIC_dissolve_category = {
 		if = { limit = { NOT = { has_country_flag = TU_VIC_dissolved_caster } } add_to_variable = { TU_VIC_loyalty_caster = -6 } }
 		if = { limit = { NOT = { has_country_flag = TU_VIC_dissolved_abercorn } } add_to_variable = { TU_VIC_loyalty_abercorn = -6 } }
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_d_dissolve_windermere = {
@@ -128,7 +128,7 @@ TU_VIC_dissolve_category = {
 		if = { limit = { NOT = { has_country_flag = TU_VIC_dissolved_caster } } add_to_variable = { TU_VIC_loyalty_caster = -6 } }
 		if = { limit = { NOT = { has_country_flag = TU_VIC_dissolved_abercorn } } add_to_variable = { TU_VIC_loyalty_abercorn = -6 } }
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_d_dissolve_godolphin = {
@@ -160,7 +160,7 @@ TU_VIC_dissolve_category = {
 		if = { limit = { NOT = { has_country_flag = TU_VIC_dissolved_caster } } add_to_variable = { TU_VIC_loyalty_caster = -6 } }
 		if = { limit = { NOT = { has_country_flag = TU_VIC_dissolved_abercorn } } add_to_variable = { TU_VIC_loyalty_abercorn = -6 } }
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_d_dissolve_normandy = {
@@ -192,7 +192,7 @@ TU_VIC_dissolve_category = {
 		if = { limit = { NOT = { has_country_flag = TU_VIC_dissolved_caster } } add_to_variable = { TU_VIC_loyalty_caster = -6 } }
 		if = { limit = { NOT = { has_country_flag = TU_VIC_dissolved_abercorn } } add_to_variable = { TU_VIC_loyalty_abercorn = -6 } }
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_d_dissolve_abercorn = {
@@ -223,7 +223,7 @@ TU_VIC_dissolve_category = {
 		TU_build_civ_factory = yes
 		if = { limit = { NOT = { has_country_flag = TU_VIC_dissolved_caster } } add_to_variable = { TU_VIC_loyalty_caster = -6 } }
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_d_dissolve_stafford = {
@@ -255,7 +255,7 @@ TU_VIC_dissolve_category = {
 		if = { limit = { NOT = { has_country_flag = TU_VIC_dissolved_caster } } add_to_variable = { TU_VIC_loyalty_caster = -6 } }
 		if = { limit = { NOT = { has_country_flag = TU_VIC_dissolved_abercorn } } add_to_variable = { TU_VIC_loyalty_abercorn = -6 } }
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_d_dissolve_fife = {
@@ -288,7 +288,7 @@ TU_VIC_dissolve_category = {
 		if = { limit = { NOT = { has_country_flag = TU_VIC_dissolved_caster } } add_to_variable = { TU_VIC_loyalty_caster = -6 } }
 		if = { limit = { NOT = { has_country_flag = TU_VIC_dissolved_abercorn } } add_to_variable = { TU_VIC_loyalty_abercorn = -6 } }
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_d_rally = {
@@ -299,7 +299,7 @@ TU_VIC_dissolve_category = {
 	days_re_enable = 45
 	fire_only_once = no
 	complete_effect = { add_to_variable = { TU_VIC_d_fervor = 10 } }
-	ai_will_do = { base = 2 }
+	ai_will_do = { base = 2 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_d_broadcast = {
@@ -310,7 +310,7 @@ TU_VIC_dissolve_category = {
 	days_re_enable = 30
 	fire_only_once = no
 	complete_effect = { add_to_variable = { TU_VIC_d_fervor = 6 } add_to_variable = { TU_VIC_d_reaction = -8 } }
-	ai_will_do = { base = 2 }
+	ai_will_do = { base = 2 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_d_rhodes_aid = {
@@ -321,7 +321,7 @@ TU_VIC_dissolve_category = {
 	days_re_enable = 120
 	fire_only_once = no
 	complete_effect = { add_to_variable = { TU_VIC_d_fervor = 12 } }
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 }
 
@@ -356,7 +356,7 @@ TU_VIC_acourt_category = {
 		TU_build_mil_factory = yes
 		if = { limit = { NOT = { has_country_flag = TU_VIC_absorbed_abercorn } } add_to_variable = { TU_VIC_loyalty_abercorn = -6 } }
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_a_absorb_wellington = {
@@ -389,7 +389,7 @@ TU_VIC_acourt_category = {
 		if = { limit = { NOT = { has_country_flag = TU_VIC_absorbed_caster } } add_to_variable = { TU_VIC_loyalty_caster = -6 } }
 		if = { limit = { NOT = { has_country_flag = TU_VIC_absorbed_abercorn } } add_to_variable = { TU_VIC_loyalty_abercorn = -6 } }
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_a_absorb_windermere = {
@@ -423,7 +423,7 @@ TU_VIC_acourt_category = {
 		if = { limit = { NOT = { has_country_flag = TU_VIC_absorbed_caster } } add_to_variable = { TU_VIC_loyalty_caster = -6 } }
 		if = { limit = { NOT = { has_country_flag = TU_VIC_absorbed_abercorn } } add_to_variable = { TU_VIC_loyalty_abercorn = -6 } }
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_a_absorb_godolphin = {
@@ -456,7 +456,7 @@ TU_VIC_acourt_category = {
 		if = { limit = { NOT = { has_country_flag = TU_VIC_absorbed_caster } } add_to_variable = { TU_VIC_loyalty_caster = -6 } }
 		if = { limit = { NOT = { has_country_flag = TU_VIC_absorbed_abercorn } } add_to_variable = { TU_VIC_loyalty_abercorn = -6 } }
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_a_absorb_normandy = {
@@ -487,7 +487,7 @@ TU_VIC_acourt_category = {
 		add_manpower = 15000
 		TU_build_civ_factory = yes
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_a_absorb_abercorn = {
@@ -519,7 +519,7 @@ TU_VIC_acourt_category = {
 		TU_build_civ_factory = yes
 		if = { limit = { NOT = { has_country_flag = TU_VIC_absorbed_caster } } add_to_variable = { TU_VIC_loyalty_caster = -6 } }
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_a_absorb_stafford = {
@@ -552,7 +552,7 @@ TU_VIC_acourt_category = {
 		if = { limit = { NOT = { has_country_flag = TU_VIC_absorbed_caster } } add_to_variable = { TU_VIC_loyalty_caster = -6 } }
 		if = { limit = { NOT = { has_country_flag = TU_VIC_absorbed_abercorn } } add_to_variable = { TU_VIC_loyalty_abercorn = -6 } }
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_a_absorb_fife = {
@@ -584,7 +584,7 @@ TU_VIC_acourt_category = {
 		TU_build_civ_factory = yes
 		TU_build_mil_factory = yes
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_a_exemplars = {
@@ -604,7 +604,7 @@ TU_VIC_acourt_category = {
 		set_division_template_lock = { division_template = "TU_VIC_exemplars" is_locked = no }
 		capital_scope = { create_unit = { division = "division_template = \"TU_VIC_exemplars\" start_experience_factor = 0.6 start_equipment_factor = 1" owner = VIC count = 1 } }
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_a_court_ball = {
@@ -615,7 +615,7 @@ TU_VIC_acourt_category = {
 	days_re_enable = 45
 	fire_only_once = no
 	complete_effect = { add_to_variable = { TU_VIC_a_fear = -10 } add_to_variable = { TU_VIC_a_auth = 6 } }
-	ai_will_do = { base = 2 }
+	ai_will_do = { base = 2 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_a_progress = {
@@ -626,7 +626,7 @@ TU_VIC_acourt_category = {
 	days_re_enable = 90
 	fire_only_once = no
 	complete_effect = { add_to_variable = { TU_VIC_a_auth = 10 } add_stability = 0.01 }
-	ai_will_do = { base = 2 }
+	ai_will_do = { base = 2 modifier = { factor = 0 political_power < 90 } }
 	}
 }
 
@@ -658,7 +658,7 @@ TU_VIC_flame_category = {
 		add_stability = -0.02
 		TU_build_mil_factory = yes
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_c_purge_godolphin = {
@@ -688,7 +688,7 @@ TU_VIC_flame_category = {
 		add_stability = -0.02
 		TU_build_mil_factory = yes
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_c_purge_normandy = {
@@ -718,7 +718,7 @@ TU_VIC_flame_category = {
 		add_stability = -0.02
 		TU_build_mil_factory = yes
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_c_purge_abercorn = {
@@ -748,7 +748,7 @@ TU_VIC_flame_category = {
 		add_stability = -0.02
 		TU_build_mil_factory = yes
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_c_purge_stafford = {
@@ -778,7 +778,7 @@ TU_VIC_flame_category = {
 		add_stability = -0.02
 		TU_build_mil_factory = yes
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_c_purge_fife = {
@@ -808,7 +808,7 @@ TU_VIC_flame_category = {
 		add_stability = -0.02
 		TU_build_mil_factory = yes
 	}
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_c_flame_rite = {
@@ -819,7 +819,7 @@ TU_VIC_flame_category = {
 	days_re_enable = 45
 	fire_only_once = no
 	complete_effect = { add_to_variable = { TU_VIC_c_fervor = 8 } add_war_support = 0.02 }
-	ai_will_do = { base = 2 }
+	ai_will_do = { base = 2 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_c_requisition = {
@@ -830,7 +830,7 @@ TU_VIC_flame_category = {
 	days_re_enable = 90
 	fire_only_once = no
 	complete_effect = { add_manpower = 20000 add_to_variable = { TU_VIC_c_fervor = 4 } }
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_c_martial_law = {
@@ -841,7 +841,7 @@ TU_VIC_flame_category = {
 	days_re_enable = 120
 	fire_only_once = no
 	complete_effect = { add_to_variable = { TU_VIC_c_fervor = -15 } add_stability = 0.03 }
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 }
 
@@ -865,7 +865,7 @@ TU_VIC_crucible_category = {
 		add_to_variable = { TU_VIC_loyalty_stafford = 2 }
 		add_to_variable = { TU_VIC_loyalty_fife = 2 }
 	}
-	ai_will_do = { base = 3 }
+	ai_will_do = { base = 3 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_e_bribe = {
@@ -876,7 +876,7 @@ TU_VIC_crucible_category = {
 	days_re_enable = 60
 	fire_only_once = no
 	complete_effect = { add_to_variable = { TU_VIC_e_debt = -15 } add_to_variable = { TU_VIC_e_resist = -3 } }
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_e_network = {
@@ -887,7 +887,7 @@ TU_VIC_crucible_category = {
 	days_re_enable = 60
 	fire_only_once = no
 	complete_effect = { add_to_variable = { TU_VIC_e_resist = 10 } add_to_variable = { TU_VIC_e_debt = 6 } }
-	ai_will_do = { base = 2 }
+	ai_will_do = { base = 2 modifier = { factor = 0 political_power < 90 } }
 	}
 
 	TU_VIC_dec_e_sabotage = {
@@ -898,6 +898,6 @@ TU_VIC_crucible_category = {
 	days_re_enable = 120
 	fire_only_once = no
 	complete_effect = { add_to_variable = { TU_VIC_e_debt = 12 } add_to_variable = { TU_VIC_e_resist = 8 } add_stability = -0.01 }
-	ai_will_do = { base = 1 }
+	ai_will_do = { base = 1 modifier = { factor = 0 political_power < 90 } }
 	}
 }
