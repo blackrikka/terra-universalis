@@ -18,7 +18,7 @@ PROJECTS = [
     ("steam", "TU_VIC_steam_heavy", "스팀 나이트 재건", "Rebuild the Steam Knights",
      "옛 스팀 나이트의 증기 갑주를 다시 짓는다. 끝나면 초중장갑 대대 편제(보병 4 + 경전차 4)를 쓸 수 있고 한 개가 수도에 선다.",
      "Rebuild the old Steam Knight armour. When done the heavy battalion template becomes available and one division is raised at the capital.",
-     150, 240, "has_completed_focus = TU_VIC_steam_knight_formation", "", 1),
+     150, 240, "OR = { has_completed_focus = TU_VIC_steam_knight_formation has_completed_focus = TU_VIC_eco_steam_heart }", "", 1),
     ("dread", "TU_VIC_dreadnought", "고속 육상전함 'Dreadnought'", "Fast Landship 'Dreadnought'",
      "철도포를 얹어 길게 늘린 이동포대형 육상전함. 웰링턴 공작의 충성도가 60 이상이거나 산업 헌장 중점을 마쳐야 열린다.",
      "A landship stretched with railway guns into a mobile battery. Needs Wellington loyalty of 60+ or the Industry Charter focus.",

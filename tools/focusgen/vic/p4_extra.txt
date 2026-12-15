@@ -16,7 +16,8 @@
 		}
 
 		completion_reward = {
-			KZD = { puppet = VIC }
+			if = { limit = { country_exists = KZD NOT = { is_subject = yes } } KZD = { puppet = VIC } }
+			remove_ideas = TU_VIC_vacant_throne
 			add_ideas = TU_VIC_kz_extortion
 			set_country_flag = TU_VIC_kz_signed
 			country_event = { id = tu_vic_ev.44 }
@@ -179,6 +180,8 @@
 
 		completion_reward = {
 			remove_ideas = TU_VIC_shard_aftermath
+			set_variable = { TU_VIC_shard = 0 }
+			add_tech_bonus = { name = TU_VIC_kz_shard bonus = 0.75 uses = 1 category = tu_originium_tech category = tu_oripathy_tech }
 			add_stability = 0.05
 		}
 	}
@@ -200,7 +203,7 @@
 		}
 
 		completion_reward = {
-			if = { limit = { country_exists = KZD } KZD = { end_puppet = VIC } }
+			if = { limit = { is_subject_of = KZD } KZD = { end_puppet = VIC } }
 			army_experience = 50
 			add_war_support = 0.10
 		}

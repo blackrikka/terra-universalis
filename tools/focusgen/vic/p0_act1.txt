@@ -52,7 +52,7 @@
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		ai_will_do = {
-			base = 1
+			base = 6
 		}
 
 		completion_reward = {
@@ -76,7 +76,7 @@
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		ai_will_do = {
-			base = 1
+			base = 6
 		}
 
 		completion_reward = {
@@ -99,7 +99,7 @@
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		ai_will_do = {
-			base = 1
+			base = 6
 		}
 
 		completion_reward = {
@@ -140,7 +140,7 @@
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		ai_will_do = {
-			base = 1
+			base = 6
 		}
 
 		completion_reward = {
@@ -199,13 +199,13 @@
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		ai_will_do = {
-			base = 1
+			base = 6
 		}
 
 		completion_reward = {
 			TU_VIC_shard_slow = yes
 			TU_VIC_shard_slow = yes
-			if = { limit = { country_exists = RHO } RHO = { add_opinion_modifier = { target = VIC modifier = TU_dip_trade } } }
+			if = { limit = { country_exists = RHO NOT = { has_war_with = RHO } } RHO = { add_opinion_modifier = { target = VIC modifier = TU_dip_trade } } }
 		}
 	}
 	focus = {
@@ -239,7 +239,7 @@
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		ai_will_do = {
-			base = 1
+			base = 6
 		}
 
 		completion_reward = {
@@ -264,7 +264,7 @@
 
 		completion_reward = {
 			add_to_variable = { TU_VIC_loyalty_wellington = 6 }
-			add_tech_bonus = { name = TU_VIC_a1_tara_ls bonus = 0.75 uses = 1 category = artillery }
+			add_tech_bonus = { name = TU_VIC_a1_tara_ls bonus = 0.75 uses = 1 category = tu_originium_tech }
 		}
 	}
 	focus = {
@@ -297,14 +297,13 @@
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		ai_will_do = {
-			base = 1
+			base = 6
 		}
 
 		completion_reward = {
 			TU_build_forts_2 = yes
 			army_experience = 25
 			add_command_power = 10
-			117 = { add_claim_by = VIC }
 		}
 	}
 	focus = {
@@ -318,14 +317,14 @@
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		ai_will_do = {
-			base = 1
+			base = 6
 		}
 
 		completion_reward = {
 			TU_VIC_shard_slow = yes
 			TU_VIC_shard_slow = yes
 			army_experience = 25
-			if = { limit = { country_exists = KZD } create_wargoal = { type = take_claimed_state target = KZD } }
+			if = { limit = { 117 = { is_controlled_by = KZD } NOT = { has_war_with = KZD } } create_wargoal = { type = take_state_focus target = KZD generator = { 117 } } }
 		}
 	}
 	focus = {
@@ -343,11 +342,12 @@
 		}
 
 		ai_will_do = {
-			base = 1
+			base = 6
 		}
 
 		completion_reward = {
 			remove_ideas = TU_VIC_red_fog
+			if = { limit = { NOT = { has_country_flag = TU_VIC_shard_fired } } set_variable = { TU_VIC_shard = 0 } }
 			country_event = { id = tu_vic_ev.41 }
 		}
 	}

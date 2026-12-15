@@ -12,6 +12,7 @@
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0.2 NOT = { has_completed_focus = TU_VIC_a1_end } }
 		}
 
 		completion_reward = {
@@ -56,7 +57,7 @@
 
 		completion_reward = {
 			TU_build_civ_factory = yes
-			add_tech_bonus = { name = TU_VIC_eco_coal_fields bonus = 0.75 uses = 1 category = industry category = construction_tech }
+			add_tech_bonus = { name = TU_VIC_eco_coal_fields bonus = 0.75 uses = 1 category = excavation_tech }
 		}
 	}
 
@@ -77,7 +78,7 @@
 		completion_reward = {
 			TU_build_railway = yes
 			TU_build_civ_factory = yes
-			add_tech_bonus = { name = TU_VIC_eco_rail_network bonus = 0.75 uses = 1 category = industry category = construction_tech }
+			add_tech_bonus = { name = TU_VIC_eco_rail_network bonus = 0.75 uses = 1 category = train_tech category = construction_tech }
 			TU_build_mil_factory = yes
 			add_tech_bonus = { name = TU_VIC_eco_rail_network bonus = 0.75 uses = 1 category = industry category = construction_tech }
 		}
@@ -134,6 +135,8 @@
 		icon = GFX_goal_generic_construction2
 		x = 0
 		y = 0
+		prerequisite = { focus = TU_VIC_eco_power_grid }
+		prerequisite = { focus = TU_VIC_eco_oil_refineries }
 		cost = 15
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -164,10 +167,13 @@
 		}
 
 		completion_reward = {
-			TU_build_civ_factory = yes
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = originium_refinery level = 1 instant_build = yes }
+			}
 			add_stability = 0.03
 			add_manpower = 10000
-			add_tech_bonus = { name = TU_VIC_eco_oil_refineries bonus = 0.75 uses = 1 category = tu_oripathy_tech }
+			add_tech_bonus = { name = TU_VIC_eco_oil_refineries bonus = 0.75 uses = 1 category = tu_originium_tech category = tu_oripathy_tech }
 		}
 	}
 
@@ -190,8 +196,7 @@
 			add_political_power = 60
 			add_tech_bonus = { name = TU_VIC_eco_rubber_import bonus = 0.75 uses = 1 category = industry }
 			TU_build_infrastructure = yes
-			add_doctrine_cost_reduction = { name = TU_VIC_eco_rubber_import cost_reduction = 0.4 uses = 1 category = land_doctrine }
-			army_experience = 25
+			add_equipment_to_stockpile = { type = convoy_1 amount = 10 }
 		}
 	}
 
@@ -217,7 +222,6 @@
 			add_political_power = 60
 			add_stability = 0.03
 			TU_build_civ_factory = yes
-			add_political_power = 60
 			add_tech_bonus = { name = TU_VIC_eco_steel_export bonus = 0.75 uses = 1 category = industry }
 			random_owned_controlled_state = { add_resource = { type = steel amount = 4 } }
 		}
@@ -306,15 +310,13 @@
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0.2 NOT = { has_completed_focus = TU_VIC_a1_end } }
 		}
 
 		completion_reward = {
 			add_doctrine_cost_reduction = { name = TU_VIC_eco_knight_recruit cost_reduction = 0.25 uses = 1 category = land_doctrine }
 			army_experience = 15
 			add_tech_bonus = { name = TU_VIC_eco_knight_recruit bonus = 0.75 uses = 1 category = armor }
-			add_doctrine_cost_reduction = { name = TU_VIC_eco_knight_recruit cost_reduction = 0.4 uses = 1 category = land_doctrine }
-			add_doctrine_cost_reduction = { name = TU_VIC_eco_knight_recruit cost_reduction = 0.4 uses = 1 category = land_doctrine }
-			army_experience = 25
 			add_doctrine_cost_reduction = { name = TU_VIC_eco_knight_recruit cost_reduction = 0.4 uses = 1 category = land_doctrine }
 			army_experience = 25
 		}
@@ -360,7 +362,6 @@
 			add_ideas = TU_VIC_eco_knight_doctrine
 			add_tech_bonus = { name = TU_VIC_eco_armour_doctrine bonus = 0.75 uses = 1 category = armor }
 			add_doctrine_cost_reduction = { name = TU_VIC_eco_armour_doctrine cost_reduction = 0.4 uses = 1 category = land_doctrine }
-			add_doctrine_cost_reduction = { name = TU_VIC_eco_armour_doctrine cost_reduction = 0.4 uses = 1 category = land_doctrine }
 			army_experience = 25
 			add_tech_bonus = { name = TU_VIC_eco_armour_doctrine bonus = 0.75 uses = 1 category = electronics category = tu_originium_tech }
 		}
@@ -394,6 +395,7 @@
 		icon = GFX_goal_generic_army_tanks
 		x = 0
 		y = 0
+		prerequisite = { focus = TU_VIC_eco_armour_doctrine }
 		cost = 20
 
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -410,8 +412,6 @@
 			add_doctrine_cost_reduction = { name = TU_VIC_eco_steam_heart cost_reduction = 0.4 uses = 1 category = land_doctrine }
 			TU_build_mil_factory = yes
 			add_tech_bonus = { name = TU_VIC_eco_steam_heart bonus = 0.75 uses = 1 category = infantry_weapons }
-			army_experience = 25
-			add_doctrine_cost_reduction = { name = TU_VIC_eco_steam_heart cost_reduction = 0.4 uses = 1 category = land_doctrine }
 			army_experience = 25
 		}
 	}
@@ -445,6 +445,7 @@
 		icon = GFX_goal_generic_army_tanks
 		x = 0
 		y = 0
+		prerequisite = { focus = TU_VIC_eco_steam_heart }
 		cost = 20
 
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -493,9 +494,11 @@
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0.2 NOT = { has_completed_focus = TU_VIC_a1_end } }
 		}
 
 		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy_1 amount = 20 }
 			TU_build_civ_factory = yes
 			add_political_power = 60
 			add_stability = 0.03
@@ -536,6 +539,7 @@
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0.2 NOT = { has_completed_focus = TU_VIC_a1_end } }
 		}
 
 		completion_reward = {
@@ -588,9 +592,6 @@
 			air_experience = 25
 			TU_build_mil_factory = yes
 			add_tech_bonus = { name = TU_VIC_eco_fighter_squadron bonus = 0.75 uses = 1 category = industry category = construction_tech }
-			add_tech_bonus = { name = TU_VIC_eco_fighter_squadron bonus = 0.75 uses = 1 category = light_fighter category = tactical_bomber }
-			add_doctrine_cost_reduction = { name = TU_VIC_eco_fighter_squadron cost_reduction = 0.4 uses = 1 category = air_doctrine }
-			air_experience = 25
 		}
 	}
 
@@ -609,8 +610,9 @@
 		}
 
 		completion_reward = {
+			add_equipment_to_stockpile = { type = transport_plane_equipment_1 amount = 20 producer = VIC }
 			TU_build_mil_factory = yes
-			add_tech_bonus = { name = TU_VIC_eco_airship_fleet bonus = 0.75 uses = 1 category = light_fighter category = tactical_bomber }
+			add_tech_bonus = { name = TU_VIC_eco_airship_fleet bonus = 0.75 uses = 1 category = tactical_bomber category = cat_strategic_bomber }
 			add_doctrine_cost_reduction = { name = TU_VIC_eco_airship_fleet cost_reduction = 0.4 uses = 1 category = air_doctrine }
 			air_experience = 25
 			TU_build_civ_factory = yes
@@ -687,6 +689,7 @@
 		icon = GFX_goal_generic_air_fighter2
 		x = 0
 		y = 0
+		prerequisite = { focus = TU_VIC_eco_air_base_network }
 		cost = 20
 
 		search_filters = { FOCUS_FILTER_AIR_XP }
@@ -697,13 +700,11 @@
 
 		completion_reward = {
 			add_ideas = TU_VIC_eco_jet_age
-			add_tech_bonus = { name = TU_VIC_eco_jet_program bonus = 1.0 uses = 1 category = industry category = construction_tech }
-			add_tech_bonus = { name = TU_VIC_eco_jet_program bonus = 1.0 uses = 1 category = light_fighter category = tactical_bomber }
+			add_tech_bonus = { name = TU_VIC_eco_jet_program bonus = 1.0 uses = 1 technology = tu_cargo_rigging technology = tu_airship_mooring }
+			add_tech_bonus = { name = TU_VIC_eco_jet_program bonus = 1.0 uses = 1 category = light_fighter category = cas_bomber }
 			add_doctrine_cost_reduction = { name = TU_VIC_eco_jet_program cost_reduction = 0.5 uses = 1 category = air_doctrine }
 			air_experience = 40
 			add_tech_bonus = { name = TU_VIC_eco_jet_program bonus = 1.0 uses = 1 category = light_fighter category = tactical_bomber }
-			add_doctrine_cost_reduction = { name = TU_VIC_eco_jet_program cost_reduction = 0.5 uses = 1 category = air_doctrine }
-			air_experience = 40
 		}
 	}
 
@@ -719,12 +720,12 @@
 
 		ai_will_do = {
 			base = 1
+			modifier = { factor = 0.2 NOT = { has_completed_focus = TU_VIC_a1_end } }
 		}
 
 		completion_reward = {
 			add_doctrine_cost_reduction = { name = TU_VIC_eco_royal_academy cost_reduction = 0.25 uses = 1 category = land_doctrine }
 			army_experience = 15
-			add_tech_bonus = { name = TU_VIC_eco_royal_academy bonus = 0.75 uses = 1 category = electronics category = tu_originium_tech }
 			add_tech_bonus = { name = TU_VIC_eco_royal_academy bonus = 0.75 uses = 1 category = electronics category = tu_originium_tech }
 		}
 	}
@@ -766,9 +767,8 @@
 		completion_reward = {
 			add_ideas = TU_VIC_eco_research_lab
 			add_tech_bonus = { name = TU_VIC_eco_steam_engineering bonus = 0.75 uses = 1 category = electronics category = tu_originium_tech }
-			add_tech_bonus = { name = TU_VIC_eco_steam_engineering bonus = 0.75 uses = 1 category = electronics category = tu_originium_tech }
 			add_tech_bonus = { name = TU_VIC_eco_steam_engineering bonus = 1.0 uses = 1 category = electronics category = tu_originium_tech }
-			add_tech_bonus = { name = TU_VIC_eco_steam_engineering bonus = 0.75 uses = 1 category = infantry_weapons }
+			add_tech_bonus = { name = TU_VIC_eco_steam_engineering bonus = 0.75 uses = 1 category = train_tech }
 			army_experience = 25
 		}
 	}
@@ -789,8 +789,6 @@
 
 		completion_reward = {
 			add_tech_bonus = { name = TU_VIC_eco_research_grants bonus = 0.75 uses = 1 category = electronics category = tu_originium_tech }
-			add_tech_bonus = { name = TU_VIC_eco_research_grants bonus = 0.75 uses = 1 category = electronics category = tu_originium_tech }
-			add_tech_bonus = { name = TU_VIC_eco_research_grants bonus = 0.75 uses = 1 category = electronics category = tu_originium_tech }
 		}
 	}
 
@@ -810,7 +808,6 @@
 
 		completion_reward = {
 			add_tech_bonus = { name = TU_VIC_eco_university_expansion bonus = 0.75 uses = 1 category = electronics category = tu_originium_tech }
-			add_tech_bonus = { name = TU_VIC_eco_university_expansion bonus = 0.75 uses = 1 category = electronics category = tu_originium_tech }
 		}
 	}
 
@@ -820,6 +817,7 @@
 		icon = GFX_goal_generic_scientific_exchange
 		x = 0
 		y = 0
+		prerequisite = { focus = TU_VIC_eco_steam_engineering }
 		cost = 20
 
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -829,9 +827,9 @@
 		}
 
 		completion_reward = {
+			add_research_slot = 1
 			add_ideas = TU_VIC_eco_knowledge_hall
 			add_tech_bonus = { name = TU_VIC_eco_research_hall bonus = 1.0 uses = 1 category = electronics category = tu_originium_tech }
-			add_tech_bonus = { name = TU_VIC_eco_research_hall bonus = 0.75 uses = 1 category = electronics category = tu_originium_tech }
-			add_tech_bonus = { name = TU_VIC_eco_research_hall bonus = 1.0 uses = 1 category = electronics category = tu_originium_tech }
+			add_tech_bonus = { name = TU_VIC_eco_research_hall bonus = 0.75 uses = 1 category = tu_oripathy_tech }
 		}
 	}

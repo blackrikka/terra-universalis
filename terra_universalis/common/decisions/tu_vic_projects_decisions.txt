@@ -4,7 +4,7 @@ TU_VIC_projects_category = {
 		icon = GFX_decision_generic_military
 		allowed = { original_tag = VIC }
 		visible = {
-			has_completed_focus = TU_VIC_steam_knight_formation
+			OR = { has_completed_focus = TU_VIC_steam_knight_formation has_completed_focus = TU_VIC_eco_steam_heart }
 			NOT = { has_country_flag = TU_VIC_proj_steam_done }
 		}
 		cost = 150

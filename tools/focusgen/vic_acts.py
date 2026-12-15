@@ -68,52 +68,53 @@ ACT1 = [
     ("a1_reform_press", "지하 인쇄소", "Underground Presses", "론디니움에서 새어 나온 소식을 찍어 퍼뜨린다. 스태퍼드의 영향력이 오르고 안정도가 오른다.", "Print and spread word that leaks from Londinium. Stafford gains influence; stability rises.", 10,
      ["a1_selfsalv"], [], [INF("stafford", 10), "add_stability = 0.03", "add_political_power = 25"], "GFX_goal_generic_propaganda", []),
     ("a1_reform_rhodes", "로도스 침투조 연락", "Contact the Rhodes Island Team", "로도스 아일랜드 침투조와 연락선을 만든다. 파편이 늦춰진다.", "Open a line to the Rhodes Island infiltration team. The Shard slows.", 10,
-     ["a1_selfsalv"], [], [SLOW, SLOW, "if = { limit = { country_exists = RHO } RHO = { add_opinion_modifier = { target = VIC modifier = TU_dip_trade } } }"], "GFX_goal_generic_secret_weapon", []),
-    ("a1_reform_militia", "시민 무장", "Arm the Citizens", "시민들에게 소총을 나눠 준다. 인력과 보병 장비를 얻는다.", "Hand out rifles to citizens. Gain manpower and infantry equipment.", 10,
+     ["a1_selfsalv"], [], [SLOW, SLOW, "if = { limit = { country_exists = RHO NOT = { has_war_with = RHO } } RHO = { add_opinion_modifier = { target = VIC modifier = TU_dip_trade } } }"], "GFX_goal_generic_secret_weapon", []),
+    ("a1_reform_militia", "시민 무장", "Arm the Citizens", "자구군 연락소를 통해 시민 수비대에 석궁과 방호 장구를 지급한다. 인력과 보병 장비를 얻는다.", "Supply the civilian guard with crossbows and protective gear through Corps contacts. Gain manpower and infantry equipment.", 10,
      ["a1_selfsalv"], [], ["add_manpower = 20000", "add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = VIC }", INF("godolphin", 10)], "GFX_goal_generic_small_arms", []),
     # 타라
     ("a1_tara_envoy", "타라 밀사", "Envoy from Tara", "더블린의 타라 세력과 밀사를 주고받는다. 웰링턴과 윈더미어의 영향력이 오른다.", "Exchange envoys with the Tara faction in Dublinn. Wellington and Windermere gain influence.", 10,
      ["a1_wellington"], [], [INF("wellington", 10), INF("windermere", 8), "add_political_power = 25"], "GFX_goal_generic_political_pressure", []),
-    ("a1_tara_ls", "육상전함 정비", "Overhaul the Land Battleships", "웰링턴의 육상전함을 정비한다. 포병 연구 보너스와 웰링턴 충성도.", "Overhaul Wellington's land battleships. An artillery research bonus and Wellington loyalty.", 10,
-     ["a1_wellington"], [], [LOY("wellington", 6), "add_tech_bonus = { name = TU_VIC_a1_tara_ls bonus = 0.75 uses = 1 category = artillery }"], "GFX_goal_generic_army_tanks", []),
+    ("a1_tara_ls", "육상전함 정비", "Overhaul the Land Battleships", "웰링턴의 육상전함을 정비한다. 오리지늄 공학 연구 보너스를 얻고 웰링턴의 충성도가 오른다.", "Overhaul Wellington's land battleships. Gain an Originium engineering bonus and Wellington’s loyalty.", 10,
+     ["a1_wellington"], [], [LOY("wellington", 6), "add_tech_bonus = { name = TU_VIC_a1_tara_ls bonus = 0.75 uses = 1 category = tu_originium_tech }"], "GFX_goal_generic_army_tanks", []),
     ("a1_tara_junta", "군부 결속", "Bind the Military", "군부 공작들을 한 편으로 묶는다. 윈더미어 충성도와 육군 경험치.", "Bind the military dukes together. Windermere loyalty and army experience.", 10,
      ["a1_wellington"], [], [LOY("windermere", 10), "army_experience = 40"], "GFX_goal_generic_major_war", []),
     # 합류
     ("a1_siege", "론디니움 포위망 구축", "Encircle Londinium", "론디니움 둘레에 요새와 보급선을 쌓는다. 어느 쪽에 비중을 두었든 이어서 할 수 있다.",
      "Raise forts and supply lines around Londinium. Open to whichever emphasis you chose.", 10,
-     [["a1_noble_council", "a1_reform_rhodes", "a1_tara_envoy"]], [], ["TU_build_forts_2 = yes", "army_experience = 25", "add_command_power = 10", "117 = { add_claim_by = VIC }"],
+     [["a1_noble_council", "a1_reform_rhodes", "a1_tara_envoy"]], [], ["TU_build_forts_2 = yes", "army_experience = 25", "add_command_power = 10"],
      "GFX_goal_generic_construct_infrastructure", []),
-    ("a1_shard_stop", "파편 저지 작전", "Operation: Halt the Shard", "론디니움 탈환 작전을 연다. 카즈델을 상대로 영유권 전쟁 목표를 얻고 파편을 늦춘다.",
-     "Launch the operation to retake Londinium. Gain a claim war goal against Kazdel and slow the Shard.", 10, ["a1_siege"], [],
-     [SLOW, SLOW, "army_experience = 25", "if = { limit = { country_exists = KZD } create_wargoal = { type = take_claimed_state target = KZD } }"],
+    ("a1_shard_stop", "파편 저지 작전", "Operation: Halt the Shard", "론디니움 탈환 작전을 연다. 카즈델을 상대로 파편을 늦춘다. 카즈델이 론디니움을 점거 중이고 아직 전쟁 중이 아니면 론디니움 탈환 전쟁 목표를 얻는다.",
+     "Launch the operation to retake Londinium. Slow the Shard and gain a war goal for Londinium if Kazdel still controls the city and is at peace with Victoria.", 10, ["a1_siege"], [],
+     [SLOW, SLOW, "army_experience = 25", "if = { limit = { 117 = { is_controlled_by = KZD } NOT = { has_war_with = KZD } } create_wargoal = { type = take_state_focus target = KZD generator = { 117 } } }"],
      "GFX_goal_generic_major_war", []),
-    ("a1_end", "사변의 종결", "End of the Londinium Incident", "론디니움을 되찾았거나 파편이 발동한 뒤에 찍을 수 있다. 세력 균형이 2막의 정치 루트를 정한다.",
-     "Available once Londinium is retaken or the Shard has fired. The balance of factions decides the route of Act 2.", 5, ["a1_shard_stop"], [],
-     ["remove_ideas = TU_VIC_red_fog", "country_event = { id = tu_vic_ev.41 }"], "GFX_goal_generic_neutrality_focus",
+    ("a1_end", "사변의 종결", "End of the Londinium Incident", "론디니움을 되찾았거나 파편이 발동한 뒤에 찍을 수 있다. 파편이 발동했다면 살카즈의 용광로가 열린다. 수도를 지켜 냈다면 공작 세력의 영향력에 따라 다음 정부를 정한다.",
+     "Available once Londinium is retaken or the Shard has fired. The Sarkaz Crucible opens if the Shard fired. Otherwise, the ducal factions decide the next government.", 5, ["a1_shard_stop"], [],
+     ["remove_ideas = TU_VIC_red_fog", "if = { limit = { NOT = { has_country_flag = TU_VIC_shard_fired } } set_variable = { TU_VIC_shard = 0 } }", "country_event = { id = tu_vic_ev.41 }"], "GFX_goal_generic_neutrality_focus",
      ["OR = { controls_state = 117 has_country_flag = TU_VIC_shard_fired }"]),
 ]
 
 # 카즈델 강탈 루트 (배드엔딩 분기에서 되살아나는 길)
 KZ = [
-    ("kz_head", "살카즈의 용광로", "The Sarkaz Crucible", "파편이 깨어난 빅토리아는 살카즈의 용광로가 된다. 테레시스가 '보호'를 대가로 공업을 요구하고, 고해신부가 빅토리아의 얼굴이 된다. 서명하면 카즈델의 보호국이 된다.",
-     "With the Shard awake, Victoria becomes a Sarkaz crucible. Theresis demands industry in return for 'protection' and the Confessor becomes the face of Victoria. Signing makes Victoria a Kazdel protectorate.", 5, ["a1_end"],
-     ["KZD = { puppet = VIC }", "add_ideas = TU_VIC_kz_extortion", "set_country_flag = TU_VIC_kz_signed",
+    ("kz_head", "살카즈의 용광로", "The Sarkaz Crucible", "파편이 깨어나자 카즈델 군사위원회가 공업 징발과 과도 정부 수립을 요구한다. 조약에 서명하고 테레시스와 고해신부 중 지도자를 정한다.",
+     "With the Shard awake, Victoria becomes a Sarkaz crucible. Theresis demands industry in return for 'protection' and calls for a provisional government. Signing makes Victoria a Kazdel protectorate.", 5, ["a1_end"],
+     ["if = { limit = { country_exists = KZD NOT = { is_subject = yes } } KZD = { puppet = VIC } }", "remove_ideas = TU_VIC_vacant_throne", "add_ideas = TU_VIC_kz_extortion", "set_country_flag = TU_VIC_kz_signed",
       "country_event = { id = tu_vic_ev.44 }"]),
     ("kz_levy", "공업 징발", "Industrial Levy", "카즈델이 공장 가동분을 징발해 간다. 대신 정치력을 얻는다.", "Kazdel seizes part of the factory output. In return, political power.", 10, ["kz_head"], ["add_political_power = 100"]),
     ("kz_governor", "총독부 협력", "Cooperate with the Governorate", "총독부에 협력해 숨 돌릴 틈을 번다. 안정도가 오르지만 저항이 식는다.", "Cooperate with the governorate to buy breathing space. Stability rises, resistance cools.", 10, ["kz_levy"],
      ["add_stability = 0.05", "add_political_power = 75"]),
     ("kz_dukes", "공작령 보장", "Guarantee the Ducal Estates", "공작들의 영지를 보장하고 충성을 산다. 모든 공작의 충성도가 오른다.", "Guarantee the ducal estates and buy loyalty. Every duke's loyalty rises.", 10, ["kz_governor"],
      [LOY("caster", 8), LOY("wellington", 8), LOY("windermere", 8), LOY("godolphin", 8), LOY("normandy", 8), LOY("abercorn", 8), LOY("stafford", 8), LOY("fife", 8)]),
-    ("kz_resist", "지하 저항망", "Underground Resistance", "징발 속에서 지하 저항망을 짠다. 인력과 육군 경험치.", "Weave an underground resistance under the levy. Manpower and army experience.", 10, ["kz_levy"],
+    ("kz_resist", "지하 저항망", "Underground Resistance", "자구군 연락망을 되살려 일손과 수비대를 확보한다.", "Restore the Corps’ underground network to recruit local workers and defenders.", 10, ["kz_levy"],
      ["add_manpower = 30000", "army_experience = 40"]),
     ("kz_arms", "비밀 무기고", "Secret Arsenals", "징발에서 빼돌린 무기를 숨긴다. 보병 장비와 군수 공장.", "Hide weapons diverted from the levy. Infantry equipment and a military factory.", 10, ["kz_resist"],
      ["add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = VIC }", "TU_build_mil_factory = yes"]),
-    ("kz_strikes", "공장 파업 조직", "Organise Factory Strikes", "공장마다 파업을 조직해 징발을 늦춘다. 공작들의 불만이 영지마다 번진다.", "Organise strikes factory by factory to slow the levy.", 10, ["kz_resist"],
+    ("kz_strikes", "공장 파업 조직", "Organise Factory Strikes", "공장마다 파업을 조직해 징발을 늦춘다. 파업 위원회가 노동자들과 협력해 도시 밖의 생산 시설을 확보한다.", "Strike committees work with labourers to secure production sites beyond the city.", 10, ["kz_resist"],
      ["add_political_power = 50", "TU_build_civ_factory = yes"]),
-    ("kz_shard", "파편 해체 공작", "Dismantle the Shard", "자구군과 로도스의 도움으로 파편을 해체한다. 재앙 국민정신이 사라진다.", "With the Self-Salvation Corps and Rhodes Island, dismantle the Shard. The calamity spirit is lifted.", 15,
-     ["kz_arms", "kz_strikes"], ["remove_ideas = TU_VIC_shard_aftermath", "add_stability = 0.05"]),
+    ("kz_shard", "파편 해체 공작", "Dismantle the Shard", "구호대와 자구군이 파편을 해체한다. 재앙 국민정신과 파편 활성도를 없애고 오리지늄 공학과 광석병·재앙 대응 연구를 지원한다.", "Relief teams and the Corps dismantle the Shard. Clear its activation and national spirit, and fund Originium and Oripathy research.", 15,
+     ["kz_arms", "kz_strikes"], ["remove_ideas = TU_VIC_shard_aftermath", "set_variable = { TU_VIC_shard = 0 }",
+      "add_tech_bonus = { name = TU_VIC_kz_shard bonus = 0.75 uses = 1 category = tu_originium_tech category = tu_oripathy_tech }", "add_stability = 0.05"]),
     ("kz_uprising", "독립 봉기", "Uprising for Independence", "모든 것을 걸고 봉기한다. 카즈델의 보호국에서 벗어난다.", "Rise up with everything at stake. Victoria breaks free of its Kazdel protector.", 15, ["kz_shard"],
-     ["if = { limit = { country_exists = KZD } KZD = { end_puppet = VIC } }", "army_experience = 50", "add_war_support = 0.10"]),
+     ["if = { limit = { is_subject_of = KZD } KZD = { end_puppet = VIC } }", "army_experience = 50", "add_war_support = 0.10"]),
     ("kz_free", "자유 빅토리아", "A Free Victoria", "강탈은 끝났다. 징발 국민정신이 사라지고 공업이 돌아온다.", "The extortion is over. The levy lifts and industry returns.", 15, ["kz_uprising"],
      ["remove_ideas = TU_VIC_kz_extortion", "TU_build_civ_factory = yes", "TU_build_civ_factory = yes", "add_stability = 0.10"]),
 ]
@@ -136,8 +137,14 @@ def focus_text(fid, icon, pre, me, cost, effects, available=(), route=None, ai=1
     return "\n".join(out)
 
 
+INCIDENT_PRIORITY = {
+    "a1_mobilize", "a1_selfsalv", "a1_wellington", "a1_noble_council", "a1_reform_rhodes",
+    "a1_tara_envoy", "a1_siege", "a1_shard_stop", "a1_end",
+}
+
+
 def write_parts():
-    a1 = "".join(focus_text(i, ic, pre, me, c, eff, av) for i, _, _, _, _, c, pre, me, eff, ic, av in ACT1)
+    a1 = "".join(focus_text(i, ic, pre, me, c, eff, av, ai=6 if i in INCIDENT_PRIORITY else 1) for i, _, _, _, _, c, pre, me, eff, ic, av in ACT1)
     (HERE / "vic" / "p0_act1.txt").write_text(a1, encoding="utf-8")
     kz = "".join(focus_text(i, "GFX_goal_generic_neutrality_focus" if n == 0 else "GFX_goal_generic_secret_weapon", pre, [], c, eff, route="kzd")
                  for n, (i, _, _, _, _, c, pre, eff) in enumerate(KZ))
@@ -318,15 +325,20 @@ LEADER_EV = {
 def leader_events():
     out = ""
     for n, (_, _, _, _, _, opts) in LEADER_EV.items():
+        party = "democratic" if n == 43 else "fascism"
+        elections = "yes" if n == 43 else "no"
+        news = {42: 18, 43: 19}.get(n)
+        announcement = "\t\tevery_country = { news_event = { id = tu_vic_ev.%d days = 0 } }\n" % news if news else ""
         body = ""
         for key, ch, ideo, k, e, trig in opts:
             body += """	option = {
 		name = tu_vic_ev.%d.%s
 %s		ai_chance = { factor = 10 }
+		set_politics = { ruling_party = %s elections_allowed = %s }
 		recruit_character = %s
 		promote_character = { character = %s ideology = %s }
-	}
-""" % (n, key, ("\t\ttrigger = { %s }\n" % trig) if trig else "", ch, ch, ideo)
+%s	}
+""" % (n, key, ("\t\ttrigger = { %s }\n" % trig) if trig else "", party, elections, ch, ch, ideo, announcement)
         out += """
 # %d. leader candidates of an Act 2 route (spec 80).
 country_event = {
