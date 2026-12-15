@@ -161,5 +161,53 @@ ideas = {
 				production_speed_buildings_factor = 0.15
 			}
 		}
+		TU_VIC_e_t1 = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription = 0.01
+				war_support_factor = 0.04
+			}
+		}
+		TU_VIC_e_t2 = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription = 0.02
+				army_attack_factor = 0.05
+				war_support_factor = 0.06
+			}
+		}
+		TU_VIC_crucible_free = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.25
+				production_speed_buildings_factor = 0.25
+				conscription = 0.04
+				war_support_factor = 0.15
+				stability_factor = 0.12
+				experience_gain_army_factor = 0.25
+			}
+		}
+		TU_VIC_crucible_master = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.30
+				production_speed_buildings_factor = 0.30
+				research_speed_factor = 0.15
+				political_power_gain = 0.20
+				stability_factor = 0.08
+			}
+		}
 	}
 }

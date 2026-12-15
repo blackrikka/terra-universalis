@@ -10216,6 +10216,600 @@ guiTypes = {
 
 	}
 	containerWindowType = {
+		name = "TU_VIC_crucible_status_window"
+		position = { x = 0 y = 0 }
+		size = { width = 100% height = 88 }
+
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_bg"
+			spriteType = "GFX_tu_status_row_full"
+			position = { x = 18 y = 0 }
+		}
+		instantTextBoxType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_label"
+			position = { x = 26 y = 4 }
+			font = "hoi_16mbs"
+			maxWidth = 350
+			maxHeight = 18
+			text = "TU_STATUS_TU_VIC_e_debt_label"
+			format = left
+			fixedsize = yes
+		}
+		instantTextBoxType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_value"
+			position = { x = 380 y = 4 }
+			font = "hoi_16mbs"
+			maxWidth = 100
+			maxHeight = 18
+			text = "TU_STATUS_TU_VIC_e_debt_value"
+			format = right
+			fixedsize = yes
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_e01"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 26 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_f01"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 26 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_e02"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 48 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_f02"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 48 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_e03"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 70 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_f03"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 70 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_e04"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 92 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_f04"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 92 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_e05"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 114 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_f05"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 114 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_e06"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 136 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_f06"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 136 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_e07"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 158 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_f07"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 158 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_e08"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 180 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_f08"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 180 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_e09"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 202 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_f09"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 202 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_e10"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 224 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_f10"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 224 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_e11"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 246 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_f11"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 246 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_e12"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 268 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_f12"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 268 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_e13"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 290 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_f13"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 290 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_e14"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 312 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_f14"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 312 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_e15"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 334 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_f15"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 334 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_e16"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 356 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_f16"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 356 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_e17"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 378 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_f17"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 378 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_e18"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 400 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_f18"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 400 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_e19"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 422 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_f19"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 422 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_e20"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 444 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_f20"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 4
+			position = { x = 444 y = 23 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_t30"
+			spriteType = "GFX_tu_status_tick"
+			position = { x = 156 y = 20 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_t40"
+			spriteType = "GFX_tu_status_tick"
+			position = { x = 200 y = 20 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_t50"
+			spriteType = "GFX_tu_status_tick"
+			position = { x = 244 y = 20 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_t60"
+			spriteType = "GFX_tu_status_tick"
+			position = { x = 288 y = 20 }
+		}
+		instantTextBoxType = {
+			name = "tu_st_vic_crucible_tu_vic_e_debt_tip"
+			position = { x = 18 y = 0 }
+			maxWidth = 470
+			maxHeight = 38
+			text = ""
+			pdx_tooltip = TU_STATUS_TU_VIC_e_debt_tt
+		}
+
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_bg"
+			spriteType = "GFX_tu_status_row_full"
+			position = { x = 18 y = 42 }
+		}
+		instantTextBoxType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_label"
+			position = { x = 26 y = 46 }
+			font = "hoi_16mbs"
+			maxWidth = 350
+			maxHeight = 18
+			text = "TU_STATUS_TU_VIC_e_resist_label"
+			format = left
+			fixedsize = yes
+		}
+		instantTextBoxType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_value"
+			position = { x = 380 y = 46 }
+			font = "hoi_16mbs"
+			maxWidth = 100
+			maxHeight = 18
+			text = "TU_STATUS_TU_VIC_e_resist_value"
+			format = right
+			fixedsize = yes
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_e01"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 26 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_f01"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 26 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_e02"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 48 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_f02"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 48 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_e03"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 70 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_f03"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 70 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_e04"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 92 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_f04"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 92 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_e05"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 114 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_f05"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 114 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_e06"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 136 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_f06"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 136 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_e07"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 158 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_f07"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 158 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_e08"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 180 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_f08"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 180 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_e09"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 202 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_f09"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 202 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_e10"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 224 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_f10"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 224 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_e11"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 246 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_f11"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 246 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_e12"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 268 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_f12"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 268 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_e13"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 290 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_f13"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 290 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_e14"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 312 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_f14"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 312 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_e15"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 334 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_f15"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 334 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_e16"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 356 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_f16"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 356 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_e17"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 378 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_f17"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 378 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_e18"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 400 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_f18"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 400 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_e19"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 422 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_f19"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 422 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_e20"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 1
+			position = { x = 444 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_f20"
+			spriteType = "GFX_tu_status_seg_20"
+			frame = 3
+			position = { x = 444 y = 65 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_t30"
+			spriteType = "GFX_tu_status_tick"
+			position = { x = 156 y = 62 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_t40"
+			spriteType = "GFX_tu_status_tick"
+			position = { x = 200 y = 62 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_t65"
+			spriteType = "GFX_tu_status_tick"
+			position = { x = 310 y = 62 }
+		}
+		iconType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_t80"
+			spriteType = "GFX_tu_status_tick"
+			position = { x = 375 y = 62 }
+		}
+		instantTextBoxType = {
+			name = "tu_st_vic_crucible_tu_vic_e_resist_tip"
+			position = { x = 18 y = 42 }
+			maxWidth = 470
+			maxHeight = 38
+			text = ""
+			pdx_tooltip = TU_STATUS_TU_VIC_e_resist_tt
+		}
+
+	}
+	containerWindowType = {
 		name = "TU_VIC_dissolve_status_window"
 		position = { x = 0 y = 0 }
 		size = { width = 100% height = 130 }

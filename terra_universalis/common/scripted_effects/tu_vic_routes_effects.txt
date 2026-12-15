@@ -205,3 +205,54 @@ TU_VIC_route_monthly_drc = {
 		country_event = { id = tu_vic_c.20 }
 	}
 }
+
+# 살카즈의 용광로: 처음 한 번
+TU_VIC_route_init_kzd = {
+	set_variable = { TU_VIC_e_debt = 20 }
+	set_variable = { TU_VIC_e_resist = 5 }
+	set_variable = { TU_VIC_e_ind = 0 }
+	set_variable = { TU_VIC_e_stab = 0 }
+	add_dynamic_modifier = { modifier = TU_VIC_crucible_toll }
+}
+
+# 매달: 카즈델의 공납 요구가 밀린다 (테레시스는 더 가혹하고 고해신부는 덜 가혹하다). 밀린 공납이 클수록 공장 출력과 안정도가 깎인다
+TU_VIC_route_monthly_kzd = {
+	add_to_variable = { TU_VIC_e_debt = 6 }
+	if = { limit = { has_country_leader = { character = TU_VIC_theresis_leader ruling_only = yes } } add_to_variable = { TU_VIC_e_debt = 4 } }
+	if = { limit = { has_country_leader = { character = TU_VIC_confessor_leader ruling_only = yes } } add_to_variable = { TU_VIC_e_resist = 1 } }
+	# 조용히 바치고 있으면 저항이 은밀히 자란다. 가혹하게 눌리면 꺾인다
+	if = { limit = { check_variable = { TU_VIC_e_debt < 30 } } add_to_variable = { TU_VIC_e_resist = 2 } }
+	if = { limit = { check_variable = { TU_VIC_e_debt > 60 } } add_to_variable = { TU_VIC_e_resist = -1 } }
+	clamp_variable = { var = TU_VIC_e_debt min = 0 max = 100 }
+	clamp_variable = { var = TU_VIC_e_resist min = 0 max = 100 }
+	set_variable = { TU_VIC_e_ind = 0 }
+	set_variable = { TU_VIC_e_stab = 0 }
+	if = {
+		limit = { check_variable = { TU_VIC_e_debt > 40 } }
+		set_variable = { TU_VIC_e_ind = TU_VIC_e_debt }
+		subtract_from_variable = { TU_VIC_e_ind = 40 }
+		multiply_variable = { TU_VIC_e_ind = -0.0025 }
+		set_variable = { TU_VIC_e_stab = TU_VIC_e_ind }
+		multiply_variable = { TU_VIC_e_stab = 0.6 }
+	}
+	if = {
+		limit = { check_variable = { TU_VIC_e_debt > 60 } NOT = { has_country_flag = TU_VIC_e_punish_cd } }
+		set_country_flag = { flag = TU_VIC_e_punish_cd days = 90 }
+		country_event = { id = tu_vic_e.1 }
+	}
+	if = {
+		limit = { check_variable = { TU_VIC_e_resist > 65 } NOT = { has_idea = TU_VIC_e_t2 } }
+		remove_ideas = TU_VIC_e_t1
+		add_ideas = TU_VIC_e_t2
+	}
+	else_if = {
+		limit = { check_variable = { TU_VIC_e_resist > 40 } NOT = { has_idea = TU_VIC_e_t1 } NOT = { has_idea = TU_VIC_e_t2 } }
+		add_ideas = TU_VIC_e_t1
+	}
+	# 후반 대폭발: 저항 80 이상 + 밀린 공납 50 미만이면 용광로가 터진다
+	if = {
+		limit = { check_variable = { TU_VIC_e_resist > 79 } check_variable = { TU_VIC_e_debt < 50 } NOT = { has_country_flag = TU_VIC_e_payoff } }
+		set_country_flag = TU_VIC_e_payoff
+		country_event = { id = tu_vic_e.20 }
+	}
+}

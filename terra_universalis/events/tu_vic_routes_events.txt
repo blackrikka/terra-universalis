@@ -3,6 +3,7 @@ add_namespace = tu_vic_b
 add_namespace = tu_vic_d
 add_namespace = tu_vic_a
 add_namespace = tu_vic_c
+add_namespace = tu_vic_e
 
 country_event = {
 	id = tu_vic_b.1
@@ -408,5 +409,79 @@ country_event = {
 		set_country_flag = TU_VIC_dread_ready
 		add_to_variable = { TU_VIC_loyalty_wellington = 20 }
 		add_to_variable = { TU_VIC_loyalty_windermere = 20 }
+	}
+}
+
+country_event = {
+	id = tu_vic_e.1
+	title = tu_vic_e.1.t
+	desc = tu_vic_e.1.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = tu_vic_e.1.a
+		ai_chance = { factor = 15 }
+		add_to_variable = { TU_VIC_e_debt = -40 }
+		add_political_power = -60
+	}
+
+	option = {
+		name = tu_vic_e.1.b
+		ai_chance = { factor = 5 }
+		add_to_variable = { TU_VIC_e_resist = 12 }
+		add_to_variable = { TU_VIC_e_debt = 10 }
+		add_stability = -0.05
+		army_experience = 30
+	}
+}
+
+country_event = {
+	id = tu_vic_e.20
+	title = tu_vic_e.20.t
+	desc = tu_vic_e.20.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = tu_vic_e.20.a
+		ai_chance = { factor = 10 }
+		if = { limit = { is_subject_of = KZD } KZD = { end_puppet = VIC } }
+		set_country_flag = TU_VIC_e_done
+		remove_ideas = TU_VIC_kz_extortion
+		remove_ideas = TU_VIC_e_t1
+		remove_ideas = TU_VIC_e_t2
+		add_ideas = TU_VIC_crucible_free
+		TU_build_mil_factory = yes
+		TU_build_mil_factory = yes
+		TU_build_mil_factory = yes
+		TU_build_civ_factory = yes
+		TU_build_civ_factory = yes
+		TU_build_civ_factory = yes
+		add_manpower = 120000
+		army_experience = 150
+		add_political_power = 200
+		add_stability = 0.15
+		add_war_support = 0.15
+	}
+
+	option = {
+		name = tu_vic_e.20.b
+		ai_chance = { factor = 5 }
+		set_country_flag = TU_VIC_e_done
+		remove_ideas = TU_VIC_kz_extortion
+		remove_ideas = TU_VIC_e_t1
+		remove_ideas = TU_VIC_e_t2
+		add_ideas = TU_VIC_crucible_master
+		TU_build_civ_factory = yes
+		TU_build_civ_factory = yes
+		TU_build_civ_factory = yes
+		TU_build_civ_factory = yes
+		TU_build_civ_factory = yes
+		TU_build_mil_factory = yes
+		TU_build_mil_factory = yes
+		add_political_power = 300
+		add_tech_bonus = { name = TU_VIC_e_master bonus = 1.0 uses = 3 category = industry }
+		add_stability = 0.10
 	}
 }

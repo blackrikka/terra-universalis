@@ -26,3 +26,11 @@ TU_VIC_flame_fervor = {
 	industrial_capacity_factory = TU_VIC_c_ind
 	conscription = TU_VIC_c_conscr
 }
+
+TU_VIC_crucible_toll = {
+	icon = GFX_modifiers_generic_military_plans
+	enable = { check_variable = { TU_VIC_e_ind < -0.0001 } }
+
+	industrial_capacity_factory = TU_VIC_e_ind
+	stability_factor = TU_VIC_e_stab
+}

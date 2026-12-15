@@ -34,3 +34,12 @@ TU_VIC_flame_category = {
 	visible = { has_country_flag = TU_VIC_route_drc }
 	priority = 93
 }
+
+TU_VIC_crucible_category = {
+	icon = GFX_decision_category_generic_political_actions
+	scripted_gui = TU_VIC_crucible_status_ui
+	visible_when_empty = yes
+	allowed = { original_tag = VIC }
+	visible = { has_country_flag = TU_VIC_route_kzd }
+	priority = 92
+}

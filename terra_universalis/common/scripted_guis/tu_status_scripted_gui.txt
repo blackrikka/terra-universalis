@@ -830,6 +830,52 @@ scripted_gui = {
 			tu_st_vic_bcouncil_tu_vic_b_laws_f20_visible = { check_variable = { TU_VIC_b_laws > 11.7 } }
 		}
 	}
+	TU_VIC_crucible_status_ui = {
+		context_type = decision_category
+		window_name = "TU_VIC_crucible_status_window"
+		triggers = {
+			tu_st_vic_crucible_tu_vic_e_debt_f01_visible = { check_variable = { TU_VIC_e_debt > 2.5 } }
+			tu_st_vic_crucible_tu_vic_e_debt_f02_visible = { check_variable = { TU_VIC_e_debt > 7.5 } }
+			tu_st_vic_crucible_tu_vic_e_debt_f03_visible = { check_variable = { TU_VIC_e_debt > 12.5 } }
+			tu_st_vic_crucible_tu_vic_e_debt_f04_visible = { check_variable = { TU_VIC_e_debt > 17.5 } }
+			tu_st_vic_crucible_tu_vic_e_debt_f05_visible = { check_variable = { TU_VIC_e_debt > 22.5 } }
+			tu_st_vic_crucible_tu_vic_e_debt_f06_visible = { check_variable = { TU_VIC_e_debt > 27.5 } }
+			tu_st_vic_crucible_tu_vic_e_debt_f07_visible = { check_variable = { TU_VIC_e_debt > 32.5 } }
+			tu_st_vic_crucible_tu_vic_e_debt_f08_visible = { check_variable = { TU_VIC_e_debt > 37.5 } }
+			tu_st_vic_crucible_tu_vic_e_debt_f09_visible = { check_variable = { TU_VIC_e_debt > 42.5 } }
+			tu_st_vic_crucible_tu_vic_e_debt_f10_visible = { check_variable = { TU_VIC_e_debt > 47.5 } }
+			tu_st_vic_crucible_tu_vic_e_debt_f11_visible = { check_variable = { TU_VIC_e_debt > 52.5 } }
+			tu_st_vic_crucible_tu_vic_e_debt_f12_visible = { check_variable = { TU_VIC_e_debt > 57.5 } }
+			tu_st_vic_crucible_tu_vic_e_debt_f13_visible = { check_variable = { TU_VIC_e_debt > 62.5 } }
+			tu_st_vic_crucible_tu_vic_e_debt_f14_visible = { check_variable = { TU_VIC_e_debt > 67.5 } }
+			tu_st_vic_crucible_tu_vic_e_debt_f15_visible = { check_variable = { TU_VIC_e_debt > 72.5 } }
+			tu_st_vic_crucible_tu_vic_e_debt_f16_visible = { check_variable = { TU_VIC_e_debt > 77.5 } }
+			tu_st_vic_crucible_tu_vic_e_debt_f17_visible = { check_variable = { TU_VIC_e_debt > 82.5 } }
+			tu_st_vic_crucible_tu_vic_e_debt_f18_visible = { check_variable = { TU_VIC_e_debt > 87.5 } }
+			tu_st_vic_crucible_tu_vic_e_debt_f19_visible = { check_variable = { TU_VIC_e_debt > 92.5 } }
+			tu_st_vic_crucible_tu_vic_e_debt_f20_visible = { check_variable = { TU_VIC_e_debt > 97.5 } }
+			tu_st_vic_crucible_tu_vic_e_resist_f01_visible = { check_variable = { TU_VIC_e_resist > 2.5 } }
+			tu_st_vic_crucible_tu_vic_e_resist_f02_visible = { check_variable = { TU_VIC_e_resist > 7.5 } }
+			tu_st_vic_crucible_tu_vic_e_resist_f03_visible = { check_variable = { TU_VIC_e_resist > 12.5 } }
+			tu_st_vic_crucible_tu_vic_e_resist_f04_visible = { check_variable = { TU_VIC_e_resist > 17.5 } }
+			tu_st_vic_crucible_tu_vic_e_resist_f05_visible = { check_variable = { TU_VIC_e_resist > 22.5 } }
+			tu_st_vic_crucible_tu_vic_e_resist_f06_visible = { check_variable = { TU_VIC_e_resist > 27.5 } }
+			tu_st_vic_crucible_tu_vic_e_resist_f07_visible = { check_variable = { TU_VIC_e_resist > 32.5 } }
+			tu_st_vic_crucible_tu_vic_e_resist_f08_visible = { check_variable = { TU_VIC_e_resist > 37.5 } }
+			tu_st_vic_crucible_tu_vic_e_resist_f09_visible = { check_variable = { TU_VIC_e_resist > 42.5 } }
+			tu_st_vic_crucible_tu_vic_e_resist_f10_visible = { check_variable = { TU_VIC_e_resist > 47.5 } }
+			tu_st_vic_crucible_tu_vic_e_resist_f11_visible = { check_variable = { TU_VIC_e_resist > 52.5 } }
+			tu_st_vic_crucible_tu_vic_e_resist_f12_visible = { check_variable = { TU_VIC_e_resist > 57.5 } }
+			tu_st_vic_crucible_tu_vic_e_resist_f13_visible = { check_variable = { TU_VIC_e_resist > 62.5 } }
+			tu_st_vic_crucible_tu_vic_e_resist_f14_visible = { check_variable = { TU_VIC_e_resist > 67.5 } }
+			tu_st_vic_crucible_tu_vic_e_resist_f15_visible = { check_variable = { TU_VIC_e_resist > 72.5 } }
+			tu_st_vic_crucible_tu_vic_e_resist_f16_visible = { check_variable = { TU_VIC_e_resist > 77.5 } }
+			tu_st_vic_crucible_tu_vic_e_resist_f17_visible = { check_variable = { TU_VIC_e_resist > 82.5 } }
+			tu_st_vic_crucible_tu_vic_e_resist_f18_visible = { check_variable = { TU_VIC_e_resist > 87.5 } }
+			tu_st_vic_crucible_tu_vic_e_resist_f19_visible = { check_variable = { TU_VIC_e_resist > 92.5 } }
+			tu_st_vic_crucible_tu_vic_e_resist_f20_visible = { check_variable = { TU_VIC_e_resist > 97.5 } }
+		}
+	}
 	TU_VIC_dissolve_status_ui = {
 		context_type = decision_category
 		window_name = "TU_VIC_dissolve_status_window"

@@ -4086,6 +4086,7 @@ focus_tree = {
 
 		completion_reward = {
 			add_political_power = 100
+			add_to_variable = { TU_VIC_e_debt = -20 }
 		}
 	}
 	focus = {
@@ -4108,6 +4109,7 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.05
 			add_political_power = 75
+			add_to_variable = { TU_VIC_e_debt = -10 }
 		}
 	}
 	focus = {
@@ -4158,6 +4160,7 @@ focus_tree = {
 		completion_reward = {
 			add_manpower = 30000
 			army_experience = 40
+			add_to_variable = { TU_VIC_e_resist = 10 }
 		}
 	}
 	focus = {
@@ -4180,6 +4183,7 @@ focus_tree = {
 		completion_reward = {
 			add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = VIC }
 			TU_build_mil_factory = yes
+			add_to_variable = { TU_VIC_e_resist = 6 }
 		}
 	}
 	focus = {
@@ -4202,6 +4206,7 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 50
 			TU_build_civ_factory = yes
+			add_to_variable = { TU_VIC_e_resist = 8 }
 		}
 	}
 	focus = {
@@ -4227,6 +4232,7 @@ focus_tree = {
 			set_variable = { TU_VIC_shard = 0 }
 			add_tech_bonus = { name = TU_VIC_kz_shard bonus = 0.75 uses = 1 category = tu_originium_tech category = tu_oripathy_tech }
 			add_stability = 0.05
+			add_to_variable = { TU_VIC_e_resist = 8 }
 		}
 	}
 	focus = {
@@ -4250,6 +4256,8 @@ focus_tree = {
 			if = { limit = { is_subject_of = KZD } KZD = { end_puppet = VIC } }
 			army_experience = 50
 			add_war_support = 0.10
+			add_to_variable = { TU_VIC_e_resist = 15 }
+			set_country_flag = TU_VIC_e_done
 		}
 	}
 	focus = {

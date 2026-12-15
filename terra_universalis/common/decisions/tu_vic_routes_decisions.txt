@@ -844,3 +844,60 @@ TU_VIC_flame_category = {
 	ai_will_do = { base = 1 }
 	}
 }
+
+TU_VIC_crucible_category = {
+	TU_VIC_dec_e_pay = {
+	icon = GFX_decision_generic_political_discourse
+	allowed = { original_tag = VIC }
+	visible = { has_country_flag = TU_VIC_route_kzd NOT = { has_country_flag = TU_VIC_e_done } }
+	cost = 40
+	days_re_enable = 30
+	fire_only_once = no
+	complete_effect = {
+		add_to_variable = { TU_VIC_e_debt = -30 }
+		add_to_variable = { TU_VIC_e_resist = 4 }
+		add_to_variable = { TU_VIC_loyalty_caster = 2 }
+		add_to_variable = { TU_VIC_loyalty_wellington = 2 }
+		add_to_variable = { TU_VIC_loyalty_windermere = 2 }
+		add_to_variable = { TU_VIC_loyalty_godolphin = 2 }
+		add_to_variable = { TU_VIC_loyalty_normandy = 2 }
+		add_to_variable = { TU_VIC_loyalty_abercorn = 2 }
+		add_to_variable = { TU_VIC_loyalty_stafford = 2 }
+		add_to_variable = { TU_VIC_loyalty_fife = 2 }
+	}
+	ai_will_do = { base = 3 }
+	}
+
+	TU_VIC_dec_e_bribe = {
+	icon = GFX_decision_generic_political_discourse
+	allowed = { original_tag = VIC }
+	visible = { has_country_flag = TU_VIC_route_kzd NOT = { has_country_flag = TU_VIC_e_done } }
+	cost = 60
+	days_re_enable = 60
+	fire_only_once = no
+	complete_effect = { add_to_variable = { TU_VIC_e_debt = -15 } add_to_variable = { TU_VIC_e_resist = -3 } }
+	ai_will_do = { base = 1 }
+	}
+
+	TU_VIC_dec_e_network = {
+	icon = GFX_decision_generic_political_discourse
+	allowed = { original_tag = VIC }
+	visible = { has_country_flag = TU_VIC_route_kzd NOT = { has_country_flag = TU_VIC_e_done } }
+	cost = 50
+	days_re_enable = 60
+	fire_only_once = no
+	complete_effect = { add_to_variable = { TU_VIC_e_resist = 10 } add_to_variable = { TU_VIC_e_debt = 6 } }
+	ai_will_do = { base = 2 }
+	}
+
+	TU_VIC_dec_e_sabotage = {
+	icon = GFX_decision_generic_political_discourse
+	allowed = { original_tag = VIC }
+	visible = { has_country_flag = TU_VIC_route_kzd NOT = { has_country_flag = TU_VIC_e_done } }
+	available = { check_variable = { TU_VIC_e_resist > 29 } }
+	days_re_enable = 120
+	fire_only_once = no
+	complete_effect = { add_to_variable = { TU_VIC_e_debt = 12 } add_to_variable = { TU_VIC_e_resist = 8 } add_stability = -0.01 }
+	ai_will_do = { base = 1 }
+	}
+}

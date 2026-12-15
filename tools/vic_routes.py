@@ -539,19 +539,126 @@ TU_VIC_route_monthly_drc = {
              "Status of the purple flame's fervor. It rises monthly in war and fades in peace. Fervor raises attack and experience, and above §Y60§! it costs stability. Purge four dukes and hold fervor §Y70§! for the Purple Dawn.", "drc", 93)
 
 
+# =====================================================================  E. 살카즈의 용광로 — 할당량
+def build_e():
+    EFFECTS.append("""# 살카즈의 용광로: 처음 한 번
+TU_VIC_route_init_kzd = {
+	set_variable = { TU_VIC_e_debt = 20 }
+	set_variable = { TU_VIC_e_resist = 5 }
+	set_variable = { TU_VIC_e_ind = 0 }
+	set_variable = { TU_VIC_e_stab = 0 }
+	add_dynamic_modifier = { modifier = TU_VIC_crucible_toll }
+}
+
+# 매달: 카즈델의 공납 요구가 밀린다 (테레시스는 더 가혹하고 고해신부는 덜 가혹하다). 밀린 공납이 클수록 공장 출력과 안정도가 깎인다
+TU_VIC_route_monthly_kzd = {
+	add_to_variable = { TU_VIC_e_debt = 6 }
+	if = { limit = { has_country_leader = { character = TU_VIC_theresis_leader ruling_only = yes } } add_to_variable = { TU_VIC_e_debt = 4 } }
+	if = { limit = { has_country_leader = { character = TU_VIC_confessor_leader ruling_only = yes } } add_to_variable = { TU_VIC_e_resist = 1 } }
+	# 조용히 바치고 있으면 저항이 은밀히 자란다. 가혹하게 눌리면 꺾인다
+	if = { limit = { check_variable = { TU_VIC_e_debt < 30 } } add_to_variable = { TU_VIC_e_resist = 2 } }
+	if = { limit = { check_variable = { TU_VIC_e_debt > 60 } } add_to_variable = { TU_VIC_e_resist = -1 } }
+	clamp_variable = { var = TU_VIC_e_debt min = 0 max = 100 }
+	clamp_variable = { var = TU_VIC_e_resist min = 0 max = 100 }
+	set_variable = { TU_VIC_e_ind = 0 }
+	set_variable = { TU_VIC_e_stab = 0 }
+	if = {
+		limit = { check_variable = { TU_VIC_e_debt > 40 } }
+		set_variable = { TU_VIC_e_ind = TU_VIC_e_debt }
+		subtract_from_variable = { TU_VIC_e_ind = 40 }
+		multiply_variable = { TU_VIC_e_ind = -0.0025 }
+		set_variable = { TU_VIC_e_stab = TU_VIC_e_ind }
+		multiply_variable = { TU_VIC_e_stab = 0.6 }
+	}
+	if = {
+		limit = { check_variable = { TU_VIC_e_debt > 60 } NOT = { has_country_flag = TU_VIC_e_punish_cd } }
+		set_country_flag = { flag = TU_VIC_e_punish_cd days = 90 }
+		country_event = { id = tu_vic_e.1 }
+	}
+	if = {
+		limit = { check_variable = { TU_VIC_e_resist > 65 } NOT = { has_idea = TU_VIC_e_t2 } }
+		remove_ideas = TU_VIC_e_t1
+		add_ideas = TU_VIC_e_t2
+	}
+	else_if = {
+		limit = { check_variable = { TU_VIC_e_resist > 40 } NOT = { has_idea = TU_VIC_e_t1 } NOT = { has_idea = TU_VIC_e_t2 } }
+		add_ideas = TU_VIC_e_t1
+	}
+	# 후반 대폭발: 저항 80 이상 + 밀린 공납 50 미만이면 용광로가 터진다
+	if = {
+		limit = { check_variable = { TU_VIC_e_resist > 79 } check_variable = { TU_VIC_e_debt < 50 } NOT = { has_country_flag = TU_VIC_e_payoff } }
+		set_country_flag = TU_VIC_e_payoff
+		country_event = { id = tu_vic_e.20 }
+	}
+}
+""")
+    ONMONTH.append("\tif = {\n\t\tlimit = { has_country_flag = TU_VIC_route_kzd has_country_flag = TU_VIC_kz_signed NOT = { has_country_flag = TU_VIC_e_done } }\n"
+                   "\t\tif = { limit = { NOT = { has_country_flag = TU_VIC_rt_init_kzd } } set_country_flag = TU_VIC_rt_init_kzd TU_VIC_route_init_kzd = yes }\n"
+                   "\t\tTU_VIC_route_monthly_kzd = yes\n\t}")
+    DYN.append("""TU_VIC_crucible_toll = {
+	icon = GFX_modifiers_generic_military_plans
+	enable = { check_variable = { TU_VIC_e_ind < -0.0001 } }
+
+	industrial_capacity_factory = TU_VIC_e_ind
+	stability_factor = TU_VIC_e_stab
+}
+""")
+    vis = "\tvisible = { has_country_flag = TU_VIC_route_kzd NOT = { has_country_flag = TU_VIC_e_done } }\n"
+    decision("TU_VIC_dec_e_pay", "공납 납부", "Pay the Tribute", "밀린 공납을 바친다. 밀린 공납 -30, 저항 +4, 모든 공작의 충성도 +2(몫을 나눠 갖는다). 정치력 40, 30일마다.",
+             "Pay the overdue tribute. Overdue tribute -30, resistance +4, every duke's loyalty +2 (they share the spoils). 40 PP, every 30 days.",
+             vis + "\tcost = 40\n\tdays_re_enable = 30\n\tfire_only_once = no\n\tcomplete_effect = {\n\t\tadd_to_variable = { TU_VIC_e_debt = -30 }\n\t\tadd_to_variable = { TU_VIC_e_resist = 4 }\n"
+             + "".join("\t\t%s\n" % loy(d, 2) for d in DUKES) + "\t}\n\tai_will_do = { base = 3 }")
+    decision("TU_VIC_dec_e_bribe", "총독부 뇌물", "Bribe the Governorate", "총독부 관리에게 뇌물을 바친다. 밀린 공납 -15, 저항 -3. 정치력 60, 60일마다.",
+             "Bribe governorate officials. Overdue tribute -15, resistance -3. 60 PP, every 60 days.",
+             vis + "\tcost = 60\n\tdays_re_enable = 60\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_e_debt = -15 } add_to_variable = { TU_VIC_e_resist = -3 } }\n\tai_will_do = { base = 1 }")
+    decision("TU_VIC_dec_e_network", "지하 저항망 확장", "Expand the Underground Network", "저항망을 넓힌다. 저항 +10, 밀린 공납 +6(카즈델의 의심). 정치력 50, 60일마다.",
+             "Widen the underground network. Resistance +10, overdue tribute +6 (Kazdel grows suspicious). 50 PP, every 60 days.",
+             vis + "\tcost = 50\n\tdays_re_enable = 60\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_e_resist = 10 } add_to_variable = { TU_VIC_e_debt = 6 } }\n\tai_will_do = { base = 2 }")
+    decision("TU_VIC_dec_e_sabotage", "용광로 태업", "Sabotage the Crucible", "용광로 가동을 일부러 늦춘다. 밀린 공납 +12, 저항 +8, 안정도 -1%. 120일마다.",
+             "Deliberately slow the crucible. Overdue tribute +12, resistance +8, stability -1%. Every 120 days.",
+             vis + "\tavailable = { check_variable = { TU_VIC_e_resist > 29 } }\n\tdays_re_enable = 120\n\tfire_only_once = no\n\tcomplete_effect = { add_to_variable = { TU_VIC_e_debt = 12 } add_to_variable = { TU_VIC_e_resist = 8 } add_stability = -0.01 }\n\tai_will_do = { base = 1 }")
+    event("tu_vic_e.1", "카즈델의 징벌", "Kazdel's Punishment", "공납이 너무 오래 밀렸다. 카즈델의 징수관이 공장에 들이닥쳤다.",
+          "The tribute has gone unpaid too long. Kazdel's collectors have descended on the factories.", [
+              ("a", "즉시 바친다.", "Pay at once.", ["add_to_variable = { TU_VIC_e_debt = -40 }", "add_political_power = -60"], "", 15),
+              ("b", "맞선다.", "Defy them.", ["add_to_variable = { TU_VIC_e_resist = 12 }", "add_to_variable = { TU_VIC_e_debt = 10 }", "add_stability = -0.05", "army_experience = 30"], "", 5)])
+    event("tu_vic_e.20", "용광로가 터지다", "The Crucible Bursts", "오래 눌려 있던 저항이 마침내 터졌다. 공납은 가볍고 저항은 뜨겁다. 용광로의 불꽃은 이제 카즈델이 아니라 빅토리아의 것이다.",
+          "The long-suppressed resistance has burst at last. The tribute is light and the resistance hot. The crucible's fire now belongs to Victoria, not Kazdel.", [
+              ("a", "독립한다.", "Break free.", [
+                  "if = { limit = { is_subject_of = KZD } KZD = { end_puppet = VIC } }", "set_country_flag = TU_VIC_e_done", "remove_ideas = TU_VIC_kz_extortion", "remove_ideas = TU_VIC_e_t1", "remove_ideas = TU_VIC_e_t2",
+                  "add_ideas = TU_VIC_crucible_free", "TU_build_mil_factory = yes", "TU_build_mil_factory = yes", "TU_build_mil_factory = yes", "TU_build_civ_factory = yes", "TU_build_civ_factory = yes", "TU_build_civ_factory = yes",
+                  "add_manpower = 120000", "army_experience = 150", "add_political_power = 200", "add_stability = 0.15", "add_war_support = 0.15"], "", 10),
+              ("b", "용광로의 주인이 된다.", "Become master of the crucible.", [
+                  "set_country_flag = TU_VIC_e_done", "remove_ideas = TU_VIC_kz_extortion", "remove_ideas = TU_VIC_e_t1", "remove_ideas = TU_VIC_e_t2",
+                  "add_ideas = TU_VIC_crucible_master", "TU_build_civ_factory = yes", "TU_build_civ_factory = yes", "TU_build_civ_factory = yes", "TU_build_civ_factory = yes", "TU_build_civ_factory = yes",
+                  "TU_build_mil_factory = yes", "TU_build_mil_factory = yes", "add_political_power = 300", "add_tech_bonus = { name = TU_VIC_e_master bonus = 1.0 uses = 3 category = industry }",
+                  "add_stability = 0.10"], "", 5)])
+    idea("TU_VIC_e_t1", "저항의 불씨", "Embers of Resistance", "저항이 자라고 있다. 징집 +1%, 전쟁 지지 +4%.", "Resistance is growing. Conscription +1%, war support +4%.", ["conscription = 0.01", "war_support_factor = 0.04"])
+    idea("TU_VIC_e_t2", "저항의 불꽃", "Flame of Resistance", "저항이 타오른다. 징집 +2%, 공격력 +5%, 전쟁 지지 +6%.", "Resistance burns. Conscription +2%, attack +5%, war support +6%.", ["conscription = 0.02", "army_attack_factor = 0.05", "war_support_factor = 0.06"])
+    idea("TU_VIC_crucible_free", "자유로운 용광로", "The Free Crucible", "용광로의 불꽃은 이제 빅토리아의 것이다. 공장 출력 +25%, 건설 속도 +25%, 징집 +4%, 전쟁 지지 +15%, 안정도 +12%, 경험치 +25%.",
+         "The crucible's fire is Victoria's. Factory output +25%, construction +25%, conscription +4%, war support +15%, stability +12%, experience +25%.",
+         ["industrial_capacity_factory = 0.25", "production_speed_buildings_factor = 0.25", "conscription = 0.04", "war_support_factor = 0.15", "stability_factor = 0.12", "experience_gain_army_factor = 0.25"])
+    idea("TU_VIC_crucible_master", "용광로의 주인", "Master of the Crucible", "카즈델의 보호 아래 용광로를 손에 넣었다. 공장 출력 +30%, 건설 속도 +30%, 연구 속도 +15%, 정치력 +20%, 안정도 +8%.",
+         "Under Kazdel's protection the crucible is yours. Factory output +30%, construction +30%, research +15%, political power +20%, stability +8%.",
+         ["industrial_capacity_factory = 0.30", "production_speed_buildings_factor = 0.30", "research_speed_factor = 0.15", "political_power_gain = 0.20", "stability_factor = 0.08"])
+    category("TU_VIC_crucible_category", "용광로의 공납", "Tribute of the Crucible",
+             "카즈델이 매달 요구하는 공납의 현황입니다. 밀린 공납이 §Y40§!을 넘으면 공장 출력과 안정도가 깎이고 §R60§!을 넘으면 징수관이 들이닥칩니다. 조용히 바치면 저항이 자랍니다. 저항 §Y80§!에 밀린 공납 §Y50§! 미만이면 용광로가 터집니다.",
+             "Status of the tribute Kazdel demands each month. Overdue tribute above §Y40§! cuts factory output and stability; above §R60§! the collectors arrive. Paying quietly grows the resistance. Resistance §Y80§! with overdue tribute under §Y50§! bursts the crucible.", "kzd", 92)
+
+
 def main():
     est = vic_dukes.estates()
     build_b()
     build_d(est)
     build_a(est)
     build_c(est)
+    build_e()
     (MOD / "common" / "scripted_effects" / "tu_vic_routes_effects.txt").write_text("# generated by tools/vic_routes.py\n" + "\n".join(EFFECTS), encoding="utf-8")
     (MOD / "common" / "on_actions" / "tu_vic_routes_on_actions.txt").write_text(
         "# generated by tools/vic_routes.py\non_actions = {\n\ton_monthly = {\n\t\teffect = {\n\t\t\tif = {\n\t\t\t\tlimit = { original_tag = VIC }\n"
         + "\n".join("\t\t" + l.replace("\n", "\n\t\t") for l in ONMONTH) + "\n\t\t\t}\n\t\t}\n\t}\n}\n", encoding="utf-8")
     (MOD / "common" / "decisions" / "categories" / "tu_vic_routes_categories.txt").write_text("# generated by tools/vic_routes.py\n" + "\n".join(CATS), encoding="utf-8")
     (MOD / "common" / "decisions" / "tu_vic_routes_decisions.txt").write_text("# generated by tools/vic_routes.py\n" + _group_decisions(), encoding="utf-8")
-    (MOD / "events" / "tu_vic_routes_events.txt").write_text("# generated by tools/vic_routes.py\nadd_namespace = tu_vic_b\nadd_namespace = tu_vic_d\nadd_namespace = tu_vic_a\nadd_namespace = tu_vic_c\n\n" + "\n".join(EVENTS), encoding="utf-8")
+    (MOD / "events" / "tu_vic_routes_events.txt").write_text("# generated by tools/vic_routes.py\nadd_namespace = tu_vic_b\nadd_namespace = tu_vic_d\nadd_namespace = tu_vic_a\nadd_namespace = tu_vic_c\nadd_namespace = tu_vic_e\n\n" + "\n".join(EVENTS), encoding="utf-8")
     (MOD / "common" / "ideas" / "tu_vic_routes_ideas.txt").write_text("# generated by tools/vic_routes.py\nideas = {\n\tcountry = {\n" + "\n".join(IDEAS) + "\n\t}\n}\n", encoding="utf-8")
     (MOD / "common" / "dynamic_modifiers" / "tu_vic_routes_dynamic_modifiers.txt").write_text("# generated by tools/vic_routes.py\n" + "\n".join(DYN), encoding="utf-8")
     (MOD / "localisation" / "korean" / "tu_vic_routes_l_korean.yml").write_bytes(("l_korean:\n # generated by tools/vic_routes.py\n" + "\n".join(LOC_KO) + "\n").encode("utf-8-sig"))
@@ -560,7 +667,7 @@ def main():
     return 0
 
 
-GROUPS = {"TU_VIC_bcouncil_category": ("_dec_b_",), "TU_VIC_dissolve_category": ("_dec_d_",), "TU_VIC_acourt_category": ("_dec_a_",), "TU_VIC_flame_category": ("_dec_c_",)}
+GROUPS = {"TU_VIC_bcouncil_category": ("_dec_b_",), "TU_VIC_dissolve_category": ("_dec_d_",), "TU_VIC_acourt_category": ("_dec_a_",), "TU_VIC_flame_category": ("_dec_c_",), "TU_VIC_crucible_category": ("_dec_e_",)}
 
 
 def _group_decisions():
