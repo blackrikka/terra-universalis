@@ -1,12 +1,6 @@
-# 시라쿠사 이벤트 tu_sir_ev.37(발렌치나) 이후 흐르는 곡 (사양서 85)
+# 시라쿠사 이벤트 tu_sir_ev.37(발렌치나)에서 play_song 으로 재생하고, 음악 재생기(라디오)에서도 언제든 고를 수 있다 (사양서 85)
 music_station = "tu_valencina_station"
 
 music = {
 	song = "tu_sir_valencina"
-	chance = {
-		modifier = {
-			factor = 0
-			NOT = { has_country_flag = TU_SIR_valencina_theme }
-		}
-	}
 }
