@@ -211,6 +211,7 @@ C.effects.append("""TU_IBE_cult_modifiers = {
 }""")
 C.effects.append("""TU_IBE_cult_monthly = {
 	# 사양서 81 6절: 자연 성장 +2 -> +1, 위협 가산 +1/+3/+5/+8 -> +1/+2/+3/+5
+	set_temp_variable = { tu_ibe_ws = 0 }
 	set_temp_variable = { tu_ibe_grow = 1 }
 	if = {
 		limit = { check_variable = { TU_IBE_threat > 49 } }
@@ -219,45 +220,54 @@ C.effects.append("""TU_IBE_cult_monthly = {
 	# 전쟁 지지도 (사양서 84): 10%마다 성장 -0.2. 성장을 0 밑으로 내리지는 않는다
 	if = {
 		limit = { has_war_support > 0.09 }
-		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+		add_to_temp_variable = { tu_ibe_ws = -0.2 }
 	}
 	if = {
 		limit = { has_war_support > 0.19 }
-		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+		add_to_temp_variable = { tu_ibe_ws = -0.2 }
 	}
 	if = {
 		limit = { has_war_support > 0.29 }
-		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+		add_to_temp_variable = { tu_ibe_ws = -0.2 }
 	}
 	if = {
 		limit = { has_war_support > 0.39 }
-		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+		add_to_temp_variable = { tu_ibe_ws = -0.2 }
 	}
 	if = {
 		limit = { has_war_support > 0.49 }
-		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+		add_to_temp_variable = { tu_ibe_ws = -0.2 }
 	}
 	if = {
 		limit = { has_war_support > 0.59 }
-		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+		add_to_temp_variable = { tu_ibe_ws = -0.2 }
 	}
 	if = {
 		limit = { has_war_support > 0.69 }
-		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+		add_to_temp_variable = { tu_ibe_ws = -0.2 }
 	}
 	if = {
 		limit = { has_war_support > 0.79 }
-		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+		add_to_temp_variable = { tu_ibe_ws = -0.2 }
 	}
 	if = {
 		limit = { has_war_support > 0.89 }
-		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+		add_to_temp_variable = { tu_ibe_ws = -0.2 }
 	}
 	if = {
 		limit = { has_war_support > 0.99 }
-		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+		add_to_temp_variable = { tu_ibe_ws = -0.2 }
 	}
+	if = {
+		limit = { has_country_flag = TU_IBE_propaganda }
+		multiply_temp_variable = { tu_ibe_ws = 1.5 }
+	}
+	add_to_temp_variable = { tu_ibe_grow = tu_ibe_ws }
 	clamp_temp_variable = { var = tu_ibe_grow min = 0 max = 2 }
+	if = {
+		limit = { has_country_flag = TU_IBE_abbey }
+		add_to_temp_variable = { tu_ibe_grow = -0.5 }
+	}
 	if = {
 		limit = { has_country_flag = TU_IBE_scripture }
 		add_to_temp_variable = { tu_ibe_grow = -1 }
@@ -778,7 +788,9 @@ C.effects.append("""TU_IBE_lh_collapse = {
 
 C.d(cat_coast, "restore_lighthouse", "등대 복원", "Restore a Lighthouse",
     ["FROM = { set_state_flag = { flag = TU_IBE_lh_building days = %d value = 1 } }" % (LH_RESTORE_DAYS + 10),
-     "set_country_flag = { flag = TU_IBE_lighthouse_cooldown days = 120 value = 1 }"],
+     # 왕실 공병 (사양서 86): 복원 대기 120 -> 60일
+     "hidden_effect = {\n\tif = {\n\t\tlimit = { has_country_flag = TU_IBE_engineers }\n\t\tset_country_flag = { flag = TU_IBE_lighthouse_cooldown days = 60 value = 1 }\n\t}\n"
+     "\telse = {\n\t\tset_country_flag = { flag = TU_IBE_lighthouse_cooldown days = 120 value = 1 }\n\t}\n}"],
     cost=35, once=False, state_target=True, map_only=True, days_remove=LH_RESTORE_DAYS,
     modifier={"civilian_factory_use": 2},
     remove_effect=["FROM = { clr_state_flag = TU_IBE_lh_building }", """if = {
@@ -800,8 +812,8 @@ C.d(cat_coast, "restore_lighthouse", "등대 복원", "Restore a Lighthouse",
     target=["is_coastal = yes", "is_owned_and_controlled_by = ROOT", "NOT = { has_state_flag = TU_IBE_lighthouse }"],
     available=[LH_FACTORIES, AT_MOST("lighthouses", 4), "NOT = { has_country_flag = TU_IBE_lighthouse_cooldown }",
                "FROM = { NOT = { has_state_flag = TU_IBE_lh_building } }"],
-    desc=("이 해안 주의 등대를 복원한다: 정치력 35, %d일 동안 민간 공장 2개 사용. 공사가 끝나면 등대 +1 (최대 5), 위협 -2, 이 주의 기반시설 +1. 복원 사이 120일.\n복원한 등대는 시테러에게 손상될 수 있다. 해안 요새와 수비대로 위험을 줄인다." % LH_RESTORE_DAYS,
-          "Restore this coastal state's lighthouse: 35 political power, 2 civilian factories for %d days. When work ends: lighthouse +1 (max 5), threat -2, +1 infrastructure here. 120 days between restorations.\nRestored lighthouses can be damaged by Sea Terrors. Coastal forts and garrisons lower the risk." % LH_RESTORE_DAYS),
+    desc=("이 해안 주의 등대를 복원한다: 정치력 35, %d일 동안 민간 공장 2개 사용. 공사가 끝나면 등대 +1 (최대 5), 위협 -2, 이 주의 기반시설 +1. 복원 사이 120일 (왕실 공병이 있으면 60일).\n복원한 등대는 시테러에게 손상될 수 있다. 해안 요새와 수비대로 위험을 줄인다." % LH_RESTORE_DAYS,
+          "Restore this coastal state's lighthouse: 35 political power, 2 civilian factories for %d days. When work ends: lighthouse +1 (max 5), threat -2, +1 infrastructure here. 120 days between restorations (60 with the Royal Engineers).\nRestored lighthouses can be damaged by Sea Terrors. Coastal forts and garrisons lower the risk." % LH_RESTORE_DAYS),
     icon="GFX_decision_generic_construction")
 
 # 위협 표시: 등대가 있는 주마다 위협 구간에 맞는 하나만 보인다 (누를 수 없음, 이름에 구간이 나온다).
@@ -884,7 +896,9 @@ C.d(cat_coast, "lh_repair", "[FROM.GetName] 등대 보수", "Repair the [FROM.Ge
     desc=("손상된 등대를 고친다: 정치력 15, 30일 동안 민간 공장 2개 사용. 보수를 시작하면 악화가 멈춘다.",
           "Fix the damaged lighthouse: 15 political power, 2 civilian factories for 30 days. Starting repairs stops it worsening."),
     icon="GFX_decision_generic_construction", ai=10)
-C.loc("TU_IBE_lh_purge_tt", "이 주에 배치된 인력 §Y30,000§! 이상", "§Y30,000§! or more manpower deployed in this state")
+C.loc("TU_IBE_lh_purge_tt", "이 주에 배치된 인력 §Y30,000§! 이상 (심판관 군단이 있으면 §Y20,000§!)", "§Y30,000§! or more manpower deployed in this state (§Y20,000§! with the Holy Legions)")
+PURGE_READY = ("OR = {\n\t\tFROM = { TU_IBE_garrison_%dk = yes }\n\t\tAND = {\n\t\t\thas_country_flag = TU_IBE_legions\n\t\t\tFROM = { TU_IBE_garrison_20k = yes }\n\t\t}\n\t}"
+               % (LH_PURGE_MP // 1000))      # 심판관 군단 (사양서 86)
 # 해안 토벌 작전 (사양서 81): 기간이 있는 작전. 끝날 때 병력이 남아 있으면 성공, 모자라면 등대가 한 단계 악화된다.
 # 주를 잃어 디시전이 끝나지 않아도 작전 깃발은 시간이 지나 저절로 지워진다
 C.loc("TU_IBE_lh_purging", "해안 토벌 작전 중", "Coastal Clearing Under Way")
@@ -930,7 +944,7 @@ if = {
 	}
 }""" % (LH_PURGE_END_MP // 1000, THR(-3), THR(-2))],
     target=["is_owned_and_controlled_by = ROOT", "has_state_flag = TU_IBE_lh_damaged", "NOT = { has_state_flag = TU_IBE_lh_repairing }"],
-    available=["custom_trigger_tooltip = {\n\ttooltip = TU_IBE_lh_purge_tt\n\tFROM = { TU_IBE_garrison_%dk = yes }\n}" % (LH_PURGE_MP // 1000),
+    available=["custom_trigger_tooltip = {\n\ttooltip = TU_IBE_lh_purge_tt\n\t%s\n}" % PURGE_READY,
                "FROM = { NOT = { has_state_flag = TU_IBE_lh_purging } }"],
     desc=("이 주에 병력 3만 이상이 있으면 %d일 동안 시테러를 몰아낸다. 작전 중에는 손상이 악화되지 않는다.\n"
           "끝날 때 이 주에 병력 %s만 이상이 남아 있으면 성공: 손상이 사라지고 위협 -3, 육군 경험치 +2, 이 주의 사단은 습격 피해를 입는다.\n"
@@ -1021,10 +1035,10 @@ if = {
 	}
 }"""],
     target=["is_owned_and_controlled_by = ROOT", "has_state_flag = TU_IBE_abandoned"],
-    available=[AT_MOST("threat", RECLAIM_MAX_THREAT), "num_of_civilian_factories_available_for_projects > 0",
+    available=["OR = {\n\t%s\n\tAND = {\n\t\thas_country_flag = TU_IBE_engineers\n\t\t%s\n\t}\n}" % (AT_MOST("threat", RECLAIM_MAX_THREAT), AT_MOST("threat", 69)), "num_of_civilian_factories_available_for_projects > 0",
                "FROM = { NOT = { has_state_flag = TU_IBE_reclaiming } }"],
-    desc=("바다에 내준 해안에 다시 사람을 들인다: %d일 동안 민간 공장 1개 사용. 끝나면 이 주가 다시 이베리아의 핵심 영토가 된다.\n바다의 위협이 %d 아래일 때만 시작할 수 있다." % (RECLAIM_DAYS, RECLAIM_MAX_THREAT + 1),
-          "Resettle a coast lost to the sea: 1 civilian factory for %d days. When done, this state becomes Iberian core territory again.\nCan only start while the sea threat is below %d." % (RECLAIM_DAYS, RECLAIM_MAX_THREAT + 1)),
+    desc=("바다에 내준 해안에 다시 사람을 들인다: %d일 동안 민간 공장 1개 사용. 끝나면 이 주가 다시 이베리아의 핵심 영토가 된다.\n바다의 위협이 %d 아래일 때만 시작할 수 있다 (왕실 공병이 있으면 70)." % (RECLAIM_DAYS, RECLAIM_MAX_THREAT + 1),
+          "Resettle a coast lost to the sea: 1 civilian factory for %d days. When done, this state becomes Iberian core territory again.\nCan only start while the sea threat is below %d (70 with the Royal Engineers)." % (RECLAIM_DAYS, RECLAIM_MAX_THREAT + 1)),
     icon="GFX_decision_generic_construction", ai=4)
 
 # ---------- 심해의 압력과 대해일 (사양서 81)
@@ -1230,7 +1244,7 @@ C.ev(55, ("등대 파괴 공작", "Lighthouse Sabotage"),
 		TU_IBE_lh_damage = yes
 	}
 }"""], 1)],
-     trigger=CULT_TRIGGER + [AT_LEAST("cult", 60), "any_owned_state = { has_state_flag = TU_IBE_lighthouse NOT = { has_state_flag = TU_IBE_lh_damaged } }"],
+     trigger=CULT_TRIGGER + ["NOT = { %s }" % HAS("monks"), AT_LEAST("cult", 60), "any_owned_state = { has_state_flag = TU_IBE_lighthouse NOT = { has_state_flag = TU_IBE_lh_damaged } }"],
      mtth=150, fire_once=False)
 C.ev(56, ("해안 봉기", "Coastal Uprising"),
      ("교단의 깃발이 해안 마을에 걸렸다. 신도들이 공공연히 무기를 들고 있다.",
@@ -1264,19 +1278,19 @@ C.ev(52, ("해안 수비대 습격", "Coastal Garrison Ambushed"),
        ["army_experience = 2", THR(-1)], 1)])
 NOT_ISHAR = "NOT = { %s }" % HAS("ishar_route")
 STUDIES = "if = {\n\tlimit = { has_country_flag = TU_IBE_studies }\n\t%s\n}" % THR(-2)     # 바다의 위협 연구 (사양서 84)
-C.d(cat_coast, "cult_hunt", "심판관 토벌대", "Inquisitor Hunting Parties", [CULT(-12)], cost=40, once=False, days_re_enable=90,
+C.d(cat_coast, "cult_hunt", "심판관 토벌대", "Inquisitor Hunting Parties", [CULT(-12), "TU_IBE_cult_net = yes"], cost=40, once=False, days_re_enable=90,
     visible=[HAS("path_inq"), NOT_ISHAR], icon="GFX_decision_generic_police_action",
     desc=("심판관의 나라만이 보낼 수 있는 토벌대가 교단의 거점을 쫓습니다.",
           "Hunting parties that only the State of the Inquisitors can send chase the cult to its strongholds."))
-C.d(cat_coast, "cult_inquiry", "이단 심문", "Heresy Inquiry", [CULT(-8)], cost=35, once=False, days_re_enable=120,     # -5·50·180일 -> (사양서 84)
+C.d(cat_coast, "cult_inquiry", "이단 심문", "Heresy Inquiry", [CULT(-8), "TU_IBE_cult_net = yes", "if = {\n\tlimit = { has_country_flag = TU_IBE_tribunal }\n\tadd_political_power = 15\n}"], cost=35, once=False, days_re_enable=120,     # -5·50·180일 -> (사양서 84)
    
     visible=[NOT_ISHAR], icon="GFX_decision_generic_police_action",
     desc=("마을마다 심문관을 보내 숭배자를 찾습니다. 교단의 뿌리까지 닿지는 못합니다.",
           "Inquisitors go from village to village looking for worshippers. They cannot reach the cult's roots."))
-C.d(cat_coast, "cult_raid", "지하실 급습", "Raid the Cellars", [CULT(-15)], cost=50, once=False, days_re_enable=240,
+C.d(cat_coast, "cult_raid", "지하실 급습", "Raid the Cellars", [CULT(-15), "TU_IBE_cult_net = yes"], cost=50, once=False, days_re_enable=240,
     visible=[NOT_ISHAR, "has_completed_focus = TU_IBE_elite_inquisitors"], icon="GFX_decision_generic_military",
     desc=("정예 심판관들이 교단의 집회 장소를 덮칩니다.", "Elite inquisitors storm the cult's meeting places."))
-C.d(cat_coast, "cult_tribunal", "대심문", "The Grand Inquisition", [CULT(-30), "add_stability = -0.03"], cost=75, once=False, days_re_enable=365,
+C.d(cat_coast, "cult_tribunal", "대심문", "The Grand Inquisition", [CULT(-30), "TU_IBE_cult_net = yes", "add_stability = -0.03"], cost=75, once=False, days_re_enable=365,
     visible=[NOT_ISHAR, "has_completed_focus = TU_IBE_judgement_day"], icon="GFX_decision_generic_operation",
     desc=("온 나라를 뒤져 교단의 지도자들을 끌어냅니다. 민심의 대가가 따릅니다.",
           "The whole country is turned over to drag out the cult's leaders, at a cost to public trust."))
@@ -1287,16 +1301,16 @@ DEN_TROOPS = "any_owned_state = { TU_IBE_home_coast = yes TU_IBE_garrison_20k = 
 C.d(cat_coast, "cult_den_raid", "교단 거점 소탕", "Storm the Cult's Dens", ["add_manpower = -1000"], cost=20, once=False, days_remove=30, days_re_enable=90,
     visible=[NOT_ISHAR], icon="GFX_decision_generic_military", ai=8,
     available=["custom_trigger_tooltip = {\n\ttooltip = TU_IBE_den_mp_tt\n\t%s\n}" % DEN_TROOPS],
-    remove_effect=["custom_effect_tooltip = TU_IBE_den_ok_tt\nhidden_effect = {\n\tif = {\n\t\tlimit = { %s }\n\t\t%s\n\t\tarmy_experience = 3\n\t}\n}" % (DEN_TROOPS, CULT(-10))],
+    remove_effect=["custom_effect_tooltip = TU_IBE_den_ok_tt\nhidden_effect = {\n\tif = {\n\t\tlimit = { %s }\n\t\t%s\n\t\tTU_IBE_cult_net = yes\n\t\tarmy_experience = 3\n\t}\n}" % (DEN_TROOPS, CULT(-10))],
     desc=("해안 수비대가 절벽의 동굴과 버려진 예배당을 하나씩 뒤집니다.", "Coastal garrisons clear the cliff caves and abandoned chapels one by one."))
 C.d(cat_coast, "cult_relief", "해안 마을 구호", "Relief for the Coastal Towns", [], cost=25, once=False, days_remove=60, days_re_enable=120,
-    modifier={"civilian_factory_use": 2}, visible=[NOT_ISHAR], available=[LH_FACTORIES], remove_effect=[CULT(-8), "add_stability = 0.02"],
+    modifier={"civilian_factory_use": 2}, visible=[NOT_ISHAR], available=[LH_FACTORIES], remove_effect=[CULT(-8), "if = {\n\tlimit = { has_country_flag = TU_IBE_tolerance }\n\t%s\n}" % CULT(-4), "TU_IBE_cult_net = yes", "add_stability = 0.02"],
     icon="GFX_decision_generic_civil_support", ai=5,
     desc=("배고픈 마을일수록 교단의 빵을 먼저 받습니다. 우리가 먼저 빵을 보냅니다.", "The hungriest towns are the first to take the cult's bread. We will send ours sooner."))
-C.d(cat_coast, "specimen_show", "심해 표본 공개", "Display the Deep Sea Specimens", [CULT(-10), "add_war_support = 0.02"], cost=30, once=False, days_re_enable=180,
+C.d(cat_coast, "specimen_show", "심해 표본 공개", "Display the Deep Sea Specimens", [CULT(-10), "TU_IBE_cult_net = yes", "add_war_support = 0.02"], cost=30, once=False, days_re_enable=180,
     visible=[NOT_ISHAR, HAS("samples")], icon="GFX_decision_generic_civil_support", ai=6,
     desc=("광장에 표본을 내놓습니다. 피를 흘리고 썩는 것은 신이 아닙니다.", "The specimens are shown in the square. What bleeds and rots is no god."))
-C.d(cat_coast, "hunter_strike", "심해 둥지 급습", "Strike the Deep Nests", [CULT(-10), THR(-5), "add_manpower = -1000"], cost=40, once=False, days_re_enable=120,
+C.d(cat_coast, "hunter_strike", "심해 둥지 급습", "Strike the Deep Nests", [CULT(-10), "TU_IBE_cult_net = yes", THR(-5), "add_manpower = -1000"], cost=40, once=False, days_re_enable=120,
     visible=[NOT_ISHAR, HAS("scouting")], icon="GFX_decision_generic_operation", ai=8,
     desc=("사냥꾼들이 표시해 둔 둥지로 내려갑니다. 그곳에는 교단의 제단도 있습니다.", "The hunters descend on the nests they marked. The cult keeps altars there too."))
 C.d(cat_coast, "coast_sweep", "해안 일제 소탕", "Sweep the Coast", [THR(-15)], cost=50, once=False, days_re_enable=240,
@@ -1679,6 +1693,135 @@ for _d in C.focuses:
         C.loc(_d["id"] + "_desc", _ko, _en)
 assert not COAST_REWARD, COAST_REWARD.keys()
 
+C.loc("TU_IBE_engineers", "왕실 공병", "Royal Engineers")
+FEARS = ["TU_IBE_fear_of_the_sea", "TU_IBE_fear_of_the_sea_eased", "TU_IBE_fear_of_the_sea_calmed"]
+
+# ---------- 심판소·왕실 갈래의 효과 (사양서 86): 심판소 = 교단을 잡고 민심을 잃는다 / 왕실 = 나라를 다시 세운다
+def JO(*lines):
+    """해안 일지가 있을 때만 보이고 걸리는 효과 (다른 보상이 이미 있는 중점용)."""
+    return "if = {\n\tlimit = { %s }\n\t%s\n}" % (JOURNAL, "\n".join(lines).replace("\n", "\n\t"))
+
+
+def SWAP_UP(ids, n):
+    """단계 국민정신 ids 를 n 번째(0부터)로 올린다. 앞 단계가 없으면 새로 붙인다."""
+    return ("if = {\n\tlimit = { has_idea = %s }\n\tswap_ideas = { remove_idea = %s add_idea = %s }\n}\nelse = {\n\tadd_ideas = %s\n}"
+            % (ids[n - 1], ids[n - 1], ids[n], ids[n])) if n else "add_ideas = %s" % ids[0]
+
+
+NET = ["TU_IBE_inq_net", "TU_IBE_inq_net_2", "TU_IBE_inq_net_3"]
+for _i, (_mods, _ko, _en) in enumerate((
+        ({"war_support_factor": 0.05}, "마을마다 이단의 이름이 적힌 장부가 있다.", "Every town has a ledger of heretics' names."),
+        ({"war_support_factor": 0.05, "political_power_gain": 0.05}, "고해소에서 들은 말도 장부에 오른다.", "What is said in the confessional goes into the ledger too."),
+        ({"war_support_factor": 0.1, "political_power_gain": 0.05, "stability_factor": -0.05}, "누가 밀정인지 아무도 모른다. 그래서 아무도 입을 열지 않는다.",
+         "No one knows who the spies are, so no one speaks."))):
+    C.idea(NET[_i][len("TU_IBE_"):], "심문망", "The Inquiry Network", dict(_mods, custom_modifier_tooltip="TU_IBE_inq_net_%d_mod" % (_i + 1)),
+           "generic_secret_police", (_ko, _en), extra="\t\t\tname = TU_IBE_inq_net\n")
+    C.loc("TU_IBE_inq_net_%d_mod" % (_i + 1), "교단 디시전이 심해교단 세력을 §G%d§! 더 깎는다" % (_i + 1), "Cult decisions reduce the Deep Sea Cult by §G%d§! more" % (_i + 1))
+C.effects.append("TU_IBE_cult_net = {\n%s\n}" % "\n".join(
+    "\t%sif = {\n\t\tlimit = { has_idea = %s }\n\t\t%s\n\t}" % ("else_" if _i else "", _n, CULT(-_i - 1)) for _i, _n in enumerate(NET)))
+
+DOMAIN = ["TU_IBE_royal_domain", "TU_IBE_royal_domain_2", "TU_IBE_royal_domain_3"]
+for _i, (_mods, _ko, _en) in enumerate((
+        ({"political_power_gain": 0.05}, "돌아온 귀족들이 옛 땅의 세금을 다시 걷는다.", "The returning nobles collect the taxes of their old lands again."),
+        ({"political_power_gain": 0.05, "consumer_goods_factor": -0.05}, "영지의 창고가 다시 찬다.", "The storehouses of the estates fill again."),
+        ({"political_power_gain": 0.1, "consumer_goods_factor": -0.05, "monthly_population": 0.1}, "버려졌던 들판에 왕실의 이름으로 사람이 돌아온다.",
+         "People return to abandoned fields in the Crown's name."))):
+    C.idea(DOMAIN[_i][len("TU_IBE_"):], "왕실 직할지", "The Royal Domain", _mods, "generic_central_management", (_ko, _en), extra="\t\t\tname = TU_IBE_royal_domain\n")
+C.idea("inquisitor_state_2", "심판관의 나라", "State of the Inquisitors",
+       {"stability_factor": 0.1, "army_org_factor": 0.05, "political_power_gain": 0.1, "army_defence_factor": 0.05}, "generic_secret_police",
+       ("심판소는 잠들지 않는다. 등불은 밤마다 바다를 향한다.", "The Inquisition does not sleep. Every night its lanterns face the sea."), extra="\t\t\tname = TU_IBE_inquisitor_state\n")
+C.idea("crown_restored_2", "왕관의 부활", "The Crown Restored",
+       {"political_power_gain": 0.2, "production_speed_buildings_factor": 0.15, "monthly_population": 0.1}, "generic_central_management",
+       ("이베리아 사람들은 다시 내일을 이야기한다.", "The people of Iberia speak of tomorrow again."), extra="\t\t\tname = TU_IBE_crown_restored\n")
+C.idea("royal_guard", "왕실 근위대", "The Royal Guard", {"army_core_defence_factor": 0.05, "army_org_factor": 0.05}, "professional_officer_corps_spirit",
+       ("왕관 앞에서 맹세한 이들은 물러서지 않는다.", "Those sworn before the Crown do not fall back."))
+C.idea("royal_academy", "왕립 학술원", "The Royal Academy", {"research_speed_factor": 0.05}, "generic_research_bonus",
+       ("왕실이 후원하는 학자들이 돌아왔다.", "Scholars return under royal patronage."))
+
+GUARD_UNITS = ("TU_IBE_inq_template = yes\ncapital_scope = { create_unit = { division = \"division_template = \\\"TU_IBE_inquisitors\\\" start_experience_factor = 0.5 "
+               "start_equipment_factor = 1\" owner = IBE count = 2 } }")
+UPGRADE = "if = {\n\tlimit = { has_idea = TU_IBE_%s }\n\tswap_ideas = { remove_idea = TU_IBE_%s add_idea = TU_IBE_%s_2 }\n}"
+COURT_REWARD = {
+    # 심판소
+    "inquisition_reform": (["add_political_power = 50", JO(CULT(-5))],
+        "흩어진 심판관들을 한 지붕 아래로 다시 부른다.", "Call the scattered inquisitors back under one roof."),
+    "inquisitor_academy": (["every_army_leader = { add_defense = 1 }", "army_experience = 25"],
+        "바다 앞에서 물러서지 않는 법부터 가르친다.", "The first lesson is how not to step back from the sea."),
+    "inquisitor_guard": ([TT("guard_units", "심판관 사단 §G2개§!가 수도에 창설된다.", "§G2§! inquisitor divisions are raised in the capital."),
+                          "hidden_effect = {\n\t%s\n}" % GUARD_UNITS.replace("\n", "\n\t")],
+        "심판소의 문은 심판관이 지킨다.", "Inquisitors guard the doors of the Inquisition."),
+    "heresy_files": ([SWAP_UP(NET, 0)], "의심은 기록될 때 비로소 증거가 된다.", "Suspicion becomes evidence once it is written down."),
+    "confessors": ([SWAP_UP(NET, 1)], "사람들은 신부에게 이웃의 비밀까지 털어놓는다.", "People tell their priest their neighbours' secrets as well."),
+    "inquisition_spies": ([SWAP_UP(NET, 2)], "교단의 기도 모임에도 우리 사람이 앉아 있다.", "We have someone sitting in the cult's own prayer meetings."),
+    "faith_laws": (["add_war_support = 0.03", JO(TT("faith_laws_cult", "심해교단의 월간 성장 §G-1§!", "Deep Sea Cult monthly growth §G-1§!"))],
+        "바다를 향한 기도는 법으로 금한다.", "Prayers to the sea are forbidden by law."),
+    "tolerance": (["add_stability = 0.05", JO(TT("tolerance", "해안 마을 구호가 심해교단 세력을 §G4§! 더 깎는다.", "Relief for the Coastal Towns reduces the Deep Sea Cult by §G4§! more."), HID("tolerance"))],
+        "돌아온 이웃을 벌하지 않는다. 돌아올 길이 있어야 돌아온다.", "Do not punish neighbours who come back. They need a way home."),
+    "silent_monks": (["add_war_support = 0.05", JO(TT("monks", "§Y등대 파괴 공작§!이 더는 일어나지 않는다.", "§YLighthouse Sabotage§! no longer occurs."), HID("monks"))],
+        "말없는 수도사들이 등대마다 한 명씩 머문다.", "One silent monk stays at every lighthouse."),
+    "tribunal_courts": (["add_stability = 0.03", JO(TT("tribunal", "§Y이단 심문§!을 할 때마다 정치력 §G15§!를 돌려받는다.", "Each §YHeresy Inquiry§! refunds §G15§! political power."), HID("tribunal"))],
+        "재판이 열리면 심문도 짧아진다.", "With courts in session, inquiries take less time."),
+    "penitent_brigades": (["army_experience = 25", HID("penitents")],
+        "죄를 씻고 싶은 자에게 창을 쥐여 준다.", "Those who wish to wash away their sins are handed a spear."),
+    "inquisitor_legions": (["add_manpower = 10000", JO(TT("legions", "§Y해안 토벌§!을 시작하는 데 필요한 병력 §Y30,000§! -> §G20,000§!", "Manpower needed to start §YCoast Clearing§!: §Y30,000§! -> §G20,000§!"), HID("legions"))],
+        "적은 수로도 해안을 되찾을 수 있는 군단을 만든다.", "Legions able to retake a shore with fewer hands."),
+    "heresy_tribunals": (["add_political_power = 100", "add_stability = -0.03", JO(CULT(-5))],
+        "이단의 재산은 심판소가 거둔다. 원성은 듣지 않는다.", "The Inquisition seizes heretics' property, and does not listen to the outcry."),
+    "relic_vaults": ([HID("relics")], "대침묵 때 건져 낸 성유물이 아직 지하에 잠들어 있다.", "Relics saved from the Great Silence still sleep underground."),
+    "abbey_schools": (["add_tech_bonus = { name = TU_IBE_abbey_schools bonus = 0.75 uses = 1 category = electronics category = tu_originium_tech }",
+                       JO(TT("abbey", "심해교단의 월간 성장 §G-0.5§!", "Deep Sea Cult monthly growth §G-0.5§!"), HID("abbey"))],
+        "글을 읽는 아이는 바다의 설교를 의심할 줄 안다.", "A child who can read knows to doubt the sermons of the sea."),
+    "holy_ordnance": (["add_tech_bonus = { name = TU_IBE_holy_ordnance bonus = 1.0 uses = 2 category = artillery }", "TU_build_mil_factory = yes"],
+        "포신마다 기도문을 새긴다.", "A prayer is engraved on every barrel."),
+    "eternal_vigil": ([UPGRADE % (("inquisitor_state",) * 3)], "등불을 든 자들은 교대할 뿐, 떠나지 않는다.", "Those who hold the lanterns change shifts, but never leave."),
+    # 왕실
+    "crown_council": (["add_political_power = 50", HID("council")], "오래 비어 있던 회의실에 촛불이 켜진다.", "Candles are lit in the long-empty council chamber."),
+    "nobles_return": ([SWAP_UP(DOMAIN, 0)], "이름만 남았던 가문들이 돌아온다.", "Houses that were only names return."),
+    "noble_estates": ([SWAP_UP(DOMAIN, 1), "TU_build_civ_factory = yes"], "빈 저택에 다시 연기가 오른다.", "Smoke rises from the empty manors again."),
+    "crown_lands": ([SWAP_UP(DOMAIN, 2), "TU_build_civ_factory = yes"], "주인 없는 땅은 왕실이 일군다.", "The Crown works the land no one owns."),
+    "crown_jewels": (["add_war_support = 0.03", HID("jewels")], "대침묵에도 잃지 않은 보석이다. 쓸 데는 많다.", "Jewels that even the Great Silence did not take. There are many uses for them."),
+    "royal_guard": (["add_ideas = TU_IBE_royal_guard", "add_manpower = 10000"], "왕관을 지키는 방패를 다시 세운다.", "Raise again the shield that guards the Crown."),
+    "royal_engineers": (["add_tech_bonus = { name = TU_IBE_royal_engineers bonus = 0.75 uses = 1 category = construction_tech }",
+                         JO(TT("engineers", "등대 복원 사이의 대기 §Y120일§! -> §G60일§!\n버려진 해안 되찾기를 바다의 위협 §Y50§! 미만이 아니라 §G70§! 미만에서 시작할 수 있다.",
+                               "Wait between lighthouse restorations §Y120§! -> §G60§! days\nReclaiming an abandoned coast can begin below §G70§! sea threat instead of §Y50§!."), HID("engineers"))],
+        "무너진 등대를 세우던 손으로 도시를 다시 짓는다.", "The hands that raise fallen lighthouses rebuild the towns too."),
+    "crown_propaganda": (["add_war_support = 0.05", JO(TT("propaganda", "전쟁 지지도가 심해교단의 성장을 억제하는 힘 §G+50%§!", "War support's suppression of Deep Sea Cult growth §G+50%§!"), HID("propaganda"))],
+        "왕의 목소리가 바다의 노래보다 크게 들리게 한다.", "Let the Crown's voice be heard over the song of the sea."),
+    "royal_court_music": (["if = {\n\tlimit = {\n\t\tOR = {\n%s\n\t\t}\n\t}\n%s\n}\nelse = {\n\tadd_stability = 0.05\n}" % (
+        "\n".join("\t\t\thas_idea = %s" % i for i in FEARS),
+        "\n".join("\tif = {\n\t\tlimit = { has_idea = %s }\n\t\tremove_ideas = %s\n\t}" % (i, i) for i in FEARS))],
+        "창을 열고 연주한다. 파도 소리는 이제 반주일 뿐이다.", "They play with the windows open. The waves are only accompaniment now."),
+    "royal_reconstruction": (["TU_build_civ_factory = yes", "TU_build_civ_factory = yes", "TU_build_infrastructure = yes"],
+        "왕실의 금고를 열어 거리를 다시 놓는다.", "The royal coffers are opened to lay the streets anew."),
+    "royal_academy": (["add_ideas = TU_IBE_royal_academy"], "왕실의 이름으로 학자들을 부른다.", "Scholars are summoned in the Crown's name."),
+    "golden_age": ([UPGRADE % (("crown_restored",) * 3), "add_political_power = 100", "add_stability = 0.05"],
+        "대침묵을 모르는 아이들이 자라 거리를 채운다.", "Children who never knew the Great Silence fill the streets."),
+}
+for _d in C.focuses:
+    _name = _d["id"][len("TU_IBE_"):]
+    if _name in COURT_REWARD:
+        _rw, _ko, _en = COURT_REWARD.pop(_name)
+        _d["reward"] = list(_rw)
+        C.loc(_d["id"] + "_desc", _ko, _en)
+assert not COURT_REWARD, COURT_REWARD.keys()
+
+# '심판소와 왕실' 디시전: 해안 일지와 상관없이 쓰는 두 갈래의 디시전
+cat_court = C.category("court", "심판소와 왕실", "Inquisition and Crown",
+                       ("심판소의 등불과 왕실의 촛불이 이베리아를 나눠 비춘다.", "The Inquisition's lanterns and the Crown's candles share the light of Iberia."),
+                       visible=["OR = {\n%s\n}" % "\n".join("\t" + HAS(x) for x in ("relics", "penitents", "council", "jewels"))])
+C.d(cat_court, "relic_procession", "성유물 행렬", "Procession of Relics", ["add_stability = 0.05", JO(CULT(-5))], cost=50, once=False, days_re_enable=240,
+    visible=[HAS("relics"), NOT_ISHAR], ai=5,
+    desc=("성유물을 앞세우고 마을을 돈다. 사람들은 오랜만에 고개를 든다.", "The relics are carried from town to town. For once, people lift their heads."))
+C.d(cat_court, "raise_penitents", "참회자 징집", "Conscript the Penitent", [CULT(-10), "add_manpower = 8000", "add_stability = -0.02"], cost=40, once=False, days_re_enable=180,
+    visible=[HAS("penitents"), JOURNAL, NOT_ISHAR], available=[AT_LEAST("cult", 20)], icon="GFX_decision_generic_military", ai=6,
+    desc=("붙잡은 신도들에게 벌 대신 전선을 준다.", "Captured worshippers are given the front line instead of a sentence."))
+C.d(cat_court, "royal_audience", "왕실 알현", "Royal Audience", ["add_stability = 0.03", "add_war_support = 0.02"], cost=35, once=False, days_re_enable=180,
+    visible=[HAS("council")], ai=3,
+    desc=("왕실이 문을 열고 사람들의 말을 듣는다.", "The Crown opens its doors and listens."))
+C.d(cat_court, "sell_jewels", "왕관 보석 매각", "Sell the Crown Jewels", ["TU_build_civ_factory = yes", "TU_build_civ_factory = yes", "add_stability = -0.05"], cost=25, once=True,
+    visible=[HAS("jewels")], ai=2,
+    desc=("보석을 팔아 공장을 짓는다. 귀족들은 용서하지 않을 것이다.", "Sell the jewels to build factories. The nobles will not forgive it."))
+
 for _d in C.focuses:
     _name = _d["id"][len("TU_IBE_"):]
     if _name in COAST_PP:
@@ -1950,6 +2093,7 @@ UNLOCKS = {
     "sea_studies": ["sea_research"], "abyssal_rumours": ["hunters_contact"], "inquisitor_guard": ["inquisitor_recruits"],
     "elite_inquisitors": ["cult_raid"], "judgement_day": ["cult_tribunal"], "anti_creature": ["coast_sweep"],
     "deep_sea_plan": ["deep_purge"], "inquisitor_state": ["cult_hunt"],
+    "relic_vaults": ["relic_procession"], "penitent_brigades": ["raise_penitents"], "crown_council": ["royal_audience"], "crown_jewels": ["sell_jewels"],
 }
 for _d in C.focuses:
     _name = _d["id"][len("TU_IBE_"):]

@@ -93,6 +93,7 @@ TU_IBE_cult_modifiers = {
 
 TU_IBE_cult_monthly = {
 	# 사양서 81 6절: 자연 성장 +2 -> +1, 위협 가산 +1/+3/+5/+8 -> +1/+2/+3/+5
+	set_temp_variable = { tu_ibe_ws = 0 }
 	set_temp_variable = { tu_ibe_grow = 1 }
 	if = {
 		limit = { check_variable = { TU_IBE_threat > 49 } }
@@ -101,45 +102,54 @@ TU_IBE_cult_monthly = {
 	# 전쟁 지지도 (사양서 84): 10%마다 성장 -0.2. 성장을 0 밑으로 내리지는 않는다
 	if = {
 		limit = { has_war_support > 0.09 }
-		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+		add_to_temp_variable = { tu_ibe_ws = -0.2 }
 	}
 	if = {
 		limit = { has_war_support > 0.19 }
-		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+		add_to_temp_variable = { tu_ibe_ws = -0.2 }
 	}
 	if = {
 		limit = { has_war_support > 0.29 }
-		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+		add_to_temp_variable = { tu_ibe_ws = -0.2 }
 	}
 	if = {
 		limit = { has_war_support > 0.39 }
-		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+		add_to_temp_variable = { tu_ibe_ws = -0.2 }
 	}
 	if = {
 		limit = { has_war_support > 0.49 }
-		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+		add_to_temp_variable = { tu_ibe_ws = -0.2 }
 	}
 	if = {
 		limit = { has_war_support > 0.59 }
-		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+		add_to_temp_variable = { tu_ibe_ws = -0.2 }
 	}
 	if = {
 		limit = { has_war_support > 0.69 }
-		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+		add_to_temp_variable = { tu_ibe_ws = -0.2 }
 	}
 	if = {
 		limit = { has_war_support > 0.79 }
-		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+		add_to_temp_variable = { tu_ibe_ws = -0.2 }
 	}
 	if = {
 		limit = { has_war_support > 0.89 }
-		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+		add_to_temp_variable = { tu_ibe_ws = -0.2 }
 	}
 	if = {
 		limit = { has_war_support > 0.99 }
-		add_to_temp_variable = { tu_ibe_grow = -0.2 }
+		add_to_temp_variable = { tu_ibe_ws = -0.2 }
 	}
+	if = {
+		limit = { has_country_flag = TU_IBE_propaganda }
+		multiply_temp_variable = { tu_ibe_ws = 1.5 }
+	}
+	add_to_temp_variable = { tu_ibe_grow = tu_ibe_ws }
 	clamp_temp_variable = { var = tu_ibe_grow min = 0 max = 2 }
+	if = {
+		limit = { has_country_flag = TU_IBE_abbey }
+		add_to_temp_variable = { tu_ibe_grow = -0.5 }
+	}
 	if = {
 		limit = { has_country_flag = TU_IBE_scripture }
 		add_to_temp_variable = { tu_ibe_grow = -1 }
@@ -1875,6 +1885,14 @@ TU_IBE_cult_m30 = {
 	}
 }
 
+TU_IBE_cult_m4 = {
+	custom_effect_tooltip = TU_IBE_cult_m4_tt
+	hidden_effect = {
+		add_to_variable = { TU_IBE_cult = -4 }
+		clamp_variable = { var = TU_IBE_cult min = 10 max = 100 }
+	}
+}
+
 TU_IBE_threat_m15 = {
 	custom_effect_tooltip = TU_IBE_threat_m15_tt
 	hidden_effect = {
@@ -1941,6 +1959,45 @@ TU_IBE_cult_m5 = {
 	hidden_effect = {
 		add_to_variable = { TU_IBE_cult = -5 }
 		clamp_variable = { var = TU_IBE_cult min = 10 max = 100 }
+	}
+}
+
+TU_IBE_cult_m1 = {
+	custom_effect_tooltip = TU_IBE_cult_m1_tt
+	hidden_effect = {
+		add_to_variable = { TU_IBE_cult = -1 }
+		clamp_variable = { var = TU_IBE_cult min = 10 max = 100 }
+	}
+}
+
+TU_IBE_cult_m2 = {
+	custom_effect_tooltip = TU_IBE_cult_m2_tt
+	hidden_effect = {
+		add_to_variable = { TU_IBE_cult = -2 }
+		clamp_variable = { var = TU_IBE_cult min = 10 max = 100 }
+	}
+}
+
+TU_IBE_cult_m3 = {
+	custom_effect_tooltip = TU_IBE_cult_m3_tt
+	hidden_effect = {
+		add_to_variable = { TU_IBE_cult = -3 }
+		clamp_variable = { var = TU_IBE_cult min = 10 max = 100 }
+	}
+}
+
+TU_IBE_cult_net = {
+	if = {
+		limit = { has_idea = TU_IBE_inq_net }
+		TU_IBE_cult_m1 = yes
+	}
+	else_if = {
+		limit = { has_idea = TU_IBE_inq_net_2 }
+		TU_IBE_cult_m2 = yes
+	}
+	else_if = {
+		limit = { has_idea = TU_IBE_inq_net_3 }
+		TU_IBE_cult_m3 = yes
 	}
 }
 

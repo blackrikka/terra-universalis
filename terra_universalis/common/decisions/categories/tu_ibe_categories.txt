@@ -23,3 +23,22 @@ TU_IBE_foreign_category = {
 
 	priority = 100
 }
+
+TU_IBE_court_category = {
+	icon = GFX_decision_category_generic_political_actions
+
+	allowed = {
+		original_tag = IBE
+	}
+
+	visible = {
+		OR = {
+			has_country_flag = TU_IBE_relics
+			has_country_flag = TU_IBE_penitents
+			has_country_flag = TU_IBE_council
+			has_country_flag = TU_IBE_jewels
+		}
+	}
+
+	priority = 100
+}

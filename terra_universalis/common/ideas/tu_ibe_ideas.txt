@@ -415,6 +415,149 @@ ideas = {
 			}
 		}
 
+		TU_IBE_inq_net = {
+			picture = generic_secret_police
+
+			allowed = {
+				original_tag = IBE
+			}
+			name = TU_IBE_inq_net
+
+			modifier = {
+				war_support_factor = 0.05
+				custom_modifier_tooltip = TU_IBE_inq_net_1_mod
+			}
+		}
+
+		TU_IBE_inq_net_2 = {
+			picture = generic_secret_police
+
+			allowed = {
+				original_tag = IBE
+			}
+			name = TU_IBE_inq_net
+
+			modifier = {
+				war_support_factor = 0.05
+				political_power_gain = 0.05
+				custom_modifier_tooltip = TU_IBE_inq_net_2_mod
+			}
+		}
+
+		TU_IBE_inq_net_3 = {
+			picture = generic_secret_police
+
+			allowed = {
+				original_tag = IBE
+			}
+			name = TU_IBE_inq_net
+
+			modifier = {
+				war_support_factor = 0.1
+				political_power_gain = 0.05
+				stability_factor = -0.05
+				custom_modifier_tooltip = TU_IBE_inq_net_3_mod
+			}
+		}
+
+		TU_IBE_royal_domain = {
+			picture = generic_central_management
+
+			allowed = {
+				original_tag = IBE
+			}
+			name = TU_IBE_royal_domain
+
+			modifier = {
+				political_power_gain = 0.05
+			}
+		}
+
+		TU_IBE_royal_domain_2 = {
+			picture = generic_central_management
+
+			allowed = {
+				original_tag = IBE
+			}
+			name = TU_IBE_royal_domain
+
+			modifier = {
+				political_power_gain = 0.05
+				consumer_goods_factor = -0.05
+			}
+		}
+
+		TU_IBE_royal_domain_3 = {
+			picture = generic_central_management
+
+			allowed = {
+				original_tag = IBE
+			}
+			name = TU_IBE_royal_domain
+
+			modifier = {
+				political_power_gain = 0.1
+				consumer_goods_factor = -0.05
+				monthly_population = 0.1
+			}
+		}
+
+		TU_IBE_inquisitor_state_2 = {
+			picture = generic_secret_police
+
+			allowed = {
+				original_tag = IBE
+			}
+			name = TU_IBE_inquisitor_state
+
+			modifier = {
+				stability_factor = 0.1
+				army_org_factor = 0.05
+				political_power_gain = 0.1
+				army_defence_factor = 0.05
+			}
+		}
+
+		TU_IBE_crown_restored_2 = {
+			picture = generic_central_management
+
+			allowed = {
+				original_tag = IBE
+			}
+			name = TU_IBE_crown_restored
+
+			modifier = {
+				political_power_gain = 0.2
+				production_speed_buildings_factor = 0.15
+				monthly_population = 0.1
+			}
+		}
+
+		TU_IBE_royal_guard = {
+			picture = professional_officer_corps_spirit
+
+			allowed = {
+				original_tag = IBE
+			}
+
+			modifier = {
+				army_core_defence_factor = 0.05
+				army_org_factor = 0.05
+			}
+		}
+
+		TU_IBE_royal_academy = {
+			picture = generic_research_bonus
+
+			allowed = {
+				original_tag = IBE
+			}
+
+			modifier = {
+				research_speed_factor = 0.05
+			}
+		}
+
 		TU_IBE_keepers_legacy = {
 			picture = generic_morale_bonus
 

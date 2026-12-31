@@ -34,8 +34,11 @@
 		}
 
 		completion_reward = {
-			add_tech_bonus = { name = TU_IBE_inquisition_reform bonus = 0.75 uses = 1 category = radar_tech category = electronics }
-			add_stability = 0.03
+			add_political_power = 50
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				TU_IBE_cult_m5 = yes
+			}
 		}
 	}
 
@@ -54,7 +57,7 @@
 		}
 
 		completion_reward = {
-			add_doctrine_cost_reduction = { name = TU_IBE_inquisitor_academy cost_reduction = 0.4 uses = 1 category = land_doctrine }
+			every_army_leader = { add_defense = 1 }
 			army_experience = 25
 		}
 	}
@@ -74,7 +77,7 @@
 		}
 
 		completion_reward = {
-			add_tech_bonus = { name = TU_IBE_heresy_files bonus = 0.75 uses = 1 category = electronics category = tu_originium_tech }
+			add_ideas = TU_IBE_inq_net
 		}
 	}
 
@@ -93,8 +96,11 @@
 		}
 
 		completion_reward = {
-			add_tech_bonus = { name = TU_IBE_inquisitor_guard bonus = 0.75 uses = 1 category = radar_tech category = electronics }
-			add_stability = 0.03
+			custom_effect_tooltip = TU_IBE_guard_units_tt
+			hidden_effect = {
+				TU_IBE_inq_template = yes
+				capital_scope = { create_unit = { division = "division_template = \"TU_IBE_inquisitors\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = IBE count = 2 } }
+			}
 			unlock_decision_tooltip = TU_IBE_inquisitor_recruits
 		}
 	}
@@ -137,7 +143,10 @@
 
 		completion_reward = {
 			add_war_support = 0.03
-			add_stability = 0.03
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				custom_effect_tooltip = TU_IBE_faith_laws_cult_tt
+			}
 		}
 	}
 
@@ -157,8 +166,12 @@
 		}
 
 		completion_reward = {
-			add_political_power = 60
-			add_stability = 0.03
+			add_stability = 0.05
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				custom_effect_tooltip = TU_IBE_tolerance_tt
+				hidden_effect = { set_country_flag = TU_IBE_tolerance }
+			}
 		}
 	}
 
@@ -202,8 +215,10 @@
 		}
 
 		completion_reward = {
-			add_political_power = 60
-			add_stability = 0.03
+			if = {
+				limit = { has_idea = TU_IBE_inquisitor_state }
+				swap_ideas = { remove_idea = TU_IBE_inquisitor_state add_idea = TU_IBE_inquisitor_state_2 }
+			}
 		}
 	}
 
@@ -244,8 +259,9 @@
 		}
 
 		completion_reward = {
-			add_political_power = 60
-			add_stability = 0.03
+			add_political_power = 50
+			hidden_effect = { set_country_flag = TU_IBE_council }
+			unlock_decision_tooltip = TU_IBE_royal_audience
 		}
 	}
 
@@ -283,8 +299,7 @@
 		}
 
 		completion_reward = {
-			add_political_power = 60
-			add_stability = 0.03
+			add_ideas = TU_IBE_royal_domain
 		}
 	}
 
@@ -438,8 +453,9 @@
 		}
 
 		completion_reward = {
-			add_tech_bonus = { name = TU_IBE_royal_reconstruction bonus = 0.75 uses = 1 category = industry category = construction_tech }
 			TU_build_civ_factory = yes
+			TU_build_civ_factory = yes
+			TU_build_infrastructure = yes
 		}
 	}
 
@@ -459,6 +475,10 @@
 		}
 
 		completion_reward = {
+			if = {
+				limit = { has_idea = TU_IBE_crown_restored }
+				swap_ideas = { remove_idea = TU_IBE_crown_restored add_idea = TU_IBE_crown_restored_2 }
+			}
 			add_political_power = 100
 			add_stability = 0.05
 		}
@@ -1729,8 +1749,13 @@
 		}
 
 		completion_reward = {
-			add_tech_bonus = { name = TU_IBE_confessors bonus = 0.75 uses = 1 category = radar_tech category = electronics }
-			add_stability = 0.03
+			if = {
+				limit = { has_idea = TU_IBE_inq_net }
+				swap_ideas = { remove_idea = TU_IBE_inq_net add_idea = TU_IBE_inq_net_2 }
+			}
+			else = {
+				add_ideas = TU_IBE_inq_net_2
+			}
 		}
 	}
 
@@ -1749,7 +1774,8 @@
 		}
 
 		completion_reward = {
-			add_tech_bonus = { name = TU_IBE_relic_vaults bonus = 0.75 uses = 1 category = electronics category = tu_originium_tech }
+			hidden_effect = { set_country_flag = TU_IBE_relics }
+			unlock_decision_tooltip = TU_IBE_relic_procession
 		}
 	}
 
@@ -1768,8 +1794,12 @@
 		}
 
 		completion_reward = {
-			add_war_support = 0.03
-			add_stability = 0.03
+			add_war_support = 0.05
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				custom_effect_tooltip = TU_IBE_monks_tt
+				hidden_effect = { set_country_flag = TU_IBE_monks }
+			}
 		}
 	}
 
@@ -1788,8 +1818,12 @@
 		}
 
 		completion_reward = {
-			add_political_power = 60
 			add_stability = 0.03
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				custom_effect_tooltip = TU_IBE_tribunal_tt
+				hidden_effect = { set_country_flag = TU_IBE_tribunal }
+			}
 		}
 	}
 
@@ -1808,7 +1842,13 @@
 		}
 
 		completion_reward = {
-			add_tech_bonus = { name = TU_IBE_noble_estates bonus = 0.75 uses = 1 category = industry category = construction_tech }
+			if = {
+				limit = { has_idea = TU_IBE_royal_domain }
+				swap_ideas = { remove_idea = TU_IBE_royal_domain add_idea = TU_IBE_royal_domain_2 }
+			}
+			else = {
+				add_ideas = TU_IBE_royal_domain_2
+			}
 			TU_build_civ_factory = yes
 		}
 	}
@@ -1828,8 +1868,9 @@
 		}
 
 		completion_reward = {
-			add_political_power = 60
-			add_tech_bonus = { name = TU_IBE_crown_jewels bonus = 0.75 uses = 1 category = industry }
+			add_war_support = 0.03
+			hidden_effect = { set_country_flag = TU_IBE_jewels }
+			unlock_decision_tooltip = TU_IBE_sell_jewels
 		}
 	}
 
@@ -1848,8 +1889,8 @@
 		}
 
 		completion_reward = {
+			add_ideas = TU_IBE_royal_guard
 			add_manpower = 10000
-			army_experience = 25
 		}
 	}
 
@@ -1868,8 +1909,12 @@
 		}
 
 		completion_reward = {
-			add_war_support = 0.03
-			add_stability = 0.03
+			add_war_support = 0.05
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				custom_effect_tooltip = TU_IBE_propaganda_tt
+				hidden_effect = { set_country_flag = TU_IBE_propaganda }
+			}
 		}
 	}
 
@@ -2230,8 +2275,9 @@
 		}
 
 		completion_reward = {
-			add_manpower = 10000
 			army_experience = 25
+			hidden_effect = { set_country_flag = TU_IBE_penitents }
+			unlock_decision_tooltip = TU_IBE_raise_penitents
 		}
 	}
 
@@ -2250,8 +2296,8 @@
 		}
 
 		completion_reward = {
-			add_tech_bonus = { name = TU_IBE_holy_ordnance bonus = 0.75 uses = 1 category = artillery }
-			army_experience = 25
+			add_tech_bonus = { name = TU_IBE_holy_ordnance bonus = 1.0 uses = 2 category = artillery }
+			TU_build_mil_factory = yes
 		}
 	}
 
@@ -2271,6 +2317,11 @@
 
 		completion_reward = {
 			add_tech_bonus = { name = TU_IBE_abbey_schools bonus = 0.75 uses = 1 category = electronics category = tu_originium_tech }
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				custom_effect_tooltip = TU_IBE_abbey_tt
+				hidden_effect = { set_country_flag = TU_IBE_abbey }
+			}
 		}
 	}
 
@@ -2289,8 +2340,13 @@
 		}
 
 		completion_reward = {
-			add_tech_bonus = { name = TU_IBE_inquisition_spies bonus = 0.75 uses = 1 category = radar_tech category = electronics }
-			add_stability = 0.03
+			if = {
+				limit = { has_idea = TU_IBE_inq_net_2 }
+				swap_ideas = { remove_idea = TU_IBE_inq_net_2 add_idea = TU_IBE_inq_net_3 }
+			}
+			else = {
+				add_ideas = TU_IBE_inq_net_3
+			}
 		}
 	}
 
@@ -2309,7 +2365,30 @@
 		}
 
 		completion_reward = {
-			add_tech_bonus = { name = TU_IBE_royal_court_music bonus = 0.75 uses = 1 category = electronics category = tu_originium_tech }
+			if = {
+				limit = {
+					OR = {
+						has_idea = TU_IBE_fear_of_the_sea
+						has_idea = TU_IBE_fear_of_the_sea_eased
+						has_idea = TU_IBE_fear_of_the_sea_calmed
+					}
+				}
+				if = {
+					limit = { has_idea = TU_IBE_fear_of_the_sea }
+					remove_ideas = TU_IBE_fear_of_the_sea
+				}
+				if = {
+					limit = { has_idea = TU_IBE_fear_of_the_sea_eased }
+					remove_ideas = TU_IBE_fear_of_the_sea_eased
+				}
+				if = {
+					limit = { has_idea = TU_IBE_fear_of_the_sea_calmed }
+					remove_ideas = TU_IBE_fear_of_the_sea_calmed
+				}
+			}
+			else = {
+				add_stability = 0.05
+			}
 		}
 	}
 
@@ -2328,7 +2407,13 @@
 		}
 
 		completion_reward = {
-			add_tech_bonus = { name = TU_IBE_crown_lands bonus = 0.75 uses = 1 category = industry category = construction_tech }
+			if = {
+				limit = { has_idea = TU_IBE_royal_domain_2 }
+				swap_ideas = { remove_idea = TU_IBE_royal_domain_2 add_idea = TU_IBE_royal_domain_3 }
+			}
+			else = {
+				add_ideas = TU_IBE_royal_domain_3
+			}
 			TU_build_civ_factory = yes
 		}
 	}
@@ -2348,7 +2433,12 @@
 		}
 
 		completion_reward = {
-			add_tech_bonus = { name = TU_IBE_royal_engineers bonus = 0.75 uses = 1 category = electronics category = tu_originium_tech }
+			add_tech_bonus = { name = TU_IBE_royal_engineers bonus = 0.75 uses = 1 category = construction_tech }
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				custom_effect_tooltip = TU_IBE_engineers_tt
+				hidden_effect = { set_country_flag = TU_IBE_engineers }
+			}
 		}
 	}
 
@@ -2367,8 +2457,7 @@
 		}
 
 		completion_reward = {
-			add_doctrine_cost_reduction = { name = TU_IBE_royal_academy cost_reduction = 0.4 uses = 1 category = land_doctrine }
-			army_experience = 25
+			add_ideas = TU_IBE_royal_academy
 		}
 	}
 
@@ -2865,7 +2954,11 @@
 
 		completion_reward = {
 			add_manpower = 10000
-			army_experience = 25
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				custom_effect_tooltip = TU_IBE_legions_tt
+				hidden_effect = { set_country_flag = TU_IBE_legions }
+			}
 		}
 	}
 
@@ -2884,8 +2977,12 @@
 		}
 
 		completion_reward = {
-			add_political_power = 60
-			add_stability = 0.03
+			add_political_power = 100
+			add_stability = -0.03
+			if = {
+				limit = { has_country_flag = TU_IBE_journal }
+				TU_IBE_cult_m5 = yes
+			}
 		}
 	}
 
